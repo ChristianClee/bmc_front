@@ -47,9 +47,18 @@ function getObject(powerSupply) {
     Location,
     Status = {},
   } = powerSupply;
+  let health = undefined;
+  switch (true) {
+    case parseInt(PowerInputWatts) === 0:
+      health = 'Critical';
+      break;
+    default:
+      health = 'OK';
+  }
   return {
     id: MemberId,
-    health: Status.Health,
+    //health: Status.Health,
+    health,
     partNumber: PartNumber,
     serialNumber: SerialNumber,
     efficiencyPercent: EfficiencyPercent,
