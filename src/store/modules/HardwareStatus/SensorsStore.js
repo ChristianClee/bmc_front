@@ -113,6 +113,7 @@ const SensorsStore = {
     },
     async putManualEnable({commit, dispatch}){
       // this is testing version of function
+      dispatch('getTestRotationSensors');
       commit('setManualStatus', null);
       const url_1 = '/xyz/openbmc_project/settings/fanctrl/zone0/attr/Manual';
       const url_2 = '/xyz/openbmc_project/settings/fanctrl/zone1/attr/Manual';
@@ -123,7 +124,9 @@ const SensorsStore = {
 
       try{
         res_1 = (await api.put(url_1, data)).data.message;
-        res_2 = (await api.put(url_2, data)).data.message;
+        setTimeout(async() => {
+          res_2 = (await api.put(url_2, data)).data.message;
+        }, 700)
         setTimeout(()=>{
           dispatch('getManualStatus');
         },2000)
@@ -139,6 +142,7 @@ const SensorsStore = {
     },
     async putManualDisable({commit, dispatch}){
       // this is testing version of function
+      dispatch('getTestRotationSensors');
       commit('setManualStatus', null);
       const url_1 = '/xyz/openbmc_project/settings/fanctrl/zone0/attr/Manual';
       const url_2 = '/xyz/openbmc_project/settings/fanctrl/zone1/attr/Manual';
@@ -149,7 +153,9 @@ const SensorsStore = {
 
       try{
         res_1 = (await api.put(url_1, data)).data.message;
-        res_2 = (await api.put(url_2, data)).data.message;
+        setTimeout(async ()=>{
+          res_2 = (await api.put(url_2, data)).data.message;
+        },700)
         setTimeout(()=>{
           dispatch('getManualStatus');
         },2000)
@@ -166,7 +172,8 @@ const SensorsStore = {
     },
     async putTestSpeedFan({dispatch, commit}, fans){
 
-      const changedFans = []
+      const changedFans = [];
+      let response = false;
       fans.forEach(fan => {
         const name = fan.name.split(' ').join('_');
         const url = `/xyz/openbmc_project/sensors/fan_pwm/${name}/attr/Value`;
@@ -180,17 +187,20 @@ const SensorsStore = {
         await api.all(
           changedFans.map(fan => api.put(fan.url, {data: fan.value})
           )
-
         )
-        setTimeout(()=>{
-          dispatch('getTestRotationSensors')
-          commit('setManualStatus', true);
-        }, 2000)
+        response = await new Promise(resolve => {
+          setTimeout(()=>{
+            dispatch('getTestRotationSensors');
+            commit('setManualStatus', true);
+            resolve(true)
+          }, 2000)
+        })
         
       }catch(e){
         console.error(e);
+      }finally{
+        return response
       }
-      
     },
   },
 };

@@ -927,7 +927,9 @@
       "fansControllerTitle": "Fans controller",
       "fansControllerModeTitle": "Modes",
       "fansControllerManualSettings": "Manual setting",
-      "fansControllerSpeed": "Speed"
+      "fansControllerSpeed": "Speed",
+      "fansControllerSuccesChenged": "The speed of fans's rotation was changed",
+      "fansControllerFailChenged": "Error of settings fans's rotation"
     }
   },
   "pageSerialOverLan": {

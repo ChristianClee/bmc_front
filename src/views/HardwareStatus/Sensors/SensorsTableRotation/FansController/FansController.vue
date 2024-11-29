@@ -95,7 +95,7 @@
 
 <script>
 /* eslint-disable */
-
+import BVToastMixin from '@/components/Mixins/BVToastMixin';
 export default {
   name:'FansController',
   props: {
@@ -104,7 +104,7 @@ export default {
     }
   },
   components: {},
-  mixins: [],
+  mixins: [BVToastMixin],
   beforeRouteLeave(to, from, next){},
   created(){
     this.$store.dispatch('sensors/getManualStatus');
@@ -126,16 +126,6 @@ export default {
     isManualMode() {
       return this.$store.getters['sensors/isManualStatus'] // boolean | null value
     },
-    // isValid(){
-    //   if(!this.fanPwm.length) return false;
-    //   let result = true;
-    //   this.fanPwm.forEach(item => {
-    //     if(!this.isCondition(item.currentValue) ){
-    //       result = false
-    //     }
-    //   })
-    //   return result
-    // },
   },
   watch:{
     isManualMode(newValue){
@@ -144,7 +134,6 @@ export default {
     itemsFan(newValue){
       this.fanPwm = this.getFanPwm(newValue);
     },
-
   },
   
   methods: {
@@ -194,7 +183,7 @@ export default {
       // Trigger submit handler
       this.handleSubmit()
     },
-    handleSubmit() {
+    async handleSubmit() {
       const isChange = (name, value) => {
         const currentPwm = this.getPwm(this.itemsFan);
         let result = false;
@@ -214,8 +203,13 @@ export default {
         }
       })
 
-      this.$store.dispatch('sensors/putTestSpeedFan', difference);
       this.closeModal();
+      const response = await this.$store.dispatch('sensors/putTestSpeedFan', difference);
+      if(response){
+        this.successToast(this.$t('pageSensors.modal.fansControllerSuccesChenged'));
+      }else{
+        this.successToast(this.$t('pageSensors.modal.fansControllerFailChenged'));
+      }
     },
     assignStyle(e){
       const value = e.target.value

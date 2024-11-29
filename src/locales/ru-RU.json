@@ -924,7 +924,9 @@
       "fansControllerTitle": "Управление вентиляторами",
       "fansControllerModeTitle": "Режимы",
       "fansControllerManualSettings": "Ручная настройка",
-      "fansControllerSpeed": "Скорость"
+      "fansControllerSpeed": "Скорость",
+      "fansControllerSuccesChenged": "Скорость вращения измененна",
+      "fansControllerFailChenged": "Ошибка настройки вращения"
     }
   },
   "pageSerialOverLan": {

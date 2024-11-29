@@ -15,18 +15,24 @@ const router = new VueRouter({
   routes,
   linkExactActiveClass: 'nav-link--current',
 });
-const authentication = () => store.getters['authentication/isLoggedIn'];
-const downloading = () => store.getters['startRequestGlobal/downloading'];
+const isAuthentication = () => store.getters['authentication/isLoggedIn'];
+const isDownloading = () => store.getters['startRequestGlobal/downloading'];
+
 const pathLogin = '/login';
 const pathLoading = '/login/preloading';
+const pathChangePassword = '/change-password';
 
-// if (process.env.NODE_ENV === 'production') {
-  router.beforeEach((to, from, next) => {
-    const pathCurrent = to.path;
-    if (to.matched.some((record) => record.meta.requiresAuth)) {
-      if (!authentication() && pathCurrent != pathLogin) {
+router.beforeEach((to, from, next) => {
+  const pathCurrent = to.path;
+  
+  if (to.matched.some((record) => record.meta.requiresAuth)) {
+      if (!isAuthentication()) {        
         next(pathLogin);
-      } else if (!downloading() && pathCurrent != pathLoading) {
+      }
+      else if(pathCurrent == pathChangePassword){
+        next()
+      }
+      else if (!isDownloading() && pathCurrent != pathLoading) {
         next(pathLoading);
       } else {
         next();
@@ -36,21 +42,5 @@ const pathLoading = '/login/preloading';
       next();
     }
   });
-// } else {
-//   router.beforeEach((to, from, next) => {
-//     const pathCurrent = to.path;
-//     if (to.matched.some((record) => record.meta.requiresAuth)) {
-//         if (!downloading() && pathCurrent != pathLoading) {
-//         next(pathLoading);
-//       } else {
-//         next();
-//         return;
-//       } 
-//     }
-//     else {
-//       next();
-//     }
-//   });
-// }
 
 export default router;
