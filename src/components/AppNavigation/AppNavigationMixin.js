@@ -128,6 +128,11 @@ const AppNavigationMixin = {
               label: this.$t('appNavigation.remoteLogs'),
               route: '/settings/remote-logs',
             },
+            {
+              id: 'snmp',
+              label: this.$t('appNavigation.snmp'),
+              route: '/settings/snmp',
+            },
           ],
         },
         {

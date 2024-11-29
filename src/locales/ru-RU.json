@@ -120,6 +120,7 @@
     "userManagement": "@:appPageTitle.userManagement",
     "network": "@:appPageTitle.network",
     "remoteLogs": "@:appPageTitle.remoteLogs",
+    "snmp": "@:appPageTitle.snmp",
     "overview": "@:appPageTitle.overview",
     "primaryNavigation": "Основная навигация",
     "postCodeLogs": "@:appPageTitle.postCodeLogs",
@@ -151,6 +152,7 @@
     "login": "Логин",
     "network": "Сеть",
     "remoteLogs": "Сетевые журналы",
+    "snmp": "SNMP",
     "overview": "Обзор",
     "pageNotFound": "Страница не найдена",
     "postCodeLogs": "Логи POST кодов",
@@ -738,7 +740,19 @@
       "userName": "Имя пользователя",
       "userPass": "Пароль",
       "srcEmail": "Email отправителя",
-      "destEmail": "Email получателя"
+      "destEmail": "Email получателя",
+      "trapType": "Протокола SNMP оповещений",
+      "community": "Сообщество",
+      "user": "Имя пользователя для доступа к SNMP мониторингу",
+      "authProt": "Протокол для аутентификации пользователя",
+      "authPass": "Пароль для аутентификации пользователя",
+      "privProt": "Протокол для защиты передаваемых данных",
+      "privPass": "Пароль для защиты передаваемых данных",
+      "engineIdType": "Тип идентификатор SNMP устройства",
+      "engineIdTypeDef": "SNMP идунтификатор устройства",
+      "engineIdTypeText": "Текстовый формат",
+      "engineIdTypeHex": "Шестнадцатиричный формат",
+      "engineIdData": "Идентификатор SNMP устройства"
     },
     "table": {
       "id": "Номер",
@@ -750,7 +764,12 @@
       "userName": "Имя пользователя",
       "userPass": "Пароль",
       "srcEmail": "Email отправителя",
-      "destEmail": "Email получателя"
+      "destEmail": "Email получателя",
+      "serverTrapType": "Тип",
+      "serverCommunity": "Сообщество",
+      "serverUser": "Пользователь",
+      "serverAuthProt": "Аутентификация",
+      "serverPrivProt": "Защита передачи"
     },
     "toast": {
       "errorAddRemoteLog": "Ошибка создания rsyslog конфигурации.",
@@ -770,7 +789,9 @@
       "errorDeleteRemoteSNMPLog": "Ошибка удаления SNMP конфигурацию удаленного журнала.",
       "successDeleteRemoteSNMPLog": "Успешное удаление %{server}:%{serverPort} SNMP конфигурацию удаленного журнала.",
       "errorUpdateRemoteSNMPLog": "Ошибка обновления SNMP конфигурацию удаленного журнала.",
-      "successUpdateRemoteSNMPLog": "Успешное обновление %{server}:%{serverPort} SNMP конфигурацию удаленного журнала."
+      "successUpdateRemoteSNMPLog": "Успешное обновление %{server}:%{serverPort} SNMP конфигурацию удаленного журнала.",
+      "errorLoadAuthProtList": "Ошибка загрузки настроек SNMP аутентификации.",
+      "errorLoadAuthProtList": "Ошибка загрузки настроек SNMP криптозащиты передаваемых данных."
     }
   },
   "pagePageNotFound": {
@@ -787,6 +808,42 @@
     "toast": {
       "errorSaveSettings": "Ошибка сохранения настроек.",
       "successSaveSettings": "Политика восстановления питания успешно сохранена."
+    }
+  },
+  "pageSnmp": {
+    "description": "Настройте SNMP мониторинг для получения информации о состоянии сервера.",
+	"enableV1": "Доступ к SNMP мониторингу по протоколу V1",
+	"enableV2C": "Доступ к SNMP мониторингу по протоколу V2c",
+	"enableV3": "Доступ к SNMP мониторингу по протоколу V3",
+	"community": "Сообщество",
+	"user": "Имя пользователя для доступа к SNMP мониторингу",
+	"authProt": "Протокол для аутентификации пользователя",
+	"authPass": "Пароль для аутентификации пользователя",
+	"authPassRep": "Повторите пароль для аутентификации пользователя",
+	"privProt": "Протокол для защиты передаваемых данных",
+	"privPass": "Пароль для защиты передаваемых данных",
+	"privPassRep": "Повторите пароль для защиты передаваемых данных",
+	"engineId": "Идентификатор SNMP устройства",
+	"withoutAuth": "Не использовать аутентификацию",
+	"withoutPriv": "Не использовать шифрование при передаче данных",
+    "toast": {
+      "successSaveSnmpSettings": "Настройки SNMP мониторинга успешно сохранена.",
+	  "errorLoadAuthProtList": "Ошибка загрузки настроек SNMP аутентификации.",
+	  "errorLoadAuthProtList": "Ошибка загрузки настроек SNMP криптозащиты передаваемых данных.",
+	  "errorLoadSnmpSettings": "Ошибка загрузки настроек SNMP",
+	  "errorSaveSnmpSettings": "Ошибка сохранения настроек SNMP.",
+	  "errorCommunityInvalidSymbols": "Поле 'Community' содержит недопустимые символы.",
+	  "errorCommunityInvalidLength": "Поле 'Community' имеет недопустимую длину.",
+	  "errorUserInvalidSymbols": "Поле 'User' содержит недопустимые символы.",
+	  "errorUserInvalidLength": "Поле 'User' имеет недопустимую длину.",
+      "errorAuthPassInvalidSymbols": "Поле 'AuthPass' содержит недопустимые символы.",
+      "errorAuthPassInvalidLength": "Поле 'AuthPass' имеет недопустимую длину.",
+      "errorAuthPassCheckFailed": "'AuthPass' не правильно повторен.",
+      "errorPrivPassInvalidSymbols": "Поле 'PrivPass' содержит недопустимые символы.",
+      "errorPrivPassInvalidLength": "Поле 'PrivPass' имеет недопустимую длину.",
+      "errorPrivPassCheckFailed": "'PrivPass' не правильно повторен.",
+	  "errorEngineIdInvalidSymbols": "Поле 'EngineId' содержит недопустимые символы.",
+	  "errorEngineIdInvalidLength": "Поле 'EngineId' имеет недопустимую длину."
     }
   },
   "pageRebootBmc": {

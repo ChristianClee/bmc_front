@@ -15,6 +15,7 @@ import Login from '@/views/Login';
 import LoginLayout from '@/layouts/LoginLayout';
 import Network from '@/views/Settings/Network';
 import RemoteLogs from '@/views/Settings/RemoteLogs';
+import Snmp from '@/views/Settings/Snmp';
 import Overview from '@/views/Overview';
 import PageNotFound from '@/views/PageNotFound';
 import PostCodeLogs from '@/views/Logs/PostCodeLogs';
@@ -231,6 +232,14 @@ const routes = [
         component: RemoteLogs,
         meta: {
           title: i18n.t('appPageTitle.remoteLogs'),
+        },
+      },
+      {
+        path: '/settings/snmp',
+        name: 'snmp',
+        component: Snmp,
+        meta: {
+          title: i18n.t('appPageTitle.snmp'),
         },
       },
       {

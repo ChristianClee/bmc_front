@@ -133,6 +133,8 @@
     />
     <modal-update-remote-snmp-log
       :remote-snmp-log="modalRemoteSNMPLog"
+      :auth-prot-options="modalRemoteSNMPAuthProtOptions"
+      :priv-prot-options="modalRemoteSNMPPrivProtOptions"
       @ok="onSNMPModalOk"
     />
   </b-container>
@@ -256,6 +258,8 @@ export default {
         },
       ],
       modalRemoteSNMPLog: null,
+      modalRemoteSNMPAuthProtOptions: [],
+      modalRemoteSNMPPrivProtOptions: [],
       snmpFields: [
         //{
         //  key: 'id',
@@ -276,6 +280,26 @@ export default {
         {
           key: 'serverPort',
           label: this.$t('pageRemoteLogs.table.serverPort'),
+        },
+        {
+          key: 'serverTrapType',
+          label: this.$t('pageRemoteLogs.table.serverTrapType'),
+        },
+        {
+          key: 'serverCommunity',
+          label: this.$t('pageRemoteLogs.table.serverCommunity'),
+        },
+        {
+          key: 'serverUser',
+          label: this.$t('pageRemoteLogs.table.serverUser'),
+        },
+        {
+          key: 'serverAuthProt',
+          label: this.$t('pageRemoteLogs.table.serverAuthProt'),
+        },
+        {
+          key: 'serverPrivProt',
+          label: this.$t('pageRemoteLogs.table.serverPrivProt'),
         },
         {
           key: 'actions',
@@ -610,8 +634,21 @@ export default {
       }
     },
     initModalUpdateRemoteSNMPLog(remoteSNMPLog = null) {
-      this.modalRemoteSNMPLog = remoteSNMPLog;
-      this.$bvModal.show('update-remote-snmp-log');
+      this.startLoader();
+      Promise.all([
+        this.$store.dispatch('remoteSNMPLogs/getAuthProtList'),
+        this.$store.dispatch('remoteSNMPLogs/getPrivProtList'),
+      ]).finally(() => {
+        this.endLoader();
+        this.modalRemoteSNMPLog = remoteSNMPLog;
+        this.modalRemoteSNMPAuthProtOptions = this.$store.getters[
+          'remoteSNMPLogs/authProtList'
+        ];
+        this.modalRemoteSNMPPrivProtOptions = this.$store.getters[
+          'remoteSNMPLogs/privProtList'
+        ];
+        this.$bvModal.show('update-remote-snmp-log');
+      });
     },
     initModalDeleteRemoteSNMPLog(remoteSNMPLog) {
       this.$bvModal
@@ -642,7 +679,22 @@ export default {
         .catch(({ message }) => this.errorToast(message))
         .finally(() => this.endLoader());
     },
-    onSNMPModalOk({ severity, substr, server, serverPort, location }) {
+    onSNMPModalOk({
+      severity,
+      substr,
+      server,
+      serverPort,
+      location,
+      serverTrapType,
+      serverCommunity,
+      serverUser,
+      serverAuthProt,
+      serverAuthPass,
+      serverPrivProt,
+      serverPrivPass,
+      serverEngineIdType,
+      serverEngineIdData,
+    }) {
       if (location) {
         // Replace an existing remote log
         this.updateRemoteSNMPLog(
@@ -650,14 +702,53 @@ export default {
           substr,
           server,
           serverPort,
-          location
+          location,
+          serverTrapType,
+          serverCommunity,
+          serverUser,
+          serverAuthProt,
+          serverAuthPass,
+          serverPrivProt,
+          serverPrivPass,
+          serverEngineIdType,
+          serverEngineIdData
         );
       } else {
         // Upload a new remote log
-        this.addNewRemoteSNMPLog(severity, substr, server, serverPort);
+        this.addNewRemoteSNMPLog(
+          severity,
+          substr,
+          server,
+          serverPort,
+          location,
+          serverTrapType,
+          serverCommunity,
+          serverUser,
+          serverAuthProt,
+          serverAuthPass,
+          serverPrivProt,
+          serverPrivPass,
+          serverEngineIdType,
+          serverEngineIdData
+        );
       }
     },
-    addNewRemoteSNMPLog(severity, substr, server, serverPort) {
+    addNewRemoteSNMPLog(
+      severity,
+      substr,
+      server,
+      serverPort,
+      location,
+      serverTrapType,
+      serverCommunity,
+      serverUser,
+      serverAuthProt,
+      serverAuthPass,
+      serverPrivProt,
+      serverPrivPass,
+      serverEngineIdType,
+      serverEngineIdData
+    ) {
       this.startLoader();
       this.$store
         .dispatch('remoteSNMPLogs/addNewRemoteSNMPLog', {
@@ -665,12 +756,36 @@ export default {
           substr,
           server,
           serverPort,
+          serverTrapType,
+          serverCommunity,
+          serverUser,
+          serverAuthProt,
+          serverAuthPass,
+          serverPrivProt,
+          serverPrivPass,
+          serverEngineIdType,
+          serverEngineIdData,
         })
         .then((success) => this.successToast(success))
         .catch(({ message }) => this.errorToast(message))
         .finally(() => this.endLoader());
     },
-    updateRemoteSNMPLog(severity, substr, server, serverPort, location) {
+    updateRemoteSNMPLog(
+      severity,
+      substr,
+      server,
+      serverPort,
+      location,
+      serverTrapType,
+      serverCommunity,
+      serverUser,
+      serverAuthProt,
+      serverAuthPass,
+      serverPrivProt,
+      serverPrivPass,
+      serverEngineIdType,
+      serverEngineIdData
+    ) {
       this.startLoader();
       this.$store
         .dispatch('remoteSNMPLogs/updateRemoteSNMPLog', {
@@ -679,6 +794,15 @@ export default {
           server,
           serverPort,
           location,
+          serverTrapType,
+          serverCommunity,
+          serverUser,
+          serverAuthProt,
+          serverAuthPass,
+          serverPrivProt,
+          serverPrivPass,
+          serverEngineIdType,
+          serverEngineIdData,
         })
         .then((success) => this.successToast(success))
         .catch(({ message }) => this.errorToast(message))

@@ -120,6 +120,7 @@
     "userManagement": "@:appPageTitle.userManagement",
     "network": "@:appPageTitle.network",
     "remoteLogs": "@:appPageTitle.remoteLogs",
+    "snmp": "@:appPageTitle.snmp",
     "overview": "@:appPageTitle.overview",
     "primaryNavigation": "Primary navigation",
     "postCodeLogs": "@:appPageTitle.postCodeLogs",
@@ -151,6 +152,7 @@
     "login": "Login",
     "network": "Network",
     "remoteLogs": "Remote Logs",
+    "snmp": "SNMP",
     "overview": "Overview",
     "pageNotFound": "Page not found",
     "postCodeLogs": "POST code logs",
@@ -740,7 +742,19 @@
       "userName": "User name",
       "userPass": "User password",
       "srcEmail": "Source email",
-      "destEmail": "Destination email"
+      "destEmail": "Destination email",
+      "trapType": "Protocol of SNMP alerts",
+      "community": "Community",
+      "user": "User name for access to SNMP monitoring",
+      "authProt": "Authentication protocol",
+      "authPass": "Password for authentication protocol",
+      "privProt": "Data transfer protocol",
+      "privPass": "Password for data transfer protocol",
+      "engineIdType": "Type of SNMP device identificator",
+      "engineIdTypeDef": "Identificator of SNMP device",
+      "engineIdTypeText": "Text format",
+      "engineIdTypeHex": "Hex format",
+      "engineIdData": "Identificator of SNMP device"
     },
     "table": {
       "id": "Number",
@@ -752,7 +766,12 @@
       "userName": "User name",
       "userPass": "User password",
       "srcEmail": "Source email",
-      "destEmail": "Destination email"
+      "destEmail": "Destination email",
+      "serverTrapType": "Type",
+      "serverCommunity": "Community",
+      "serverUser": "User",
+      "serverAuthProt": "Authentication",
+      "serverPrivProt": "Transfer protection"
     },
     "toast": {
       "errorAddRemoteLog": "Error adding rsyslog configuration.",
@@ -772,7 +791,9 @@
       "errorDeleteRemoteSNMPLog": "Error deleting remote log SNMP configuration.",
       "successDeleteRemoteSNMPLog": "Successfully deleted %{server}:%{serverPort} remote log SNMP configuration.",
       "errorUpdateRemoteSNMPLog": "Error updating remote log SNMP configuration.",
-      "successUpdateRemoteSNMPLog": "Successfully updated %{server}:%{serverPort} remote log SNMP configuration."
+      "successUpdateRemoteSNMPLog": "Successfully updated %{server}:%{serverPort} remote log SNMP configuration.",
+      "errorLoadAuthProtList": "Error lodaing SNMP authentication settings.",
+      "errorLoadAuthProtList": "Error lodaing SNMP privacy transfer settings."
     }
   },
   "pagePageNotFound": {
@@ -789,6 +810,42 @@
     "toast": {
       "errorSaveSettings": "Error saving settings.",
       "successSaveSettings": "Power restore policy updated successfully."
+    }
+  },
+  "pageSnmp": {
+    "description": "Configure SNMP monitoring for getting server status information.",
+	"enableV1": "Access to SNMP monitoring via V1 protocol",
+	"enableV2C": "Access to SNMP monitoring via V2c protocol",
+	"enableV3": "Access to SNMP monitoring via V3 protocol",
+	"community": "Community",
+	"user": "User name for access to SNMP monitoring",
+	"authProt": "Authentication protocol",
+	"authPass": "Password for authentication protocol",
+	"authPassRep": "Repeat password for authentication protocol",
+	"privProt": "Data transfer protocol",
+	"privPass": "Password for data transfer protocol",
+	"privPassRep": "Repeat password for data transfer protocol",
+	"engineId": "Identificator of SNMP device",
+	"withoutAuth": "Don't use authentication",
+	"withoutPriv": "Don't use encryption data transfer",
+    "toast": {
+      "successSaveSnmpSettings": "SNMP monitoring settings updated successfully.",
+	  "errorLoadAuthProtList": "Error lodaing SNMP authentication settings.",
+	  "errorLoadAuthProtList": "Error lodaing SNMP privacy transfer settings.",
+	  "errorLoadSnmpSettings": "Error lodaing SNMP settings.",
+	  "errorSaveSnmpSettings": "Error saving SNMP settings.",
+	  "errorCommunityInvalidSymbols": "Field 'Community' contents invalid symbols.",
+	  "errorCommunityInvalidLength": "Field 'Community' has invalid length.",
+	  "errorUserInvalidSymbols": "Field 'User' contents invalid symbols.",
+	  "errorUserInvalidLength": "Field 'User' has invalid length.",
+      "errorAuthPassInvalidSymbols": "Field 'AuthPass' contents invalid symbols.",
+      "errorAuthPassInvalidLength": "Field 'AuthPass' has invalid length.",
+      "errorAuthPassCheckFailed": "'AuthPass' repeated incorrectly.",
+      "errorPrivPassInvalidSymbols": "Field 'PrivPass' contents invalid symbols.",
+      "errorPrivPassInvalidLength": "Field 'PrivPass' has invalid length.",
+      "errorPrivPassCheckFailed": "'PrivPass' repeated incorrectly.",
+      "errorEngineIdInvalidSymbols": "Field 'EngineId' contents invalid symbols.",
+      "errorEngineIdInvalidLength": "Field 'EngineId' has invalid length."
     }
   },
   "pageRebootBmc": {

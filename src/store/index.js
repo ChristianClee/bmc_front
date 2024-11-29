@@ -16,6 +16,7 @@ import NetworkStore from './modules/Settings/NetworkStore';
 import RemoteLogsStore from './modules/Settings/RemoteLogsStore';
 import RemoteEmailLogsStore from './modules/Settings/RemoteEmailLogsStore';
 import RemoteSNMPLogsStore from './modules/Settings/RemoteSNMPLogsStore';
+import SnmpStore from './modules/Settings/SnmpStore';
 import EventLogStore from './modules/Logs/EventLogStore';
 import SensorsStore from './modules/HardwareStatus/SensorsStore';
 import ServerLedStore from './modules/HardwareStatus/ServerLedStore';
@@ -65,6 +66,7 @@ export default new Vuex.Store({
     powerSupply: PowerSupplyStore,
     network: NetworkStore,
     remoteLogs: RemoteLogsStore,
+    snmp: SnmpStore,
     remoteEmailLogs: RemoteEmailLogsStore,
     remoteSNMPLogs: RemoteSNMPLogsStore,
     eventLog: EventLogStore,
