@@ -147,6 +147,7 @@
 </template>
 
 <script>
+/*eslint-disable*/
 import IconDownload from '@carbon/icons-vue/es/download/20';
 import IconExport from '@carbon/icons-vue/es/document--export/20';
 import { omit } from 'lodash';
@@ -260,7 +261,8 @@ export default {
         : this.filteredLogs.length;
     },
     allLogs() {
-      return this.$store.getters['postCodeLogs/allPostCodes'].map(
+      const postCodeLogs = this.$store.getters['postCodeLogs/allPostCodes']
+      return postCodeLogs.map(
         (postCodes) => {
           return {
             ...postCodes,
@@ -296,10 +298,17 @@ export default {
     },
   },
   created() {
+
+
     this.startLoader();
-    this.$store
-      .dispatch('postCodeLogs/getPostCodesLogData')
-      .finally(() => this.endLoader());
+    const isDownloaded = this.$store.getters['postCodeLogs/isDownloaded']
+    if(isDownloaded){
+      this.endLoader()
+    }else{
+      new Promise((resolve) => {
+        this.$root.$on('post-code-status-complete', () => resolve());
+      }).finally(async() => this.endLoader())
+    }
   },
   methods: {
     exportAllLogsString() {

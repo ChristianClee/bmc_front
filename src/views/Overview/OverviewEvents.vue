@@ -31,6 +31,7 @@
 </template>
 
 <script>
+/*eslint-disable*/
 import OverviewCard from './OverviewCard';
 import StatusIcon from '@/components/Global/StatusIcon';
 import DataFormatterMixin from '@/components/Mixins/DataFormatterMixin';
@@ -58,13 +59,11 @@ export default {
         });
     },
   },
-  created() {
-    this.$store.dispatch('eventLog/getStartEventLogData').finally(() => {
-      this.$root.$emit('overview-events-complete');
-      // console.log(this.$store.getters['startRequestGlobal/downloading'])
-      // console.log('overview-events-complete  FINISH')
-    });
-  },
+  // created() {
+    // this.$store.dispatch('eventLog/getStartEventLogData').finally(() => {
+    //   this.$root.$emit('overview-events-complete');
+    // });
+  // },
   methods: {
     exportFileNameByDate() {
       // Create export file name based on date

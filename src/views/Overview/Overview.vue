@@ -63,9 +63,9 @@ export default {
     // const dumpsPromise = new Promise((resolve) => {
     //   this.$root.$on('overview-dumps-complete', () => resolve());
     // });
-    const eventsPromise = new Promise((resolve) => {
-      this.$root.$on('overview-events-complete', () => resolve());
-    });
+    // const eventsPromise = new Promise((resolve) => {
+    //   this.$root.$on('overview-events-complete', () => resolve());
+    // });
     const firmwarePromise = new Promise((resolve) => {
       this.$root.$on('overview-firmware-complete', () => resolve());
     });
@@ -87,7 +87,7 @@ export default {
 
     Promise.all([
       // dumpsPromise, //?? это из оригинала
-      eventsPromise,
+      // eventsPromise,
       firmwarePromise,
       inventoryPromise,
       networkPromise,

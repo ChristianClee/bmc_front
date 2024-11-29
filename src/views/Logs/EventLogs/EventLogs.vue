@@ -437,9 +437,14 @@ export default {
   },
   created() {
     this.startLoader();
-    this.$store
-      .dispatch('eventLog/getStartEventLogData')
-      .finally(() => this.endLoader());
+    const isDownloaded = this.$store.getters['eventLog/isDownloaded'];
+    if (isDownloaded) {
+      this.endLoader();
+    } else {
+      new Promise((resolve) => {
+        this.$root.$on('event-code-status-complete', () => resolve());
+      }).finally(() => this.endLoader());
+    }
   },
   methods: {
     changelogStatus(row) {

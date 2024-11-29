@@ -25,87 +25,40 @@ const EventLogStore = {
   state: {
     allEvents: [],
     loadedEvents: false,
+    isDownloaded: false,
   },
   getters: {
     allEvents: (state) => state.allEvents,
     highPriorityEvents: (state) => getHighPriorityEvents(state.allEvents),
     healthStatus: (state) =>
       getHealthStatus(state.allEvents, state.loadedEvents),
+    isDownloaded: (state) => state.isDownloaded,
   },
   mutations: {
     setAllEvents: (state, allEvents) => {
       state.allEvents = allEvents;
       state.loadedEvents = true;
     },
+    setIsDownloaded: (state, data) => (state.isDownloaded = data),
   },
   actions: {
-    getStartEventLogData({ commit, rootGetters }) {
-      const entries = rootGetters['requestStore_1/entries'];
+    async getStartEventLogData({ commit, rootGetters }) {
+      const entries = rootGetters['lazyLoading/entries'];
       const members = entries ? entries.Members : [];
-      const eventLogs = members.map((log) => {
-        const {
-          Id,
-          Severity,
-          Created,
-          EntryType,
-          Message,
-          Name,
-          Modified,
-          Resolved,
-          AdditionalDataURI,
-        } = log;
-
-        return {
-          id: Id,
-          severity: Severity,
-          date: new Date(Created),
-          type: EntryType,
-          description: Message,
-          name: Name,
-          modifiedDate: new Date(Modified),
-          uri: log['@odata.id'],
-          filterByStatus: Resolved ? 'Resolved' : 'Unresolved',
-          status: Resolved, //true or false
-          additionalDataUri: AdditionalDataURI,
-        };
-      });
-      commit('setAllEvents', eventLogs);
+      commit('setAllEvents', getEventData(members));
+      commit('setIsDownloaded', true);
     },
     async getEventLogData({ commit }) {
+      commit('setIsDownloaded', false);
       return await api
         .get('/redfish/v1/Systems/system/LogServices/EventLog/Entries')
-        //.get('/redfish/v1/Managers/bmc/LogServices/Journal/Entries')
         .then(({ data: { Members = [] } = {} }) => {
-          const eventLogs = Members.map((log) => {
-            const {
-              Id,
-              Severity,
-              Created,
-              EntryType,
-              Message,
-              Name,
-              Modified,
-              Resolved,
-              AdditionalDataURI,
-            } = log;
-            return {
-              id: Id,
-              severity: Severity,
-              date: new Date(Created),
-              type: EntryType,
-              description: Message,
-              name: Name,
-              modifiedDate: new Date(Modified),
-              uri: log['@odata.id'],
-              filterByStatus: Resolved ? 'Resolved' : 'Unresolved',
-              status: Resolved, //true or false
-              additionalDataUri: AdditionalDataURI,
-            };
-          });
-          commit('setAllEvents', eventLogs);
+          commit('setAllEvents', getEventData(Members));
+          commit('setIsDownloaded', true);
         })
         .catch((error) => {
           console.log('Event Log Data:', error);
+          commit('setIsDownloaded', true);
         });
     },
     async deleteAllEventLogs({ dispatch }, data) {
@@ -254,3 +207,33 @@ const EventLogStore = {
 };
 
 export default EventLogStore;
+
+function getEventData(members) {
+  return members.map((item) => {
+    const {
+      Id,
+      Severity,
+      Created,
+      EntryType,
+      Message,
+      Name,
+      Modified,
+      Resolved,
+      AdditionalDataURI,
+    } = item;
+
+    return {
+      id: Id,
+      severity: Severity,
+      date: new Date(Created),
+      type: EntryType,
+      description: Message,
+      name: Name,
+      modifiedDate: new Date(Modified),
+      uri: item['@odata.id'],
+      filterByStatus: Resolved ? 'Resolved' : 'Unresolved',
+      status: Resolved, //true or false
+      additionalDataUri: AdditionalDataURI,
+    };
+  });
+}

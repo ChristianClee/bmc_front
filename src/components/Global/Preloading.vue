@@ -87,7 +87,7 @@ export default {
       let request_4;
       // let paginationFinish;
       
-      await this.$store // ! recommit back
+      await this.$store // ! recommit it back
         .dispatch('requestStore_1/getAllStartRequests_1')
         .finally(() => {
           request_1 = Date.now();
@@ -96,7 +96,7 @@ export default {
           this.$store.commit('startRequestGlobal/setTimeMainReq_1', result);
         });
     
-      await this.$store // ! recommit back
+      await this.$store // ! recommit it back
         .dispatch('requestStore_2/getAllStartRequests_2')
         .finally(() => {
           request_2 = Date.now();
@@ -105,7 +105,7 @@ export default {
           this.$store.commit('startRequestGlobal/setTimeRequest_2', result);
         });
 
-      await this.$store // ! recommit back
+      await this.$store // ! recommit it back
         .dispatch('requestStore_3/getAllStartRequests_3')
         .finally(() => {
           request_3 = Date.now();
@@ -114,7 +114,7 @@ export default {
           this.$store.commit('startRequestGlobal/setTimeRequest_3', result);
         });
 
-      await this.$store // ! recommit back
+      await this.$store // ! recommit it back
         .dispatch('requestStore_4/getAllStartRequests_4')
         .finally(() => {
           request_4 = Date.now();
@@ -122,7 +122,17 @@ export default {
           result = Math.round(result / 100) / 10;
           this.$store.commit('startRequestGlobal/setTimeRequest_4', result);
         });
-
+  
+      this.$store // ! recommit it back
+        .dispatch('lazyLoading/getAllLazyRequests')
+        .then(async() => {
+          await this.$store.dispatch('eventLog/getStartEventLogData')
+          await this.$store.dispatch('postCodeLogs/getPostCodesLogData')
+        })
+        .finally(() => {
+          this.$root.$emit('event-code-status-complete')
+          this.$root.$emit('post-code-status-complete')
+        })
       // await this.$store
       //   .dispatch('paginationRequests/getAllPaginationRequests')
       //   .finally(() => {
@@ -148,8 +158,10 @@ export default {
       this.$store.commit('startRequestGlobal/setAllTime', result);
       this.$store.commit('startRequestGlobal/setDownloading', true);
       setTimeout(() => {
-        window.location.hash = '/';
-      }, 1500);
+        window.location.hash = '/'; // ! recommit it back
+        // window.location.hash = '/logs/post-code-logs'; // ! remove it at futher
+      // }, 1500); // ! recommit it back
+      }, 500); // ! remove it at futher
     })();
   },
 };

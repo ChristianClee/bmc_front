@@ -1,37 +1,35 @@
-import api from '@/store/api';
-
+// import api from '@/store/api';
+/*eslint-disable*/
 const PostCodeLogsStore = {
   namespaced: true,
   state: {
     allPostCodes: [],
+    isDownloaded: false,
   },
   getters: {
     allPostCodes: (state) => state.allPostCodes,
+    isDownloaded: (state) => state.isDownloaded,
   },
   mutations: {
-    setAllPostCodes: (state, allPostCodes) =>
-      (state.allPostCodes = allPostCodes),
+    setAllPostCodes: (state, data) => (state.allPostCodes = data),
+    setIsDownloaded: (state, data) => (state.isDownloaded = data),
   },
   actions: {
-    async getPostCodesLogData({ commit }) {
-      return await api
-        .get('/redfish/v1/Systems/system/LogServices/PostCodes/Entries')
-        .then(({ data: { Members = [] } = {} }) => {
-          const postCodeLogs = Members.map((log) => {
-            const { Created, MessageArgs, AdditionalDataURI } = log;
-            return {
-              date: new Date(Created),
-              bootCount: MessageArgs[0],
-              timeStampOffset: MessageArgs[1],
-              postCode: MessageArgs[2],
-              uri: AdditionalDataURI,
-            };
-          });
-          commit('setAllPostCodes', postCodeLogs);
-        })
-        .catch((error) => {
-          console.log('POST Codes Log Data:', error);
-        });
+    getPostCodesLogData({ commit, rootGetters }) {
+      const posts = rootGetters['lazyLoading/posts'];
+      const members = posts ? posts.Members : [];
+      const postCodeLogs = members.map((log) => {
+        const { Created, MessageArgs, AdditionalDataURI } = log;
+        return {
+          date: new Date(Created),
+          bootCount: MessageArgs[0],
+          timeStampOffset: MessageArgs[1],
+          postCode: MessageArgs[2],
+          uri: AdditionalDataURI,
+        };
+      });
+      commit('setAllPostCodes', postCodeLogs);
+      commit('setIsDownloaded', true);
     },
   },
 };

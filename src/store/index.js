@@ -37,6 +37,7 @@ import StartRequestStore_3 from './modules/StartRequests/StartRequests_3';
 import StartRequestStore_4 from './modules/StartRequests/StartRequests_4';
 import StartRequestGlobal from './modules/StartRequests/startRequestGlobal';
 import PaginationRequests from './modules/StartRequests/PaginationRequests';
+import LazyLoading from './modules/StartRequests/LazyLoading';
 import PciStore from './modules/HardwareStatus/PciStore';
 
 import WebSocketPlugin from './plugins/WebSocketPlugin';
@@ -89,6 +90,7 @@ export default new Vuex.Store({
     paginationRequests: PaginationRequests,
     startRequestGlobal: StartRequestGlobal,
     pci: PciStore,
+    lazyLoading: LazyLoading,
   },
   plugins: [WebSocketPlugin],
 });

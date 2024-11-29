@@ -3,7 +3,7 @@ import api from '@/store/api';
 const StartRequest_1 = {
   namespaced: true,
   state: {
-    entries: null,
+    // entries: null,
     bios: null,
     bmc: null,
     firmwareInventory: null,
@@ -17,7 +17,7 @@ const StartRequest_1 = {
     PCIeDevices: null,
   },
   getters: {
-    entries: (state) => state.entries,
+    // entries: (state) => state.entries,
     bios: (state) => state.bios,
     bmc: (state) => state.bmc,
     firmwareInventory: (state) => state.firmwareInventory,
@@ -31,7 +31,7 @@ const StartRequest_1 = {
     PCIeDevices: (state) => state.PCIeDevices,
   },
   mutations: {
-    setEntries: (state, data) => (state.entries = data),
+    // setEntries: (state, data) => (state.entries = data),
     setBios: (state, data) => (state.bios = data),
     setBmc: (state, data) => (state.bmc = data),
     setFirmwareInventory: (state, data) => (state.firmwareInventory = data),
@@ -46,7 +46,7 @@ const StartRequest_1 = {
   },
   actions: {
     async getAllStartRequests_1({ dispatch }) {
-      await dispatch('getEntries');
+      // await dispatch('getEntries');
       await dispatch('getBios');
       await dispatch('getBmc');
       await dispatch('getFirmwareInventory');
@@ -59,15 +59,15 @@ const StartRequest_1 = {
       await dispatch('getProcessors');
       await dispatch('getPCIeDevices');
     },
-    async getEntries({ commit }) {
-      const path = '/redfish/v1/Systems/system/LogServices/EventLog/Entries';
-      const setProperty = 'setEntries';
-      try {
-        await getRequest(setProperty, path, commit);
-      } catch {
-        (e) => errorMessage(e, path);
-      }
-    },
+    // async getEntries({ commit }) {
+    //   const path = '/redfish/v1/Systems/system/LogServices/EventLog/Entries';
+    //   const setProperty = 'setEntries';
+    //   try {
+    //     await getRequest(setProperty, path, commit);
+    //   } catch {
+    //     (e) => errorMessage(e, path);
+    //   }
+    // },
     async getBios({ commit }) {
       const path = '/redfish/v1/Systems/system/Bios';
       const setProperty = 'setBios';

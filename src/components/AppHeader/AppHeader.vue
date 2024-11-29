@@ -50,6 +50,7 @@
         <!-- Right aligned nav items -->
         <b-navbar-nav class="ml-auto helper-menu">
           <b-nav-item
+            v-if="isDownload"
             to="/logs/event-logs"
             data-test-id="appHeader-container-health"
           >
@@ -189,6 +190,9 @@ export default {
     username() {
       return this.$store.getters['global/username'];
     },
+    isDownload() {
+      return this.$store.getters['eventLog/isDownloaded']
+    }
   },
   watch: {
     isAuthorized(value) {
@@ -204,7 +208,6 @@ export default {
     // on available browser cookies
     this.$store.dispatch('authentication/resetStoreState');
     this.getSystemInfo();
-    this.getEvents();
   },
   mounted() {
     this.$root.$on(
@@ -215,9 +218,6 @@ export default {
   methods: {
     getSystemInfo() {
       this.$store.dispatch('global/getSystemInfo');
-    },
-    getEvents() {
-      this.$store.dispatch('eventLog/getStartEventLogData');
     },
     refresh() {
       this.$emit('refresh');
