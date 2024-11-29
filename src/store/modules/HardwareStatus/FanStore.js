@@ -21,10 +21,23 @@ const FanStore = {
           Status = {},
           PartNumber,
           SerialNumber,
+          LowerThresholdCritical,
         } = fan;
+        let health = undefined;
+        switch (true) {
+          case parseInt(Reading) === 0:
+            health = 'Critical';
+            break;
+          case parseInt(LowerThresholdCritical) > parseInt(Reading):
+            health = 'Warning';
+            break;
+          default:
+            health = 'OK';
+        }
         return {
           id: MemberId,
-          health: Status.Health,
+          // health: Status.Health,
+          health,
           partNumber: PartNumber,
           serialNumber: SerialNumber,
           healthRollup: Status.HealthRollup,
