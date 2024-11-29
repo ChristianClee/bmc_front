@@ -15,16 +15,18 @@ const router = new VueRouter({
   linkExactActiveClass: 'nav-link--current',
 });
 
-router.beforeEach((to, from, next) => {
-  if (to.matched.some((record) => record.meta.requiresAuth)) {
-    if (store.getters['authentication/isLoggedIn']) {
+if (process.env.NODE_ENV === 'production') {
+  router.beforeEach((to, from, next) => {
+    if (to.matched.some((record) => record.meta.requiresAuth)) {
+      if (store.getters['authentication/isLoggedIn']) {
+        next();
+        return;
+      }
+      next('/login');
+    } else {
       next();
-      return;
     }
-    next('/login');
-  } else {
-    next();
-  }
-});
+  });
+}
 
 export default router;
