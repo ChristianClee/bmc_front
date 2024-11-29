@@ -160,7 +160,10 @@
 
           <!-- Severity column -->
           <template #cell(severity)="{ value }">
-            <status-icon v-if="value" :status="statusIcon(value)" />
+            <status-icon
+              v-if="value"
+              :status="statusIcon(value == 'Info' ? 'OK' : value)"
+            />
             {{ value }}
           </template>
           <!-- Date column -->

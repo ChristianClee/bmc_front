@@ -39,8 +39,10 @@ const EventLogStore = {
   },
   actions: {
     async getEventLogData({ commit }) {
+      console.log('EventLogStore::getEventLogData');
       return await api
         .get('/redfish/v1/Systems/system/LogServices/EventLog/Entries')
+        //.get('/redfish/v1/Managers/bmc/LogServices/Journal/Entries')
         .then(({ data: { Members = [] } = {} }) => {
           const eventLogs = Members.map((log) => {
             const {
