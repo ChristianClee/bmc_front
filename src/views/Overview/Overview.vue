@@ -27,7 +27,7 @@
 
 <script>
 import LoadingBarMixin from '@/components/Mixins/LoadingBarMixin';
-import OverviewDumps from './OverviewDumps.vue';
+// import OverviewDumps from './OverviewDumps.vue';
 import OverviewEvents from './OverviewEvents.vue';
 import OverviewFirmware from './OverviewFirmware.vue';
 import OverviewInventory from './OverviewInventory.vue';
@@ -41,7 +41,7 @@ import PageTitle from '@/components/Global/PageTitle';
 export default {
   name: 'Overview',
   components: {
-    OverviewDumps,
+    // OverviewDumps,
     OverviewEvents,
     OverviewFirmware,
     OverviewInventory,
@@ -60,9 +60,9 @@ export default {
   },
   created() {
     this.startLoader();
-    const dumpsPromise = new Promise((resolve) => {
-      this.$root.$on('overview-dumps-complete', () => resolve());
-    });
+    // const dumpsPromise = new Promise((resolve) => {
+    //   this.$root.$on('overview-dumps-complete', () => resolve());
+    // });
     const eventsPromise = new Promise((resolve) => {
       this.$root.$on('overview-events-complete', () => resolve());
     });
@@ -86,7 +86,7 @@ export default {
     });
 
     Promise.all([
-      dumpsPromise,
+      // dumpsPromise,
       eventsPromise,
       firmwarePromise,
       inventoryPromise,
