@@ -299,7 +299,7 @@ export default {
   },
   created() {
 
-
+    
     this.startLoader();
     const isDownloaded = this.$store.getters['postCodeLogs/isDownloaded']
     if(isDownloaded){

@@ -83,6 +83,8 @@ export default {
 }
 
 .login-aside {
+  position: relative;
+  z-index: 2;
   display: flex;
   align-items: flex-end;
   justify-content: flex-end;
@@ -108,5 +110,9 @@ export default {
     margin-left: $spacer * 1.5;
     vertical-align: middle;
   }
+}
+.login-brand {
+  position: relative;
+  z-index: 3;
 }
 </style>
