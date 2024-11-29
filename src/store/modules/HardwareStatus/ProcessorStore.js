@@ -62,7 +62,7 @@ const ProcessorStore = {
   },
   actions: {
     getStartProcessorsInfo({ commit, rootGetters }) {
-      const data = rootGetters['podRequestStore/processors'];
+      const data = rootGetters['requestStore_2/processors'];
       if (!data) return;
       commit('setProcessorsInfo', data);
     },

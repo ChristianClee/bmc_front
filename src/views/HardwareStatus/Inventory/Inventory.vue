@@ -1,7 +1,6 @@
 <template>
   <b-container fluid="xl">
     <page-title />
-
     <!-- Service indicators -->
     <service-indicator />
 
@@ -51,6 +50,7 @@
 </template>
 
 <script>
+/* eslint-disable */
 import PageTitle from '@/components/Global/PageTitle';
 import ServiceIndicator from './InventoryServiceIndicator';
 import TableSystem from './InventoryTableSystem';

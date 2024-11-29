@@ -73,7 +73,7 @@ const GlobalStore = {
   },
   actions: {
     getStartBmcTime({ commit, rootGetters }) {
-      const bmc = rootGetters['requestStore/bmc'];
+      const bmc = rootGetters['requestStore_1/bmc'];
       if (!bmc) return;
       const bmcDateTime = bmc.DateTime;
       const date = new Date(bmcDateTime);

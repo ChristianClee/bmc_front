@@ -40,7 +40,7 @@ const EventLogStore = {
   },
   actions: {
     getStartEventLogData({ commit, rootGetters }) {
-      const entries = rootGetters['requestStore/entries'];
+      const entries = rootGetters['requestStore_1/entries'];
       const members = entries ? entries.Members : [];
       const eventLogs = members.map((log) => {
         const {

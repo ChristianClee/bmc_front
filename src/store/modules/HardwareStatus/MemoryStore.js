@@ -55,7 +55,7 @@ const MemoryStore = {
   },
   actions: {
     getStartDimms({ commit, rootGetters }) {
-      const data = rootGetters['podRequestStore/memory'];
+      const data = rootGetters['requestStore_2/memory'];
       if (!data) return;
       commit('setMemoryInfo', data);
     },

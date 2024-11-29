@@ -1,6 +1,6 @@
 import api from '@/store/api';
 
-const StartRequestStore = {
+const StartRequest_1 = {
   namespaced: true,
   state: {
     entries: null,
@@ -45,7 +45,7 @@ const StartRequestStore = {
     setPCIeDevices: (state, data) => (state.PCIeDevices = data),
   },
   actions: {
-    async getAllStartRequests({ dispatch }) {
+    async getAllStartRequests_1({ dispatch }) {
       await dispatch('getEntries');
       await dispatch('getBios');
       await dispatch('getBmc');
@@ -170,7 +170,7 @@ const StartRequestStore = {
   },
 };
 
-export default StartRequestStore;
+export default StartRequest_1;
 
 function errorMessage(e, path) {
   console.error(`${path} = error, ${e}`);

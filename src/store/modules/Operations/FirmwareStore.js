@@ -51,7 +51,7 @@ const FirmwareStore = {
       dispatch('getFirmwareInventory');
     },
     getActiveHostFirmware({ commit, rootGetters }) {
-      const bios = rootGetters['requestStore/bios']; // ! в данном примере при запуске на тестовом сервере в объекте 'bios' отсутствует свойство 'Links'
+      const bios = rootGetters['requestStore_1/bios']; // ! в данном примере при запуске на тестовом сервере в объекте 'bios' отсутствует свойство 'Links'
       if (!bios) return;
       const id =
         bios?.Links &&
@@ -63,7 +63,7 @@ const FirmwareStore = {
       commit('setActiveHostFirmwareId', id);
     },
     getActiveBmcFirmware({ commit, rootGetters }) {
-      const bmc = rootGetters['requestStore/bmc']; // беру значения из StartRequests
+      const bmc = rootGetters['requestStore_1/bmc']; // беру значения из StartRequests
       if (!bmc) return;
       const id =
         bmc?.Links &&
@@ -76,7 +76,7 @@ const FirmwareStore = {
       commit('setActiveBmcFirmwareId', id);
     },
     getFirmwareInventory({ commit, rootGetters }) {
-      const inventoryList = rootGetters['podRequestStore/inventoryList'];
+      const inventoryList = rootGetters['requestStore_2/inventoryList'];
       if (!inventoryList) return;
       const bmcFirmware = [];
       const hostFirmware = [];

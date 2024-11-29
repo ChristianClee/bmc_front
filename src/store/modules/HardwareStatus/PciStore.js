@@ -41,8 +41,8 @@ const AssemblyStore = {
   },
   actions: {
     getPciInfo({ commit, rootGetters }) {
-      const data = rootGetters['podRequestStore/pciInfo'];
-      const countPage = rootGetters['podRequestStore/pciCountPage'];
+      const data = rootGetters['requestStore_2/pciInfo'];
+      const countPage = rootGetters['requestStore_2/pciCountPage'];
       if (!(data && countPage)) return;
       commit('setPciInfo', data);
       commit('setPagesPci', countPage);

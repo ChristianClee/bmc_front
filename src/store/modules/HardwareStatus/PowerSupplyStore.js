@@ -9,53 +9,11 @@ const PowerSupplyStore = {
     powerSupplies: (state) => state.powerSupplies,
   },
   mutations: {
-    setPowerSupply: (state, data) => {
-      state.powerSupplies = data.map((powerSupply) => {
-        const {
-          EfficiencyPercent,
-          FirmwareVersion,
-          LocationIndicatorActive,
-          MemberId,
-          Manufacturer,
-          Model,
-          Name,
-          PartNumber,
-          PowerInputWatts,
-          SerialNumber,
-          SparePartNumber,
-          Location,
-          Status = {},
-        } = powerSupply;
-        return {
-          id: MemberId,
-          health: Status.Health,
-          partNumber: PartNumber,
-          serialNumber: SerialNumber,
-          efficiencyPercent: EfficiencyPercent,
-          firmwareVersion: FirmwareVersion,
-          identifyLed: LocationIndicatorActive,
-          manufacturer: Manufacturer,
-          model: Model,
-          powerInputWatts: PowerInputWatts,
-          name: Name,
-          sparePartNumber: SparePartNumber,
-          locationNumber: Location?.PartLocation?.ServiceLabel,
-          statusState: Status.State,
-        };
-      });
-    },
+    setPowerSupply: (state, data) => (state.powerSupplies = data),
   },
   actions: {
-    // async getChassisCollection() {
-    //   return await api
-    //     .get('/redfish/v1/Chassis')
-    //     .then(({ data: { Members } }) =>
-    //       Members.map((member) => member['@odata.id'])
-    //     )
-    //     .catch((error) => console.log(error));
-    // },
     getStartAllPowerSupplies({ commit, rootGetters }) {
-      const power = rootGetters['podRequestStore/power'];
+      const power = rootGetters['requestStore_3/power'];
       if (!power) return;
       const data = power.map((item) =>
         item.PowerSupplies ? item.PowerSupplies : []
@@ -65,15 +23,44 @@ const PowerSupplyStore = {
       data.forEach((i) => {
         suppliesList = [...suppliesList, ...i];
       });
+      suppliesList = suppliesList.map((item) => getObject(item));
       commit('setPowerSupply', suppliesList);
     },
-    // async getChassisPower(_, id) {
-    //   return await api
-    //     .get(`${id}/Power`)
-    //     .then(({ data: { PowerSupplies } }) => PowerSupplies || [])
-    //     .catch((error) => console.log(error));
-    // },
   },
 };
 
 export default PowerSupplyStore;
+
+function getObject(powerSupply) {
+  const {
+    EfficiencyPercent,
+    FirmwareVersion,
+    LocationIndicatorActive,
+    MemberId,
+    Manufacturer,
+    Model,
+    Name,
+    PartNumber,
+    PowerInputWatts,
+    SerialNumber,
+    SparePartNumber,
+    Location,
+    Status = {},
+  } = powerSupply;
+  return {
+    id: MemberId,
+    health: Status.Health,
+    partNumber: PartNumber,
+    serialNumber: SerialNumber,
+    efficiencyPercent: EfficiencyPercent,
+    firmwareVersion: FirmwareVersion,
+    identifyLed: LocationIndicatorActive,
+    manufacturer: Manufacturer,
+    model: Model,
+    powerInputWatts: PowerInputWatts,
+    name: Name,
+    sparePartNumber: SparePartNumber,
+    locationNumber: Location?.PartLocation?.ServiceLabel,
+    statusState: Status.State,
+  };
+}

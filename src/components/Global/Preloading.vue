@@ -1,21 +1,46 @@
 <template>
   <div class="download-table">
     <div class="column">
-      <div class="name">main requests</div>
-      <div v-if="timeMainReq" class="value">{{ timeMainReq }}</div>
+      <div class="name">first requests</div>
+      <div v-if="timeFirstRequest" class="value">{{ timeFirstRequest }}</div>
       <div v-else class="loading">loading</div>
     </div>
     <div class="column">
-      <div class="name">inner requests</div>
-      <div v-if="!timeMainReq || timePodReqs" class="value">
-        {{ timePodReqs }}
+      <div class="name">seconds requests</div>
+      <div v-if="!timeFirstRequest || timeSecondRequest" class="value">
+        {{ timeSecondRequest }}
+      </div>
+      <div v-else class="loading">loading</div>
+    </div>
+    <div class="column">
+      <div class="name">third requests</div>
+      <div
+        v-if="!timeFirstRequest || !timeSecondRequest || timeThirdRequest"
+        class="value"
+      >
+        {{ timeThirdRequest }}
+      </div>
+      <div v-else class="loading">loading</div>
+    </div>
+    <div class="column">
+      <div class="name">fourth requests</div>
+      <div
+        v-if="
+          !timeFirstRequest ||
+          !timeSecondRequest ||
+          !timeThirdRequest ||
+          timeFourthRequest
+        "
+        class="value"
+      >
+        {{ timeFourthRequest }}
       </div>
       <div v-else class="loading">loading</div>
     </div>
     <!-- <div class="column">  -->
     <!-- <div class="name">pagination requests</div>
       <div
-        v-if="!timeMainReq || !timePodReqs || timePaginationReq"
+        v-if="!timeFirstRequest || !timeSecondRequest || timePaginationReq"
         class="value"
       >
         {{ timePaginationReq }}
@@ -30,18 +55,25 @@
 </template>
 
 <script>
+/*eslint-disable*/
 export default {
   name: 'Preloading',
   computed: {
-    timeMainReq() {
-      return this.$store.getters['startRequestGlobal/timeMainReq'];
+    timeFirstRequest() {
+      return this.$store.getters['startRequestGlobal/timePodRequest_1'];
     },
-    timePodReqs() {
-      return this.$store.getters['startRequestGlobal/timePodReqs'];
+    timeSecondRequest() {
+      return this.$store.getters['startRequestGlobal/timePodRequest_2'];
     },
-    timePaginationReq() {
-      return this.$store.getters['startRequestGlobal/timePaginationReq'];
+    timeThirdRequest() {
+      return this.$store.getters['startRequestGlobal/timePodRequest_3'];
     },
+    timeFourthRequest() {
+      return this.$store.getters['startRequestGlobal/timePodRequest_4'];
+    },
+    // timePaginationReq() {
+    //   return this.$store.getters['startRequestGlobal/timePaginationReq'];
+    // },
     timeAllReq() {
       return this.$store.getters['startRequestGlobal/allTime'];
     },
@@ -49,44 +81,68 @@ export default {
   created() {
     (async () => {
       const start = Date.now();
-      let requestFinish;
-      let podRequestFinish;
-      let paginationFinish;
-
-      await this.$store
-        .dispatch('requestStore/getAllStartRequests')
+      let request_1;
+      let request_2;
+      let request_3;
+      let request_4;
+      // let paginationFinish;
+      
+      await this.$store // ! recommit back
+        .dispatch('requestStore_1/getAllStartRequests_1')
         .finally(() => {
-          requestFinish = Date.now();
-          let result = requestFinish - start;
+          request_1 = Date.now();
+          let result = request_1 - start;
           result = Math.round(result / 100) / 10;
-          this.$store.commit('startRequestGlobal/setTimeMainReq', result);
+          this.$store.commit('startRequestGlobal/setTimeMainReq_1', result);
+        });
+    
+      await this.$store // ! recommit back
+        .dispatch('requestStore_2/getAllStartRequests_2')
+        .finally(() => {
+          request_2 = Date.now();
+          let result = request_2 - request_1;
+          result = Math.round(result / 100) / 10;
+          this.$store.commit('startRequestGlobal/setTimeRequest_2', result);
         });
 
-      await this.$store
-        .dispatch('podRequestStore/getAllStartPodRequests')
+      await this.$store // ! recommit back
+        .dispatch('requestStore_3/getAllStartRequests_3')
         .finally(() => {
-          podRequestFinish = Date.now();
-          let result = podRequestFinish - requestFinish;
+          request_3 = Date.now();
+          let result = request_3 - request_2;
           result = Math.round(result / 100) / 10;
-          this.$store.commit('startRequestGlobal/setTimePodReqs', result);
+          this.$store.commit('startRequestGlobal/setTimeRequest_3', result);
+        });
+
+      await this.$store // ! recommit back
+        .dispatch('requestStore_4/getAllStartRequests_4')
+        .finally(() => {
+          request_4 = Date.now();
+          let result = request_4 - request_3;
+          result = Math.round(result / 100) / 10;
+          this.$store.commit('startRequestGlobal/setTimeRequest_4', result);
         });
 
       // await this.$store
       //   .dispatch('paginationRequests/getAllPaginationRequests')
       //   .finally(() => {
       //     paginationFinish = Date.now();
-      //     let result = paginationFinish - podRequestFinish;
+      //     let result = paginationFinish - request_2;
       //     result = Math.round(result / 100) / 10;
       //     this.$store.commit('startRequestGlobal/setTimePaginationReq', result);
       //   });
 
       // let result = paginationFinish - start;
-      let result = paginationFinish
-        ? paginationFinish - start
-        : podRequestFinish
-        ? podRequestFinish - start
-        : requestFinish
-        ? requestFinish - start
+      // let result = paginationFinish
+      //   ? paginationFinish - start
+      let result = request_4
+        ? request_4 - start
+        : request_3
+        ? request_3 - start
+        : request_2
+        ? request_2 - start
+        : request_1
+        ? request_1 - start
         : 0;
       result = Math.round(result / 100) / 10;
       this.$store.commit('startRequestGlobal/setAllTime', result);

@@ -31,8 +31,10 @@ import PostCodeLogsStore from './modules/Logs/PostCodeLogsStore';
 import PoliciesStore from './modules/SecurityAndAccess/PoliciesStore';
 import FactoryResetStore from './modules/Operations/FactoryResetStore';
 import KvmConsoleStore from './modules/Operations/KvmConsoleStore';
-import StartRequestStore from './modules/StartRequests/StartRequests';
-import StartPodRequestStore from './modules/StartRequests/StartPodRequests';
+import StartRequestStore_1 from './modules/StartRequests/StartRequests_1';
+import StartRequestStore_2 from './modules/StartRequests/StartRequests_2';
+import StartRequestStore_3 from './modules/StartRequests/StartRequests_3';
+import StartRequestStore_4 from './modules/StartRequests/StartRequests_4';
 import StartRequestGlobal from './modules/StartRequests/startRequestGlobal';
 import PaginationRequests from './modules/StartRequests/PaginationRequests';
 import PciStore from './modules/HardwareStatus/PciStore';
@@ -80,8 +82,10 @@ export default new Vuex.Store({
     policies: PoliciesStore,
     factoryReset: FactoryResetStore,
     kvmConsole: KvmConsoleStore,
-    requestStore: StartRequestStore,
-    podRequestStore: StartPodRequestStore,
+    requestStore_1: StartRequestStore_1,
+    requestStore_2: StartRequestStore_2,
+    requestStore_3: StartRequestStore_3,
+    requestStore_4: StartRequestStore_4,
     paginationRequests: PaginationRequests,
     startRequestGlobal: StartRequestGlobal,
     pci: PciStore,

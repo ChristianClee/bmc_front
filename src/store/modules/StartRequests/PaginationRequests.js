@@ -39,7 +39,7 @@ const StartPodRequestStore = {
     async getPciInfo({ commit, rootGetters }, page = 1) {
       const path = '@odata.id';
       const setProperty = 'setPciInfo';
-      const initialDate = rootGetters['requestStore/PCIeDevices'];
+      const initialDate = rootGetters['requestStore_1/PCIeDevices'];
       if (!initialDate) return;
       commit('setPagesPci', initialDate.Members);
       try {

@@ -44,7 +44,7 @@ const SystemStore = {
   },
   actions: {
     getStartSystem({ commit, rootGetters }) {
-      const system = rootGetters['requestStore/system'];
+      const system = rootGetters['requestStore_1/system'];
       if (!system) return;
       commit('setSystemInfo', system);
     },

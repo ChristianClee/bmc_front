@@ -51,7 +51,7 @@ const ChassisStore = {
   },
   actions: {
     getStartChassisInfo({ commit, rootGetters }) {
-      const data = rootGetters['podRequestStore/chassis'];
+      const data = rootGetters['requestStore_2/chassis'];
       if (!data) return;
       commit('setChassisInfo', data);
     },

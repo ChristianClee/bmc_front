@@ -52,7 +52,7 @@ const FanStore = {
   },
   actions: {
     getStartFanInfo({ commit, rootGetters }) {
-      const data = rootGetters['requestStore/fans'];
+      const data = rootGetters['requestStore_1/fans'];
       if (!data) return;
       const fans = data?.Fans?.length > 0 ? data.Fans : [];
       commit('setFanInfo', fans);

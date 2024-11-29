@@ -58,7 +58,7 @@ const NetworkStore = {
   },
   actions: {
     getStartEthernetData({ commit, rootGetters }) {
-      const entInterface = rootGetters['podRequestStore/interface'];
+      const entInterface = rootGetters['requestStore_2/interface'];
       if (!entInterface) return;
 
       const firstInterfaceId = entInterface[0].Id;

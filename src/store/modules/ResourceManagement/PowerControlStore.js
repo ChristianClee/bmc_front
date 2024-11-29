@@ -25,7 +25,7 @@ const PowerControlStore = {
       commit('setPowerCapValue', value);
     },
     getStartPowerControl({ rootGetters, commit }) {
-      let power = rootGetters['podRequestStore/power'];
+      let power = rootGetters['requestStore_4/power'];
       if (!power) return;
       power = power[0];
       if (!power?.PowerControl?.length) return;

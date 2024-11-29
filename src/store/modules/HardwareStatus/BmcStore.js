@@ -46,7 +46,7 @@ const BmcStore = {
   },
   actions: {
     getStartBmcInfo({ commit, rootGetters }) {
-      const bmc = rootGetters['requestStore/bmc'];
+      const bmc = rootGetters['requestStore_1/bmc'];
       if (!bmc) return;
       commit('setBmcInfo', bmc);
     },
