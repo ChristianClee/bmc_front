@@ -5,7 +5,7 @@
 <script>
 /*eslint-disable*/
 import {canvasPicture} from "./canvasPicture";
-import zvzPict from "../../assets/images/Logo-ZVZ_white.png"
+import zvzPict from "../../assets/images/Logo-ICL_red.png"
 export default {
   mounted(){
     
