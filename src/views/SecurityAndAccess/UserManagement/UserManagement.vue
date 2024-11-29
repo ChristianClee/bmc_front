@@ -3,6 +3,10 @@
     <page-title />
     <b-row>
       <b-col xl="9" class="text-right">
+        <b-button variant="link" @click="initModalPasswordSettings">
+          <icon-settings />
+          {{ $t('pageUserManagement.passwordPolicySettings') }}
+        </b-button>
         <b-button variant="link" @click="initModalSettings">
           <icon-settings />
           {{ $t('pageUserManagement.accountPolicySettings') }}
@@ -108,6 +112,7 @@
       @ok="saveUser"
       @hidden="activeUser = null"
     />
+    <modal-password-settings :settings="settings" @ok="savePasswordSettings" />
   </b-container>
 </template>
 
@@ -120,6 +125,7 @@ import IconChevron from '@carbon/icons-vue/es/chevron--up/20';
 
 import ModalUser from './ModalUser';
 import ModalSettings from './ModalSettings';
+import ModalPasswordSettings from './ModalPasswordSettings';
 import PageTitle from '@/components/Global/PageTitle';
 import TableRoles from './TableRoles';
 import TableToolbar from '@/components/Global/TableToolbar';
@@ -141,6 +147,7 @@ export default {
     IconEdit,
     IconSettings,
     IconTrashcan,
+    ModalPasswordSettings,
     ModalSettings,
     ModalUser,
     PageTitle,
@@ -242,6 +249,7 @@ export default {
       .finally(() => this.endLoader());
     this.$store.dispatch('userManagement/getAccountSettings');
     this.$store.dispatch('userManagement/getAccountRoles');
+    this.$store.dispatch('userManagement/getSessionSettings');
   },
   methods: {
     initModalUser(user) {
@@ -268,6 +276,9 @@ export default {
     },
     initModalSettings() {
       this.$bvModal.show('modal-settings');
+    },
+    initModalPasswordSettings() {
+      this.$bvModal.show('modal-password-settings');
     },
     saveUser({ isNewUser, userData }) {
       this.startLoader();
@@ -371,6 +382,14 @@ export default {
       this.startLoader();
       this.$store
         .dispatch('userManagement/saveAccountSettings', settings)
+        .then((message) => this.successToast(message))
+        .catch(({ message }) => this.errorToast(message))
+        .finally(() => this.endLoader());
+    },
+    savePasswordSettings(settings) {
+      this.startLoader();
+      this.$store
+        .dispatch('userManagement/savePasswordSettings', settings)
         .then((message) => this.successToast(message))
         .catch(({ message }) => this.errorToast(message))
         .finally(() => this.endLoader());

@@ -53,7 +53,7 @@ const AuthenticationStore = {
         .catch((error) => console.log(error));
     },
     checkPasswordChangeRequired(_, username) {
-      api
+      return api
         .get(`/redfish/v1/AccountService/Accounts/${username}`)
         .then(({ data: { PasswordChangeRequired } }) => PasswordChangeRequired)
         .catch((error) => console.log(error));

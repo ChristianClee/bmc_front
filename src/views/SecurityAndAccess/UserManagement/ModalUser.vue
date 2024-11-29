@@ -133,8 +133,33 @@
                   $t('pageUserManagement.modal.passwordMustBeBetween', {
                     min: passwordRequirements.minLength,
                     max: passwordRequirements.maxLength,
-                  })
+                  }) + '.'
                 }}
+                <template
+                  v-if="passwordRequirements.passwordMustIncludeUpLetter"
+                >
+                  {{
+                    $t('pageUserManagement.modal.passwordMustIncludeUpLetter') +
+                    '.'
+                  }}
+                </template>
+                <template
+                  v-if="passwordRequirements.passwordMustIncludeLoLetter"
+                >
+                  {{
+                    $t('pageUserManagement.modal.passwordMustIncludeLoLetter') +
+                    '.'
+                  }}
+                </template>
+                <template
+                  v-if="passwordRequirements.passwordMustIncludeSpecSymbol"
+                >
+                  {{
+                    $t(
+                      'pageUserManagement.modal.passwordMustIncludeSpecSymbol'
+                    ) + '.'
+                  }}
+                </template>
               </b-form-text>
               <input-password-toggle>
                 <b-form-input
@@ -160,7 +185,28 @@
                       $t('pageUserManagement.modal.passwordMustBeBetween', {
                         min: passwordRequirements.minLength,
                         max: passwordRequirements.maxLength,
-                      })
+                      }) + '.'
+                    }}
+                  </template>
+                  <template v-if="!$v.form.password.pattern_up">
+                    {{
+                      $t(
+                        'pageUserManagement.modal.passwordMustIncludeUpLetter'
+                      ) + '.'
+                    }}
+                  </template>
+                  <template v-if="!$v.form.password.pattern_lo">
+                    {{
+                      $t(
+                        'pageUserManagement.modal.passwordMustIncludeLoLetter'
+                      ) + '.'
+                    }}
+                  </template>
+                  <template v-if="!$v.form.password.pattern_spec">
+                    {{
+                      $t(
+                        'pageUserManagement.modal.passwordMustIncludeSpecSymbol'
+                      ) + '.'
                     }}
                   </template>
                 </b-form-invalid-feedback>
@@ -304,6 +350,54 @@ export default {
           }),
           minLength: minLength(this.passwordRequirements.minLength),
           maxLength: maxLength(this.passwordRequirements.maxLength),
+          pattern_up: function (value) {
+            let res = true;
+            if (this.passwordRequirements.passwordMustIncludeUpLetter) {
+              let check_up = false;
+              for (let i = 0; i < value.length; ++i) {
+                let ch = value[i];
+                if (/^[A-Z]/.test(ch)) {
+                  check_up = true;
+                  break;
+                }
+              }
+              res = check_up;
+            }
+            return res;
+          },
+          pattern_lo: function (value) {
+            let res = true;
+            if (res && this.passwordRequirements.passwordMustIncludeLoLetter) {
+              let check_lo = false;
+              for (let i = 0; i < value.length; ++i) {
+                let ch = value[i];
+                if (/^[a-z]/.test(ch)) {
+                  check_lo = true;
+                  break;
+                }
+              }
+              res = check_lo;
+            }
+            return res;
+          },
+          pattern_spec: function (value) {
+            let res = true;
+            if (
+              res &&
+              this.passwordRequirements.passwordMustIncludeSpecSymbol
+            ) {
+              let check_spec = false;
+              for (let i = 0; i < value.length; ++i) {
+                let ch = value[i];
+                if ('!@#$%^&*)(+=.,<>{}:;\'"|~`_-\\/[]?'.includes(ch)) {
+                  check_spec = true;
+                  break;
+                }
+              }
+              res = check_spec;
+            }
+            return res;
+          },
         },
         passwordConfirmation: {
           required: requiredIf(function () {

@@ -49,6 +49,46 @@
                 </template>
               </b-form-invalid-feedback>
             </b-form-group>
+            <b-form-group
+              :label="$t('pageUserManagement.modal.sessionTimeout')"
+              label-for="session-timeout"
+            >
+              <b-form-text id="session-timeout-help-block">
+                {{
+                  $t('global.form.valueMustBeBetween', {
+                    min: 30,
+                    max: 86400,
+                  })
+                }}
+              </b-form-text>
+              <b-form-input
+                id="session-timeout"
+                v-model.number="form.sessionTimeout"
+                type="number"
+                aria-describedby="session-timeout-help-block"
+                data-test-id="userManagement-input-sessionTimeout"
+                :state="getValidationState($v.form.sessionTimeout)"
+                @input="$v.form.sessionTimeout.$touch()"
+              />
+              <b-form-invalid-feedback role="alert">
+                <template v-if="!$v.form.sessionTimeout.required">
+                  {{ $t('global.form.fieldRequired') }}
+                </template>
+                <template
+                  v-if="
+                    !$v.form.sessionTimeout.minLength ||
+                    !$v.form.sessionTimeout.maxLength
+                  "
+                >
+                  {{
+                    $t('global.form.valueMustBeBetween', {
+                      min: 0,
+                      max: 86400,
+                    })
+                  }}
+                </template>
+              </b-form-invalid-feedback>
+            </b-form-group>
           </b-col>
           <b-col>
             <b-form-group
@@ -144,14 +184,16 @@ export default {
         lockoutThreshold: 0,
         unlockMethod: 0,
         lockoutDuration: null,
+        sessionTimeout: 30,
       },
     };
   },
   watch: {
-    settings: function ({ lockoutThreshold, lockoutDuration }) {
+    settings: function ({ lockoutThreshold, lockoutDuration, sessionTimeout }) {
       this.form.lockoutThreshold = lockoutThreshold;
       this.form.unlockMethod = lockoutDuration ? 1 : 0;
       this.form.lockoutDuration = lockoutDuration ? lockoutDuration : null;
+      this.form.sessionTimeout = sessionTimeout;
     },
   },
   validations: {
@@ -170,6 +212,11 @@ export default {
           return this.form.unlockMethod === 1;
         }),
       },
+      sessionTimeout: {
+        minValue: minValue(30),
+        maxValue: maxValue(86400),
+        required,
+      },
     },
   },
   methods: {
@@ -179,6 +226,7 @@ export default {
 
       let lockoutThreshold;
       let lockoutDuration;
+      let sessionTimeout;
       if (this.$v.form.lockoutThreshold.$dirty) {
         lockoutThreshold = this.form.lockoutThreshold;
       }
@@ -187,8 +235,11 @@ export default {
           ? this.form.lockoutDuration
           : 0;
       }
+      if (this.$v.form.sessionTimeout.$dirty) {
+        sessionTimeout = this.form.sessionTimeout;
+      }
 
-      this.$emit('ok', { lockoutThreshold, lockoutDuration });
+      this.$emit('ok', { lockoutThreshold, lockoutDuration, sessionTimeout });
       this.closeModal();
     },
     onOk(bvModalEvt) {
@@ -208,6 +259,7 @@ export default {
       this.form.lockoutDuration = this.settings.lockoutDuration
         ? this.settings.lockoutDuration
         : null;
+      this.form.sessionTimeout = this.settings.sessionTimeout;
       this.$v.$reset(); // clear validations
     },
   },

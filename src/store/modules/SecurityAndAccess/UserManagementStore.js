@@ -10,6 +10,12 @@ const UserManagementStore = {
     accountLockoutThreshold: null,
     accountMinPasswordLength: null,
     accountMaxPasswordLength: null,
+    sessionTimeout: null,
+    accountPasswordMustIncludeUpLetter: null,
+    accountPasswordMustIncludeLoLetter: null,
+    accountPasswordMustIncludeSpecSymbol: null,
+    accountPasswordFascistCheck: null,
+    accountPasswordExpirationTimeout: null,
   },
   getters: {
     allUsers(state) {
@@ -22,12 +28,46 @@ const UserManagementStore = {
       return {
         lockoutDuration: state.accountLockoutDuration,
         lockoutThreshold: state.accountLockoutThreshold,
+        checkPasswordLength:
+          state.accountMinPasswordLength > 0 ||
+          state.accountMaxPasswordLength > 0
+            ? 1
+            : 0,
+        minPasswordLength:
+          state.accountMinPasswordLength > 0
+            ? state.accountMinPasswordLength
+            : 1,
+        maxPasswordLength:
+          state.accountMaxPasswordLength > state.accountMinPasswordLength
+            ? state.accountMaxPasswordLength
+            : 255,
+        sessionTimeout: state.sessionTimeout,
+        passwordMustIncludeUpLetter: state.accountPasswordMustIncludeUpLetter,
+        passwordMustIncludeLoLetter: state.accountPasswordMustIncludeLoLetter,
+        passwordMustIncludeSpecSymbol:
+          state.accountPasswordMustIncludeSpecSymbol,
+        passwordFascistCheck: state.accountPasswordFascistCheck,
+        checkPasswordExpiration:
+          state.accountPasswordExpirationTimeout > 0 ? 1 : 0,
+        passwordExpiration: state.accountPasswordExpirationTimeout,
       };
     },
     accountPasswordRequirements(state) {
       return {
-        minLength: state.accountMinPasswordLength,
-        maxLength: state.accountMaxPasswordLength,
+        minLength:
+          state.accountMinPasswordLength > 0
+            ? state.accountMinPasswordLength
+            : 1,
+        maxLength:
+          state.accountMaxPasswordLength > state.accountMinPasswordLength
+            ? state.accountMaxPasswordLength
+            : 255,
+        passwordMustIncludeUpLetter: state.accountPasswordMustIncludeUpLetter,
+        passwordMustIncludeLoLetter: state.accountPasswordMustIncludeLoLetter,
+        passwordMustIncludeSpecSymbol:
+          state.accountPasswordMustIncludeSpecSymbol,
+        passwordFascistCheck: state.accountPasswordFascistCheck,
+        passwordExpirationTimeout: state.accountPasswordExpirationTimeout,
       };
     },
   },
@@ -49,6 +89,24 @@ const UserManagementStore = {
     },
     setAccountMaxPasswordLength(state, maxPasswordLength) {
       state.accountMaxPasswordLength = maxPasswordLength;
+    },
+    setSessionTimeout(state, sessionTimeout) {
+      state.sessionTimeout = sessionTimeout;
+    },
+    setPasswordMustIncludeUpLetter(state, passwordMustIncludeUpLetter) {
+      state.accountPasswordMustIncludeUpLetter = passwordMustIncludeUpLetter;
+    },
+    setPasswordMustIncludeLoLetter(state, passwordMustIncludeLoLetter) {
+      state.accountPasswordMustIncludeLoLetter = passwordMustIncludeLoLetter;
+    },
+    setPasswordMustIncludeSpecSymbol(state, passwordMustIncludeSpecSymbol) {
+      state.accountPasswordMustIncludeSpecSymbol = passwordMustIncludeSpecSymbol;
+    },
+    setPasswordFascistCheck(state, passwordFascistCheck) {
+      state.accountPasswordFascistCheck = passwordFascistCheck;
+    },
+    setPasswordExpirationTimeout(state, passwordExpirationTimeout) {
+      state.accountPasswordExpirationTimeout = passwordExpirationTimeout;
     },
   },
   actions: {
@@ -77,11 +135,42 @@ const UserManagementStore = {
           commit('setLockoutThreshold', data.AccountLockoutThreshold);
           commit('setAccountMinPasswordLength', data.MinPasswordLength);
           commit('setAccountMaxPasswordLength', data.MaxPasswordLength);
+          commit(
+            'setPasswordMustIncludeUpLetter',
+            data.PasswordMustIncludeUpLetter
+          );
+          commit(
+            'setPasswordMustIncludeLoLetter',
+            data.PasswordMustIncludeLoLetter
+          );
+          commit(
+            'setPasswordMustIncludeSpecSymbol',
+            data.PasswordMustIncludeSpecSymbol
+          );
+          commit('setPasswordFascistCheck', data.PasswordFascistCheck);
+          commit(
+            'setPasswordExpirationTimeout',
+            data.PasswordExpirationTimeout
+          );
         })
         .catch((error) => {
           console.log(error);
           const message = i18n.t(
             'pageUserManagement.toast.errorLoadAccountSettings'
+          );
+          throw new Error(message);
+        });
+    },
+    getSessionSettings({ commit }) {
+      api
+        .get('/redfish/v1/SessionService')
+        .then(({ data }) => {
+          commit('setSessionTimeout', data.SessionTimeout);
+        })
+        .catch((error) => {
+          console.log(error);
+          const message = i18n.t(
+            'pageUserManagement.toast.errorLoadSessionSettings'
           );
           throw new Error(message);
         });
@@ -291,7 +380,7 @@ const UserManagementStore = {
     },
     async saveAccountSettings(
       { dispatch },
-      { lockoutThreshold, lockoutDuration }
+      { lockoutThreshold, lockoutDuration, sessionTimeout }
     ) {
       const data = {};
       if (lockoutThreshold !== undefined) {
@@ -299,6 +388,75 @@ const UserManagementStore = {
       }
       if (lockoutDuration !== undefined) {
         data.AccountLockoutDuration = lockoutDuration;
+      }
+
+      let ret;
+      ret = await api
+        .patch('/redfish/v1/AccountService', data)
+        //GET new settings to update view
+        .then(() => dispatch('getAccountSettings'))
+        .then(() => i18n.t('pageUserManagement.toast.successSaveSettings'))
+        .catch((error) => {
+          console.log(error);
+          const message = i18n.t('pageUserManagement.toast.errorSaveSettings');
+          throw new Error(message);
+        });
+
+      const data1 = {};
+      if (sessionTimeout !== undefined) {
+        data1.SessionTimeout = sessionTimeout;
+      }
+
+      ret = await api
+        .patch('/redfish/v1/SessionService', data1)
+        //GET new settings to update view
+        .then(() => dispatch('getSessionSettings'))
+        .then(() => i18n.t('pageUserManagement.toast.successSaveSettings'))
+        .catch((error) => {
+          console.log(error);
+          const message = i18n.t('pageUserManagement.toast.errorSaveSettings');
+          throw new Error(message);
+        });
+      return ret;
+    },
+    async savePasswordSettings(
+      { dispatch },
+      {
+        checkPasswordLength,
+        minPasswordLength,
+        maxPasswordLength,
+        checkPasswordExpiration,
+        passwordExpiration,
+        passwordMustIncludeUpLetter,
+        passwordMustIncludeLoLetter,
+        passwordMustIncludeSpecSymbol,
+        passwordFascistCheck,
+      }
+    ) {
+      const data = {};
+      data.MinPasswordLength = 0;
+      data.MaxPasswordLength = 0;
+      data.PasswordExpirationTimeout = 0;
+      if (checkPasswordLength && minPasswordLength !== undefined) {
+        data.MinPasswordLength = minPasswordLength;
+      }
+      if (checkPasswordLength && maxPasswordLength !== undefined) {
+        data.MaxPasswordLength = maxPasswordLength;
+      }
+      if (checkPasswordExpiration && passwordExpiration !== undefined) {
+        data.PasswordExpirationTimeout = passwordExpiration;
+      }
+      if (passwordMustIncludeUpLetter !== undefined) {
+        data.PasswordMustIncludeUpLetter = passwordMustIncludeUpLetter;
+      }
+      if (passwordMustIncludeLoLetter !== undefined) {
+        data.PasswordMustIncludeLoLetter = passwordMustIncludeLoLetter;
+      }
+      if (passwordMustIncludeSpecSymbol !== undefined) {
+        data.PasswordMustIncludeSpecSymbol = passwordMustIncludeSpecSymbol;
+      }
+      if (passwordMustIncludeSpecSymbol !== undefined) {
+        data.PasswordFascistCheck = passwordFascistCheck;
       }
 
       return await api
