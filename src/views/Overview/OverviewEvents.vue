@@ -59,8 +59,10 @@ export default {
     },
   },
   created() {
-    this.$store.dispatch('eventLog/getEventLogData').finally(() => {
+    this.$store.dispatch('eventLog/getStartEventLogData').finally(() => {
       this.$root.$emit('overview-events-complete');
+      // console.log(this.$store.getters['startRequestGlobal/downloading'])
+      // console.log('overview-events-complete  FINISH')
     });
   },
   methods: {

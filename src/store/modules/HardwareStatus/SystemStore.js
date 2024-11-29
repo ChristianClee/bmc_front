@@ -43,14 +43,10 @@ const SystemStore = {
     },
   },
   actions: {
-    async getSystem({ commit }) {
-      return await api
-        .get('/redfish/v1')
-        .then((response) =>
-          api.get(`${response.data.Systems['@odata.id']}/system`)
-        )
-        .then(({ data }) => commit('setSystemInfo', data))
-        .catch((error) => console.log(error));
+    getStartSystem({ commit, rootGetters }) {
+      const system = rootGetters['requestStore/system'];
+      if (!system) return;
+      commit('setSystemInfo', system);
     },
     async changeIdentifyLedState({ commit }, ledState) {
       return await api

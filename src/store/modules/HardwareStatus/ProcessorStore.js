@@ -61,6 +61,11 @@ const ProcessorStore = {
     },
   },
   actions: {
+    getStartProcessorsInfo({ commit, rootGetters }) {
+      const data = rootGetters['podRequestStore/processors'];
+      if (!data) return;
+      commit('setProcessorsInfo', data);
+    },
     async getProcessorsInfo({ commit }) {
       return await api
         .get('/redfish/v1/Systems/system/Processors')

@@ -24,35 +24,18 @@ const PowerControlStore = {
     setPowerCapUpdatedValue({ commit }, value) {
       commit('setPowerCapValue', value);
     },
-    async getChassisCollection() {
-      return await api
-        .get('/redfish/v1/')
-        .then((response) => api.get(response.data.Chassis['@odata.id']))
-        .then(({ data: { Members } }) =>
-          Members.map((member) => member['@odata.id'])
-        )
-        .catch((error) => console.log(error));
-    },
-    async getPowerControl({ dispatch, commit }) {
-      const collection = await dispatch('getChassisCollection');
-      if (!collection || collection.length === 0) return;
-      return await api
-        .get(`${collection[0]}`)
-        .then((response) => api.get(response.data.Power['@odata.id']))
-        .then((response) => {
-          const powerControl = response.data.PowerControl;
-          if (!powerControl || powerControl.length === 0) return;
-          const powerCapUri = powerControl[0]['@odata.id'];
-          const powerCap = powerControl[0].PowerLimit.LimitInWatts;
-          // If system is powered off, power consumption does not exist in the PowerControl
-          const powerConsumption = powerControl[0].PowerConsumedWatts || null;
-          commit('setPowerCapUri', powerCapUri);
-          commit('setPowerCapValue', powerCap);
-          commit('setPowerConsumptionValue', powerConsumption);
-        })
-        .catch((error) => {
-          console.log('Power control', error);
-        });
+    getStartPowerControl({ rootGetters, commit }) {
+      let power = rootGetters['podRequestStore/power'];
+      if (!power) return;
+      power = power[0];
+      if (!power?.PowerControl?.length) return;
+      const powerControl = power.PowerControl;
+      const powerCapUri = powerControl[0]['@odata.id'];
+      const powerCap = powerControl[0].PowerLimit.LimitInWatts;
+      const powerConsumption = powerControl[0].PowerConsumedWatts || null;
+      commit('setPowerCapUri', powerCapUri);
+      commit('setPowerCapValue', powerCap);
+      commit('setPowerConsumptionValue', powerConsumption);
     },
     async setPowerControl({ state }, powerCapValue) {
       const data = {

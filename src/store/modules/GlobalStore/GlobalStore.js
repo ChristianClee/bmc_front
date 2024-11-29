@@ -72,6 +72,13 @@ const GlobalStore = {
     },
   },
   actions: {
+    getStartBmcTime({ commit, rootGetters }) {
+      const bmc = rootGetters['requestStore/bmc'];
+      if (!bmc) return;
+      const bmcDateTime = bmc.DateTime;
+      const date = new Date(bmcDateTime);
+      commit('setBmcTime', date);
+    },
     async getBmcTime({ commit }) {
       return await api
         .get('/redfish/v1/Managers/bmc')

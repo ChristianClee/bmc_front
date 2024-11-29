@@ -33,13 +33,45 @@ const EventLogStore = {
       getHealthStatus(state.allEvents, state.loadedEvents),
   },
   mutations: {
-    setAllEvents: (state, allEvents) => (
-      (state.allEvents = allEvents), (state.loadedEvents = true)
-    ),
+    setAllEvents: (state, allEvents) => {
+      state.allEvents = allEvents;
+      state.loadedEvents = true;
+    },
   },
   actions: {
+    getStartEventLogData({ commit, rootGetters }) {
+      const entries = rootGetters['requestStore/entries'];
+      const members = entries ? entries.Members : [];
+      const eventLogs = members.map((log) => {
+        const {
+          Id,
+          Severity,
+          Created,
+          EntryType,
+          Message,
+          Name,
+          Modified,
+          Resolved,
+          AdditionalDataURI,
+        } = log;
+
+        return {
+          id: Id,
+          severity: Severity,
+          date: new Date(Created),
+          type: EntryType,
+          description: Message,
+          name: Name,
+          modifiedDate: new Date(Modified),
+          uri: log['@odata.id'],
+          filterByStatus: Resolved ? 'Resolved' : 'Unresolved',
+          status: Resolved, //true or false
+          additionalDataUri: AdditionalDataURI,
+        };
+      });
+      commit('setAllEvents', eventLogs);
+    },
     async getEventLogData({ commit }) {
-      console.log('EventLogStore::getEventLogData');
       return await api
         .get('/redfish/v1/Systems/system/LogServices/EventLog/Entries')
         //.get('/redfish/v1/Managers/bmc/LogServices/Journal/Entries')

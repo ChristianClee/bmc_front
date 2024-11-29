@@ -101,7 +101,7 @@ export default {
   },
   created() {
     this.getStaticDnsItems();
-    this.$store.dispatch('network/getEthernetData').finally(() => {
+    this.$store.dispatch('network/getStartEthernetData').finally(() => {
       // Emit initial data fetch complete to parent component
       this.$root.$emit('network-table-dns-complete');
     });

@@ -34,9 +34,9 @@ export default {
     },
   },
   created() {
-    this.$store.dispatch('dumps/getBmcDumpEntries').finally(() => {
-      this.$root.$emit('overview-dumps-complete');
-    });
+    // this.$store.dispatch('dumps/getBmcDumpEntries').finally(() => {
+    //   this.$root.$emit('overview-dumps-complete');
+    // });
   },
   methods: {
     exportFileNameByDate() {

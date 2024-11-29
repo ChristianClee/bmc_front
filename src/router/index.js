@@ -14,15 +14,32 @@ const router = new VueRouter({
   routes,
   linkExactActiveClass: 'nav-link--current',
 });
+const authentication = () => store.getters['authentication/isLoggedIn'];
+const downloading = () => store.getters['startRequestGlobal/downloading'];
+const pathLogin = '/Login';
+const pathLoading = '/login/preloading';
 
 if (process.env.NODE_ENV === 'production') {
   router.beforeEach((to, from, next) => {
+    const pathCurrent = to.path;
     if (to.matched.some((record) => record.meta.requiresAuth)) {
-      if (store.getters['authentication/isLoggedIn']) {
+      if (!authentication() && pathCurrent != pathLogin) {
+        next('/login');
+      } else if (!downloading() && pathCurrent != pathLoading) {
+        next('/login/preloading');
+      } else {
         next();
         return;
       }
-      next('/login');
+    } else {
+      next();
+    }
+  });
+} else {
+  router.beforeEach((to, from, next) => {
+    const pathCurrent = to.path;
+    if (!downloading() && pathCurrent != pathLoading) {
+      next('/login/preloading');
     } else {
       next();
     }

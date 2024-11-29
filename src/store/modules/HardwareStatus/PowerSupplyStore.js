@@ -1,4 +1,4 @@
-import api from '@/store/api';
+// import api from '@/store/api';
 
 const PowerSupplyStore = {
   namespaced: true,
@@ -46,34 +46,33 @@ const PowerSupplyStore = {
     },
   },
   actions: {
-    async getChassisCollection() {
-      return await api
-        .get('/redfish/v1/Chassis')
-        .then(({ data: { Members } }) =>
-          Members.map((member) => member['@odata.id'])
-        )
-        .catch((error) => console.log(error));
+    // async getChassisCollection() {
+    //   return await api
+    //     .get('/redfish/v1/Chassis')
+    //     .then(({ data: { Members } }) =>
+    //       Members.map((member) => member['@odata.id'])
+    //     )
+    //     .catch((error) => console.log(error));
+    // },
+    getStartAllPowerSupplies({ commit, rootGetters }) {
+      const power = rootGetters['podRequestStore/power'];
+      if (!power) return;
+      const data = power.map((item) =>
+        item.PowerSupplies ? item.PowerSupplies : []
+      );
+
+      let suppliesList = [];
+      data.forEach((i) => {
+        suppliesList = [...suppliesList, ...i];
+      });
+      commit('setPowerSupply', suppliesList);
     },
-    async getAllPowerSupplies({ dispatch, commit }) {
-      const collection = await dispatch('getChassisCollection');
-      if (!collection) return;
-      return await api
-        .all(collection.map((chassis) => dispatch('getChassisPower', chassis)))
-        .then((supplies) => {
-          let suppliesList = [];
-          supplies.forEach(
-            (supply) => (suppliesList = [...suppliesList, ...supply])
-          );
-          commit('setPowerSupply', suppliesList);
-        })
-        .catch((error) => console.log(error));
-    },
-    async getChassisPower(_, id) {
-      return await api
-        .get(`${id}/Power`)
-        .then(({ data: { PowerSupplies } }) => PowerSupplies || [])
-        .catch((error) => console.log(error));
-    },
+    // async getChassisPower(_, id) {
+    //   return await api
+    //     .get(`${id}/Power`)
+    //     .then(({ data: { PowerSupplies } }) => PowerSupplies || [])
+    //     .catch((error) => console.log(error));
+    // },
   },
 };
 

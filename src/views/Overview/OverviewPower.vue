@@ -40,7 +40,7 @@ export default {
     }),
   },
   created() {
-    this.$store.dispatch('powerControl/getPowerControl').finally(() => {
+    this.$store.dispatch('powerControl/getStartPowerControl').finally(() => {
       this.$root.$emit('overview-power-complete');
     });
   },

@@ -60,7 +60,7 @@ export default {
     },
   },
   created() {
-    this.$store.dispatch('system/getSystem').finally(() => {
+    this.$store.dispatch('system/getStartSystem').finally(() => {
       // Emit initial data fetch complete to parent component
       this.$root.$emit('hardware-status-service-complete');
     });

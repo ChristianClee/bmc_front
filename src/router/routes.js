@@ -30,6 +30,7 @@ import Certificates from '@/views/SecurityAndAccess/Certificates';
 import VirtualMedia from '@/views/Operations/VirtualMedia';
 import Power from '@/views/ResourceManagement/Power';
 import i18n from '@/i18n';
+import Preloading from '@/components/Global/Preloading.vue';
 
 const routes = [
   {
@@ -50,6 +51,15 @@ const routes = [
         component: ChangePassword,
         meta: {
           title: i18n.t('appPageTitle.changePassword'),
+          requiresAuth: true,
+        },
+      },
+      {
+        path: 'preloading',
+        name: 'preloading',
+        component: Preloading,
+        meta: {
+          title: 'preloading-page',
           requiresAuth: true,
         },
       },

@@ -39,7 +39,7 @@ export default {
     }),
   },
   created() {
-    this.$store.dispatch('system/getSystem').finally(() => {
+    this.$store.dispatch('system/getStartSystem').finally(() => {
       this.$root.$emit('overview-server-complete');
     });
   },

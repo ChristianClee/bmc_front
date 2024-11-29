@@ -108,7 +108,7 @@ export default {
     // Combine all child component Promises to indicate
     // when page data load complete
     Promise.all([
-      this.$store.dispatch('network/getEthernetData'),
+      this.$store.dispatch('network/getStartEthernetData'),
       globalSettings,
       interfaceSettings,
       networkTableDns,

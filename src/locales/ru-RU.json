@@ -383,6 +383,7 @@
     "quicklinkTitle": "Быстрые ссылки к компонентам оборудования",
     "assemblies": "Сборки",
     "system": "Система",
+    "pci": "PCI'e",
     "systemIndicator": {
       "powerStatus": "Состояние питания",
       "identifyLed": "Идентификационный LED системы",
@@ -399,6 +400,7 @@
       "count": "Количество",
       "dataWidthBits": "Ширина шины данных в битах",
       "description": "Описание",
+      "deviceType": "Тип устройства",
       "efficiencyPercent": "Процент эффективности",
       "enabled": "Включено",
       "fanSpeed": "Скорость вращения вентилятора",

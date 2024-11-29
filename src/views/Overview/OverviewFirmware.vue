@@ -41,7 +41,7 @@ export default {
     },
   },
   created() {
-    this.$store.dispatch('firmware/getFirmwareInformation').finally(() => {
+    this.$store.dispatch('firmware/getStartFirmwareInformation').finally(() => {
       this.$root.$emit('overview-firmware-complete');
     });
   },

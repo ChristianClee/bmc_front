@@ -135,7 +135,7 @@ export default {
           if (passwordChangeRequired) {
             this.$router.push('/change-password');
           } else {
-            this.$router.push('/');
+            this.$router.push('/login/preloading');
           }
         })
         .catch((error) => console.log(error))

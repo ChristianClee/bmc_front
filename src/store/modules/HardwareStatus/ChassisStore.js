@@ -50,6 +50,11 @@ const ChassisStore = {
     },
   },
   actions: {
+    getStartChassisInfo({ commit, rootGetters }) {
+      const data = rootGetters['podRequestStore/chassis'];
+      if (!data) return;
+      commit('setChassisInfo', data);
+    },
     async getChassisInfo({ commit }) {
       return await api
         .get('/redfish/v1/Chassis')

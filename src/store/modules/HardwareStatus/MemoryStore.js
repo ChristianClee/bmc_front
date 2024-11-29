@@ -11,7 +11,7 @@ const MemoryStore = {
   },
   mutations: {
     setMemoryInfo: (state, data) => {
-      state.dimms = data.map(({ data }) => {
+      state.dimms = data.map((item) => {
         const {
           Id,
           Status = {},
@@ -29,7 +29,7 @@ const MemoryStore = {
           MemorySize,
           LocationIndicatorActive,
           Location,
-        } = data;
+        } = item;
         return {
           id: Id,
           health: Status.Health,
@@ -54,14 +54,23 @@ const MemoryStore = {
     },
   },
   actions: {
+    getStartDimms({ commit, rootGetters }) {
+      const data = rootGetters['podRequestStore/memory'];
+      if (!data) return;
+      commit('setMemoryInfo', data);
+    },
     async getDimms({ commit }) {
       return await api
         .get('/redfish/v1/Systems/system/Memory')
-        .then(({ data: { Members } }) => {
-          const promises = Members.map((item) => api.get(item['@odata.id']));
+        .then(({ data: { Members = [] } }) => {
+          const promises = Members.map(
+            async (item) => (await api.get(item['@odata.id'])).data
+          );
           return api.all(promises);
         })
-        .then((response) => commit('setMemoryInfo', response))
+        .then((response) => {
+          commit('setMemoryInfo', response);
+        })
         .catch((error) => console.log(error));
     },
     async updateIdentifyLedValue({ dispatch }, led) {

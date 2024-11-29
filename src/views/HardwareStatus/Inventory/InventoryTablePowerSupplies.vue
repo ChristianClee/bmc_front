@@ -186,7 +186,7 @@ export default {
     },
   },
   created() {
-    this.$store.dispatch('powerSupply/getAllPowerSupplies').finally(() => {
+    this.$store.dispatch('powerSupply/getStartAllPowerSupplies').finally(() => {
       // Emit initial data fetch complete to parent component
       this.$root.$emit('hardware-status-power-supplies-complete');
     });

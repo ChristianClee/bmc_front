@@ -19,7 +19,7 @@
       <b-card-group deck>
         <overview-events />
         <overview-inventory />
-        <overview-dumps v-if="showDumps" />
+        <!-- <overview-dumps v-if="showDumps" /> -->
       </b-card-group>
     </page-section>
   </b-container>
@@ -86,7 +86,7 @@ export default {
     });
 
     Promise.all([
-      // dumpsPromise,
+      // dumpsPromise, //?? это из оригинала
       eventsPromise,
       firmwarePromise,
       inventoryPromise,

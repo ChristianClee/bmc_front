@@ -438,7 +438,7 @@ export default {
   created() {
     this.startLoader();
     this.$store
-      .dispatch('eventLog/getEventLogData')
+      .dispatch('eventLog/getStartEventLogData')
       .finally(() => this.endLoader());
   },
   methods: {

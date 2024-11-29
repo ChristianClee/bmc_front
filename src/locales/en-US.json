@@ -383,6 +383,7 @@
     "quicklinkTitle": "Quick links to hardware components",
     "system": "System",
     "assemblies": "Assemblies",
+    "pci": "PCIe",
     "systemIndicator": {
       "powerStatus": "Power status",
       "identifyLed": "System identify LED",
@@ -398,6 +399,7 @@
       "connectTypesSupported": "Connect types supported",
       "coreCount": "Core count",
       "count": "Count",
+      "deviceType": "Device tipe",
       "dataWidthBits": "Data width bits",
       "description": "Description",
       "efficiencyPercent": "Efficiency percent",

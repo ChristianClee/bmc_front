@@ -63,7 +63,7 @@ export default {
     },
   },
   created() {
-    this.$store.dispatch('network/getEthernetData').finally(() => {
+    this.$store.dispatch('network/getStartEthernetData').finally(() => {
       this.$root.$emit('overview-network-complete');
     });
   },

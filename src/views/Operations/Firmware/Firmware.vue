@@ -86,7 +86,7 @@ export default {
   created() {
     this.startLoader();
     this.$store
-      .dispatch('firmware/getFirmwareInformation')
+      .dispatch('firmware/getStartFirmwareInformation')
       .finally(() => this.endLoader());
   },
 };

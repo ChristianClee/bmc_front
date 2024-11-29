@@ -1,4 +1,4 @@
-import api from '@/store/api';
+// import api from '@/store/api';
 
 const FanStore = {
   namespaced: true,
@@ -51,11 +51,11 @@ const FanStore = {
     },
   },
   actions: {
-    async getFanInfo({ commit }) {
-      return await api
-        .get('/redfish/v1/Chassis/chassis/Thermal')
-        .then(({ data: { Fans = [] } }) => commit('setFanInfo', Fans))
-        .catch((error) => console.log(error));
+    getStartFanInfo({ commit, rootGetters }) {
+      const data = rootGetters['requestStore/fans'];
+      if (!data) return;
+      const fans = data?.Fans?.length > 0 ? data.Fans : [];
+      commit('setFanInfo', fans);
     },
   },
 };

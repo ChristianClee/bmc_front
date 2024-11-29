@@ -221,7 +221,7 @@ export default {
     },
   },
   created() {
-    this.$store.dispatch('bmc/getBmcInfo').finally(() => {
+    this.$store.dispatch('bmc/getStartBmcInfo').finally(() => {
       // Emit initial data fetch complete to parent component
       this.$root.$emit('hardware-status-bmc-manager-complete');
     });

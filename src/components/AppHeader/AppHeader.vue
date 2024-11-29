@@ -8,7 +8,6 @@
       >
         {{ $t('appHeader.skipToContent') }}
       </a>
-
       <b-navbar type="dark" :aria-label="$t('appHeader.applicationHeader')">
         <!-- Left aligned nav items -->
         <b-button
@@ -108,6 +107,7 @@
 </template>
 
 <script>
+/* eslint-disable */
 import BVToastMixin from '@/components/Mixins/BVToastMixin';
 import IconAvatar from '@carbon/icons-vue/es/user--avatar/20';
 import IconClose from '@carbon/icons-vue/es/close/20';
@@ -217,7 +217,7 @@ export default {
       this.$store.dispatch('global/getSystemInfo');
     },
     getEvents() {
-      this.$store.dispatch('eventLog/getEventLogData');
+      this.$store.dispatch('eventLog/getStartEventLogData');
     },
     refresh() {
       this.$emit('refresh');

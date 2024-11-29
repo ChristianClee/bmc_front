@@ -45,63 +45,60 @@ const FirmwareStore = {
       (state.tftpAvailable = tftpAvailable),
   },
   actions: {
-    async getFirmwareInformation({ dispatch }) {
+    getStartFirmwareInformation({ dispatch }) {
       dispatch('getActiveHostFirmware');
       dispatch('getActiveBmcFirmware');
-      return await dispatch('getFirmwareInventory');
+      dispatch('getFirmwareInventory');
     },
-    getActiveBmcFirmware({ commit }) {
-      return api
-        .get('/redfish/v1/Managers/bmc')
-        .then(({ data: { Links } }) => {
-          const id = Links?.ActiveSoftwareImage['@odata.id'].split('/').pop();
-          commit('setActiveBmcFirmwareId', id);
-        })
-        .catch((error) => console.log(error));
+    getActiveHostFirmware({ commit, rootGetters }) {
+      const bios = rootGetters['requestStore/bios']; // ! в данном примере при запуске на тестовом сервере в объекте 'bios' отсутствует свойство 'Links'
+      if (!bios) return;
+      const id =
+        bios?.Links &&
+        bios.Links?.ActiveSoftwareImage &&
+        bios.Links.ActiveSoftwareImage['@odata.id'] &&
+        typeof bios.Links.ActiveSoftwareImage['@odata.id'] === 'string' &&
+        bios.Links?.ActiveSoftwareImage['@odata.id'].split('/').pop();
+      // console.log('bios id = ', id) // ! результат undefined
+      commit('setActiveHostFirmwareId', id);
     },
-    getActiveHostFirmware({ commit }) {
-      return api
-        .get('/redfish/v1/Systems/system/Bios')
-        .then(({ data: { Links } }) => {
-          const id = Links?.ActiveSoftwareImage['@odata.id'].split('/').pop();
-          commit('setActiveHostFirmwareId', id);
-        })
-        .catch((error) => console.log(error));
+    getActiveBmcFirmware({ commit, rootGetters }) {
+      const bmc = rootGetters['requestStore/bmc']; // беру значения из StartRequests
+      if (!bmc) return;
+      const id =
+        bmc?.Links &&
+        bmc.Links?.ActiveSoftwareImage &&
+        bmc.Links.ActiveSoftwareImage['@odata.id'] &&
+        typeof bmc.Links.ActiveSoftwareImage['@odata.id'] === 'string' &&
+        bmc.Links?.ActiveSoftwareImage['@odata.id'].split('/').pop();
+      // console.log('bmc id = ', id)
+
+      commit('setActiveBmcFirmwareId', id);
     },
-    async getFirmwareInventory({ commit }) {
-      const inventoryList = await api
-        .get('/redfish/v1/UpdateService/FirmwareInventory')
-        .then(({ data: { Members = [] } = {} }) =>
-          Members.map((item) => api.get(item['@odata.id']))
-        )
-        .catch((error) => console.log(error));
-      await api
-        .all(inventoryList)
-        .then((response) => {
-          const bmcFirmware = [];
-          const hostFirmware = [];
-          response.forEach(({ data }) => {
-            const firmwareType = data?.RelatedItem?.[0]?.['@odata.id']
-              .split('/')
-              .pop();
-            const item = {
-              version: data?.Version,
-              id: data?.Id,
-              location: data?.['@odata.id'],
-              status: data?.Status?.Health,
-            };
-            if (firmwareType === 'bmc') {
-              bmcFirmware.push(item);
-            } else if (firmwareType === 'Bios') {
-              hostFirmware.push(item);
-            }
-          });
-          commit('setBmcFirmware', bmcFirmware);
-          commit('setHostFirmware', hostFirmware);
-        })
-        .catch((error) => {
-          console.log(error);
-        });
+    getFirmwareInventory({ commit, rootGetters }) {
+      const inventoryList = rootGetters['podRequestStore/inventoryList'];
+      if (!inventoryList) return;
+      const bmcFirmware = [];
+      const hostFirmware = [];
+
+      inventoryList.forEach((elem) => {
+        const firmwareType = elem?.RelatedItem?.[0]?.['@odata.id']
+          .split('/')
+          .pop();
+        const item = {
+          version: elem?.Version,
+          id: elem?.Id,
+          location: elem?.['@odata.id'],
+          status: elem?.Status?.Health,
+        };
+        if (firmwareType === 'bmc') {
+          bmcFirmware.push(item);
+        } else if (firmwareType === 'Bios') {
+          hostFirmware.push(item);
+        }
+        commit('setBmcFirmware', bmcFirmware);
+        commit('setHostFirmware', hostFirmware);
+      });
     },
     getUpdateServiceSettings({ commit }) {
       api

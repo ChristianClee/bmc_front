@@ -308,7 +308,7 @@ export default {
     this.startLoader();
     this.setNtpValues();
     Promise.all([
-      this.$store.dispatch('global/getBmcTime'),
+      this.$store.dispatch('global/getStartBmcTime'),
       this.$store.dispatch('dateTime/getNtpData'),
     ]).finally(() => this.endLoader());
   },

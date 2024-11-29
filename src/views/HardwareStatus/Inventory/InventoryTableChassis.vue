@@ -165,7 +165,7 @@ export default {
     },
   },
   created() {
-    this.$store.dispatch('chassis/getChassisInfo').finally(() => {
+    this.$store.dispatch('chassis/getStartChassisInfo').finally(() => {
       // Emit initial data fetch complete to parent component
       this.$root.$emit('hardware-status-chassis-complete');
     });

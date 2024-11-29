@@ -45,6 +45,11 @@ const BmcStore = {
     },
   },
   actions: {
+    getStartBmcInfo({ commit, rootGetters }) {
+      const bmc = rootGetters['requestStore/bmc'];
+      if (!bmc) return;
+      commit('setBmcInfo', bmc);
+    },
     async getBmcInfo({ commit }) {
       return await api
         .get('/redfish/v1/Managers/bmc')

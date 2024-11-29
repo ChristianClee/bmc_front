@@ -21,12 +21,14 @@ const NetworkStore = {
     setDomainNameState: (state, domainState) =>
       (state.domainState = domainState),
     setDnsState: (state, dnsState) => (state.dnsState = dnsState),
-    setEthernetData: (state, ethernetData) =>
-      (state.ethernetData = ethernetData),
     setFirstInterfaceId: (state, firstInterfaceId) =>
       (state.firstInterfaceId = firstInterfaceId),
+    setSelectedInterfaceId: (state, selectedInterfaceId) =>
+      (state.selectedInterfaceId = selectedInterfaceId),
+    setEthernetData: (state, ethernetData) =>
+      (state.ethernetData = ethernetData),
     setGlobalNetworkSettings: (state, data) => {
-      state.globalNetworkSettings = data.map(({ data }) => {
+      state.globalNetworkSettings = data.map((data) => {
         const {
           DHCPv4,
           HostName,
@@ -51,12 +53,20 @@ const NetworkStore = {
       });
     },
     setNtpState: (state, ntpState) => (state.ntpState = ntpState),
-    setSelectedInterfaceId: (state, selectedInterfaceId) =>
-      (state.selectedInterfaceId = selectedInterfaceId),
     setSelectedInterfaceIndex: (state, selectedInterfaceIndex) =>
       (state.selectedInterfaceIndex = selectedInterfaceIndex),
   },
   actions: {
+    getStartEthernetData({ commit, rootGetters }) {
+      const entInterface = rootGetters['podRequestStore/interface'];
+      if (!entInterface) return;
+
+      const firstInterfaceId = entInterface[0].Id;
+      commit('setFirstInterfaceId', firstInterfaceId);
+      commit('setSelectedInterfaceId', firstInterfaceId);
+      commit('setEthernetData', entInterface);
+      commit('setGlobalNetworkSettings', entInterface);
+    },
     async getEthernetData({ commit }) {
       return await api
         .get('/redfish/v1/Managers/bmc/EthernetInterfaces')
@@ -81,7 +91,7 @@ const NetworkStore = {
           commit('setEthernetData', ethernetData);
           commit('setFirstInterfaceId', firstInterfaceId);
           commit('setSelectedInterfaceId', firstInterfaceId);
-          commit('setGlobalNetworkSettings', ethernetInterfaces);
+          commit('setGlobalNetworkSettings', ethernetData);
         })
         .catch((error) => {
           console.log('Network Data:', error);

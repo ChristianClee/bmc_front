@@ -213,7 +213,7 @@ export default {
   },
   async created() {
     this.startLoader();
-    await this.$store.dispatch('global/getBmcTime');
+    await this.$store.dispatch('global/getStartBmcTime');
     this.$store
       .dispatch('certificates/getCertificates')
       .finally(() => this.endLoader());
