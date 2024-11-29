@@ -364,7 +364,7 @@ export default {
         {
           key: 'severity',
           label: this.$t('pageEventLogs.table.severity'),
-          values: ['OK', 'Warning', 'Critical'],
+          values: ['Info', 'Warning', 'Critical'],
         },
         {
           key: 'filterByStatus',
