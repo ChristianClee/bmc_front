@@ -157,7 +157,7 @@ export default {
           id: "PCIe",
           dataRef: "PCIe",
           href: "#PCIe",
-          linkText: "PCIe",
+          linkText: this.$t('pageInventory.pci'),
         },
       ],
     };

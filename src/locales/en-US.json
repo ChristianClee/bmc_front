@@ -389,7 +389,7 @@
     "quicklinkTitle": "Quick links to hardware components",
     "system": "System",
     "assemblies": "Assemblies",
-    "pci": "PCIe",
+    "pci": "PCI Express devices",
     "systemIndicator": {
       "powerStatus": "Power status",
       "identifyLed": "System identify LED",
