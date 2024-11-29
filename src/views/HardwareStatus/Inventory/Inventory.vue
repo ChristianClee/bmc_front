@@ -48,7 +48,7 @@
     <!-- Assembly table -->
     <!-- <table-assembly ref="assembly" /> -->
     <!-- IPC'e table -->
-    <!-- <table-p-c-ie ref="IPC'e" /> -->
+    <table-p-c-ie ref="PCIe" />
   </b-container>
 </template>
 
@@ -63,7 +63,7 @@ import TableFans from './InventoryTableFans';
 import TableBmcManager from './InventoryTableBmcManager';
 import TableChassis from './InventoryTableChassis';
 import TableProcessors from './InventoryTableProcessors';
-// import TablePCIe from './InventoryTablePCIe.vue';
+import TablePCIe from './InventoryTablePCIe.vue';
 // import TableAssembly from './InventoryTableAssembly';
 import LoadingBarMixin from '@/components/Mixins/LoadingBarMixin';
 import PageSection from '@/components/Global/PageSection';
@@ -84,7 +84,7 @@ export default {
     TableChassis,
     TableProcessors,
     InventoryTableRemoteDisks,
-    // TablePCIe,
+    TablePCIe,
     // TableAssembly,
     PageSection,
     JumpLink: JumpLink16,
@@ -153,12 +153,12 @@ export default {
         //   href: '#assembly',
         //   linkText: this.$t('pageInventory.assemblies'),
         // },
-        // {
-        //   id: "IPC'e",
-        //   dataRef: "IPC'e",
-        //   href: "#IPC'e",
-        //   linkText: "IPC'e",
-        // },
+        {
+          id: "PCIe",
+          dataRef: "PCIe",
+          href: "#PCIe",
+          linkText: "PCIe",
+        },
       ],
     };
   },
@@ -203,9 +203,9 @@ export default {
     // const assemblyTablePromise = new Promise((resolve) => {
     //   this.$root.$on('hardware-status-assembly-complete', () => resolve());
     // });
-    // const pciTablePromise = new Promise((resolve) => {
-    //   this.$root.$on('hardware-status-pci-complete', () => resolve());
-    // });
+    const pciTablePromise = new Promise((resolve) => {
+      this.$root.$on('hardware-status-pci-complete', () => resolve());
+    });
     // Combine all child component Promises to indicate
     // when page data load complete
     Promise.all([
@@ -218,7 +218,7 @@ export default {
       serviceIndicatorPromise,
       systemTablePromise,
       remoteDisksPromise,
-      // pciTablePromise,
+      pciTablePromise,
       // assemblyTablePromise,
     ]).finally(() => this.endLoader());
   },

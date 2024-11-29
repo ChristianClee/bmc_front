@@ -20,6 +20,11 @@ const CashMixin = {
         .finally(() => {
           if(args?.two) args.two();
         })
+      await this.$store
+        .dispatch('paginationRequests/getAllPaginationRequests')
+        .finally(() => {
+          if(args?.three) args.three();
+        })
     },
     async startLazyLoad(){
       await this.$store

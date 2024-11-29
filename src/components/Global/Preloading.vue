@@ -65,7 +65,13 @@ export default {
         result = Math.round(result / 100) / 10;
         this.$store.commit('startRequestGlobal/setTimeRequest_2', result);
       };
-      await this.startMainFlow({ one, two });
+      const three = () => {
+        request_3 = Date.now();
+        let result = request_3 - request_2;
+        result = Math.round(result / 100) / 10;
+        this.$store.commit('startRequestGlobal/setTimePaginationReq', result);
+      };
+      await this.startMainFlow({ one, two, three });
       let result = request_4
         ? request_4 - start
         : request_3
