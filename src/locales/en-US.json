@@ -856,7 +856,7 @@
   },
   "pageVirtualMedia": {
     "configureConnection": "Configure Connection",
-    "defaultDeviceName": "Virtual media device",
+    "defaultDeviceName": "Virtual media device. Support format: iso.",
     "start": "Start",
     "stop": "Stop",
     "virtualMediaSubTitleFirst": "Load image from web browser",
