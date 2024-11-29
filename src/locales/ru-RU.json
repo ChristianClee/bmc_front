@@ -132,7 +132,8 @@
     "serverPowerOperations": "@:appPageTitle.serverPowerOperations",
     "certificates": "@:appPageTitle.certificates",
     "virtualMedia": "@:appPageTitle.virtualMedia",
-    "power": "@:appPageTitle.power"
+    "power": "@:appPageTitle.power",
+    "raidController": "@:appPageTitle.raidController"
   },
   "appPageTitle": {
     "changePassword": "Изменить пароль",
@@ -164,7 +165,8 @@
     "serialOverLan": "Консоль Serial over LAN (SOL)",
     "serverPowerOperations": "Управление питанием сервера",
     "certificates": "Сертификаты",
-    "virtualMedia": "Виртуальные носители"
+    "virtualMedia": "Виртуальные носители",
+    "raidController": "RAID контроллеры"
   },
   "pageChangePassword": {
     "changePassword": "Изменить пароль",
@@ -563,7 +565,9 @@
       "passwordMustIncludeUpLetter": "Пароль должен содержать заглавную букву",
       "passwordMustIncludeLoLetter": "Пароль должен содержать строчную букву",
       "passwordMustIncludeSpecSymbol": "Пароль должен содержать специальный символ",
-      "passwordFascistCheck": "Пароль должен быть проверен с помощью Fascist алгоритма"
+      "passwordFascistCheck": "Пароль должен быть проверен с помощью Fascist алгоритма",
+      "TwoFactorAuthentication": "Много факторная аутонтификация",
+      "TwoFactorAuthenticationMessage": "Для получения приложения 2FA направьте запрос на support@zvezda.ltd"
     },
     "table": {
       "privilege": "Привилегии",
@@ -1029,6 +1033,59 @@
       "serverConnectionEstablished": "Соединение установлено",
       "serverClosedSuccessfully": "Соединение закрыто",
       "serverClosedWithErrors": "Соединение разорвано"
+    }
+  },
+  "pageRaidController": {
+    "checkBox": {
+      "disabled": "Отключено",
+      "enabled": "Включено"
+    },
+    "table": {
+      "listRaidControllers": "Список RAID контроллеров",
+      "installedDisks": "Установленные диски",
+      "listOfVolumes": "Список томов",
+      "model": "модель",
+      "manufacturer": "производитель",
+      "serialNumber": "серийный номер",
+      "size": "размер",
+      "uniqKey": "ID",
+      "callName": "название",
+      "levelRaid": "RAID уровень",
+      "sizeStripe": "размер страйпа",
+      "status": "статус",
+      "volume": "том",
+      "bootable": "загрузочный",
+      "blockSize": "размер блока",
+      "softVersion": "версия ПО",
+      "type": "тип",
+      "menoryCapacity": "обьем памяти",
+      "buttons": {
+        "deleteVolume": "Удалить том",
+        "rebuildVolume": "Пересоздать том",
+        "addVolume": "Добавить том",
+        "cancel": "Закрыть",
+        "addDriver": "Добавить Драйвер",
+        "driverLabel": "Выбор драйвера",
+        "scanPorts": "Сканирование портов"
+      }
+    },
+    "modal": {
+      "listVolumesTitle": "Добавить том",
+      "enterTitle": "Введите название",
+      "raidLevel": "RAID уровень",
+      "bootable": "Загрузочный флаг",
+      "bootableText": {
+        "enable": "Включен",
+        "disable": "Отключен"
+      },
+      "stripSize": "Stripe размер",
+      "selectOption": "-- Пожалуйста выберите опцию --"
+    },
+    "alert": {
+      "errorLoadedDriver": "Драйвер не был найден",
+      "successScanPorts": "Сканирование портов прошло успешно",
+      "successSendVolume": "Тома были добавленны успешно",
+      "errorRequireField": "Не все поля заполненны"
     }
   },
   "countries": {

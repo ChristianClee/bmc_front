@@ -238,6 +238,16 @@
                 </b-form-invalid-feedback>
               </input-password-toggle>
             </b-form-group>
+            <b-form-group>
+              <b-form-checkbox
+                v-model="twoFa_authentication_status"
+                name="check-button"
+                switch
+                @change="changeTwoFa_authentication_status"
+              >
+                {{ $t('pageUserManagement.modal.TwoFactorAuthentication') }}
+              </b-form-checkbox>
+            </b-form-group>
           </b-col>
         </b-row>
       </b-container>
@@ -279,11 +289,12 @@ import {
 } from 'vuelidate/lib/validators';
 import VuelidateMixin from '@/components/Mixins/VuelidateMixin.js';
 import InputPasswordToggle from '@/components/Global/InputPasswordToggle';
+import BVToastMixin from '@/components/Mixins/BVToastMixin';
 import Alert from '@/components/Global/Alert';
 
 export default {
   components: { Alert, InputPasswordToggle },
-  mixins: [VuelidateMixin],
+  mixins: [VuelidateMixin, BVToastMixin],
   props: {
     user: {
       type: Object,
@@ -296,6 +307,7 @@ export default {
   },
   data() {
     return {
+      twoFa_authentication_status: this.getTwoFa_authentication_status(),
       originalUsername: '',
       form: {
         status: true,
@@ -410,6 +422,25 @@ export default {
     };
   },
   methods: {
+    getTwoFa_authentication_status() {
+      const status = localStorage.getItem('TwoFa_authentication_status');
+      if (status === null) {
+        localStorage.setItem('TwoFa_authentication_status', false);
+        return false;
+      } else {
+        return localStorage.getItem('TwoFa_authentication_status');
+      }
+    },
+    changeTwoFa_authentication_status() {
+      if (this.twoFa_authentication_status) {
+        localStorage.setItem('TwoFa_authentication_status', true);
+        this.successToast(
+          this.$t('pageUserManagement.modal.TwoFactorAuthenticationMessage')
+        );
+      } else {
+        localStorage.setItem('TwoFa_authentication_status', false);
+      }
+    },
     handleSubmit() {
       let userData = {};
 

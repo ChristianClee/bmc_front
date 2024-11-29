@@ -22,6 +22,7 @@ import PostCodeLogs from '@/views/Logs/PostCodeLogs';
 import PowerRestorePolicy from '@/views/Settings/PowerRestorePolicy';
 import ProfileSettings from '@/views/ProfileSettings';
 import RebootBmc from '@/views/Operations/RebootBmc';
+import RaidController from '@/views/Operations/RaidController';
 import Policies from '@/views/SecurityAndAccess/Policies';
 import Sensors from '@/views/HardwareStatus/Sensors';
 import SerialOverLan from '@/views/Operations/SerialOverLan';
@@ -288,6 +289,14 @@ const routes = [
         component: VirtualMedia,
         meta: {
           title: i18n.t('appPageTitle.virtualMedia'),
+        },
+      },
+      {
+        path: '/operations/raid-controller',
+        name: 'raid-controller',
+        component: RaidController,
+        meta: {
+          title: i18n.t('appPageTitle.raidController'),
         },
       },
       {

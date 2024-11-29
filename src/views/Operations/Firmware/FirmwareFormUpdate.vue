@@ -1,3 +1,4 @@
+<!--eslint-disable-->
 <template>
   <div>
     <div class="form-background p-3">
@@ -17,12 +18,9 @@
 
         <!-- Workstation Upload -->
         <template v-if="isWorkstationSelected">
-          <b-form-group
-            :label="$t('pageFirmware.form.updateFirmware.imageFile')"
-            label-for="image-file"
-          >
+          <b-form-group>
+          <p>{{ $t('pageFirmware.form.updateFirmware.imageFile') }}</p>
             <form-file
-              id="image-file"
               :disabled="isPageDisabled"
               :state="getValidationState($v.file)"
               aria-describedby="image-file-help-block"
@@ -85,6 +83,7 @@
 </template>
 
 <script>
+/*eslint-disable*/
 import { requiredIf } from 'vuelidate/lib/validators';
 
 import BVToastMixin from '@/components/Mixins/BVToastMixin';
@@ -147,6 +146,7 @@ export default {
   },
   created() {
     this.$store.dispatch('firmware/getUpdateServiceSettings');
+    console.log(process.env.VUE_APP_SERVER_OFF_REQUIRED)
   },
   methods: {
     updateFirmware() {
@@ -198,3 +198,4 @@ export default {
   },
 };
 </script>
+

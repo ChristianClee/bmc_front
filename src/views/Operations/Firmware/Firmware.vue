@@ -1,3 +1,4 @@
+<!--eslint-disable-->
 <template>
   <b-container fluid="xl">
     <page-title />
@@ -35,6 +36,7 @@
 </template>
 
 <script>
+/*eslint-disable*/
 import AlertsServerPower from './FirmwareAlertServerPower';
 import BmcCards from './FirmwareCardsBmc';
 import FormUpdate from './FirmwareFormUpdate';

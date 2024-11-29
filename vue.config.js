@@ -36,22 +36,26 @@ module.exports = {
       },
     },
   },
-  devServer: {
+  devServer: { 
     https: true,
-    proxy: {
-      '/': {
-        target: process.env.BASE_URL,
-        headers: {
-          Connection: 'keep-alive',
-        },
-        onProxyRes: (proxyRes) => {
-          // This header is ignored in the browser so removing
-          // it so we don't see warnings in the browser console
-          delete proxyRes.headers['strict-transport-security'];
-        },
-      },
-    },
     port: 8000,
+    host: 'dev.brb.lan',
+    hot: true,
+    disableHostCheck: true,
+    port: 8000,
+    // proxy: {
+    //   '/': {
+    //     target: process.env.BASE_URL,
+    //     headers: {
+    //       Connection: 'keep-alive',
+    //     },
+    //     onProxyRes: (proxyRes) => {
+    //       // This header is ignored in the browser so removing
+    //       // it so we don't see warnings in the browser console
+    //       delete proxyRes.headers['strict-transport-security'];
+    //     },
+    //   },
+    // },
   },
   productionSourceMap: false,
   configureWebpack: (config) => {

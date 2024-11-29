@@ -1,3 +1,4 @@
+<!-- eslint-disable -->
 <template>
   <b-form class="login-form" novalidate @submit.prevent="login">
     <alert class="login-error mb-4" :show="authError" variant="danger">
@@ -64,6 +65,7 @@
 </template>
 
 <script>
+/*eslint-disable*/
 import { required } from 'vuelidate/lib/validators';
 import VuelidateMixin from '@/components/Mixins/VuelidateMixin.js';
 import i18n from '@/i18n';
@@ -75,7 +77,7 @@ export default {
   components: { Alert, InputPasswordToggle },
   mixins: [VuelidateMixin],
   data() {
-    return {
+    const data = {
       userInfo: {
         username: null,
         password: null,
@@ -92,6 +94,11 @@ export default {
         },
       ],
     };
+    if(process.env.NODE_ENV !== 'production'){
+      data.userInfo.username = 'zvezda';
+      data.userInfo.password = '1r1d1um';
+    }
+    return data 
   },
   computed: {
     authError() {
@@ -111,7 +118,10 @@ export default {
   methods: {
     login: function () {
       this.$v.$touch();
-      if (this.$v.$invalid) return;
+      if (this.$v.$invalid) {
+        console.log('this.$v.$invalid', this.$v.$invalid)
+        return;
+        }
       this.disableSubmitButton = true;
       const username = this.userInfo.username;
       const password = this.userInfo.password;

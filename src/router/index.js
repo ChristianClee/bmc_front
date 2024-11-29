@@ -17,17 +17,17 @@ const router = new VueRouter({
 });
 const authentication = () => store.getters['authentication/isLoggedIn'];
 const downloading = () => store.getters['startRequestGlobal/downloading'];
-const pathLogin = '/Login';
+const pathLogin = '/login';
 const pathLoading = '/login/preloading';
 
-if (process.env.NODE_ENV === 'production') {
+// if (process.env.NODE_ENV === 'production') {
   router.beforeEach((to, from, next) => {
     const pathCurrent = to.path;
     if (to.matched.some((record) => record.meta.requiresAuth)) {
       if (!authentication() && pathCurrent != pathLogin) {
-        next('/login');
+        next(pathLogin);
       } else if (!downloading() && pathCurrent != pathLoading) {
-        next('/login/preloading');
+        next(pathLoading);
       } else {
         next();
         return;
@@ -36,15 +36,21 @@ if (process.env.NODE_ENV === 'production') {
       next();
     }
   });
-} else {
-  router.beforeEach((to, from, next) => {
-    const pathCurrent = to.path;
-    if (!downloading() && pathCurrent != pathLoading) {
-      next('/login/preloading');
-    } else {
-      next();
-    }
-  });
-}
+// } else {
+//   router.beforeEach((to, from, next) => {
+//     const pathCurrent = to.path;
+//     if (to.matched.some((record) => record.meta.requiresAuth)) {
+//         if (!downloading() && pathCurrent != pathLoading) {
+//         next(pathLoading);
+//       } else {
+//         next();
+//         return;
+//       } 
+//     }
+//     else {
+//       next();
+//     }
+//   });
+// }
 
 export default router;

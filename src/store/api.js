@@ -35,8 +35,9 @@ let _api;
 if (process.env.NODE_ENV === 'production') {
   _api = getFetching('');
 } else {
-  const domain = 'https://10.110.0.148';
+  // const domain = 'https://10.110.0.148';
   // const domain = 'https://obmc-build.zvz.lan:2443';
+  const domain = 'https://bmc.brb.lan:2443';
   _api = getFetching(domain);
 }
 

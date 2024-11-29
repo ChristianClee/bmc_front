@@ -1,10 +1,9 @@
+<!--eslint-disable-->
 <template>
-  <div class="custom-form-file-container">
-    <label>
+  <div >
+    <label class="label">
       <b-form-file
-        :id="id"
         v-model="file"
-        :accept="accept"
         :disabled="disabled"
         :state="state"
         plain
@@ -12,14 +11,9 @@
       >
       </b-form-file>
       <span
-        class="add-file-btn btn"
-        :class="{
-          disabled,
-          'btn-secondary': isSecondary,
-          'btn-primary': !isSecondary,
-        }"
+        :class="disabled? 'add-file-btn-disabled btn' : 'add-file-btn btn'"
       >
-        {{ $t('global.fileUpload.browseText') }}
+        {{ !this.title ? this.$t('global.fileUpload.browseText'): this.title}}
       </span>
       <slot name="invalid"></slot>
     </label>
@@ -29,7 +23,7 @@
         variant="light"
         class="px-2 ml-auto"
         :disabled="disabled"
-        @click="file = null"
+        @click="file=null"
         ><icon-close :title="$t('global.fileUpload.clearSelectedFile')" /><span
           class="sr-only"
           >{{ $t('global.fileUpload.clearSelectedFile') }}</span
@@ -40,6 +34,7 @@
 </template>
 
 <script>
+/*eslint-disable*/
 import { BFormFile } from 'bootstrap-vue';
 import IconClose from '@carbon/icons-vue/es/close/20';
 
@@ -47,37 +42,30 @@ export default {
   name: 'FormFile',
   components: { BFormFile, IconClose },
   props: {
-    id: {
-      type: String,
-      default: '',
+    title: {
+      // type: [undefined, String],
+      default: undefined,
+      // default: 'hello hello',
     },
     disabled: {
       type: Boolean,
       default: false,
     },
-    accept: {
-      type: String,
-      default: '',
-    },
     state: {
       type: Boolean,
       default: true,
     },
-    variant: {
-      type: String,
-      default: 'secondary',
-    },
+
   },
   data() {
     return {
       file: null,
     };
   },
-  computed: {
-    isSecondary() {
-      return this.variant === 'secondary';
-    },
+  created() {
+    this.$root.$on('test-form-file', () => { this.file = null })
   },
+  
 };
 </script>
 
@@ -85,19 +73,27 @@ export default {
 .form-control-file {
   opacity: 0;
   height: 0;
+  width: 0;
   &:focus + span {
     box-shadow: inset 0 0 0 3px theme-color('primary'), inset 0 0 0 5px $white;
   }
 }
-
 // Get mouse pointer on complete element
 .add-file-btn {
   position: relative;
-  &.disabled {
-    border-color: gray('400');
-    background-color: gray('400');
-    color: gray('600');
-    box-shadow: none !important;
+  background: #3f3f3f;
+  color: white;
+
+  &-disabled {
+    background: #cfcfcf;
+    color: #646464
+    // border-color: gray('400');
+    // background-color: gray('400');
+    // color: gray('600');
+    // box-shadow: none !important;
+  }
+  &:hover {
+    background: #242424;
   }
 }
 

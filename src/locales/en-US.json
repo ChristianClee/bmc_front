@@ -132,7 +132,9 @@
     "serverPowerOperations": "@:appPageTitle.serverPowerOperations",
     "certificates": "@:appPageTitle.certificates",
     "virtualMedia": "@:appPageTitle.virtualMedia",
-    "power": "@:appPageTitle.power"
+    "power": "@:appPageTitle.power",
+    "raidController": "@:appPageTitle.raidController"
+
   },
   "appPageTitle": {
     "changePassword": "Change password",
@@ -164,7 +166,8 @@
     "serialOverLan": "Serial over LAN (SOL) console",
     "serverPowerOperations": "Server power operations",
     "certificates": "Certificates",
-    "virtualMedia": "Virtual media"
+    "virtualMedia": "Virtual media",
+    "raidController": "RAID controllers"
   },
   "pageChangePassword": {
     "changePassword": "Change password",
@@ -565,7 +568,9 @@
       "passwordMustIncludeUpLetter": "Password must include uppercase letter",
       "passwordMustIncludeLoLetter": "Password must include lowercase letter",
       "passwordMustIncludeSpecSymbol": "Password must include special symbol",
-      "passwordFascistCheck": "Password must be checked by Fascist algorithm"
+      "passwordFascistCheck": "Password must be checked by Fascist algorithm",
+      "TwoFactorAuthentication": "Two factor authentication",
+      "TwoFactorAuthenticationMessage": "To receive the 2FA application, send a request to support@zvezda.ltd"
     },
     "table": {
       "privilege": "Privilege",
@@ -814,30 +819,30 @@
   },
   "pageSnmp": {
     "description": "Configure SNMP monitoring for getting server status information.",
-	"enableV1": "Access to SNMP monitoring via V1 protocol",
-	"enableV2C": "Access to SNMP monitoring via V2c protocol",
-	"enableV3": "Access to SNMP monitoring via V3 protocol",
-	"community": "Community",
-	"user": "User name for access to SNMP monitoring",
-	"authProt": "Authentication protocol",
-	"authPass": "Password for authentication protocol",
-	"authPassRep": "Repeat password for authentication protocol",
-	"privProt": "Data transfer protocol",
-	"privPass": "Password for data transfer protocol",
-	"privPassRep": "Repeat password for data transfer protocol",
-	"engineId": "Identificator of SNMP device",
-	"withoutAuth": "Don't use authentication",
-	"withoutPriv": "Don't use encryption data transfer",
+    "enableV1": "Access to SNMP monitoring via V1 protocol",
+    "enableV2C": "Access to SNMP monitoring via V2c protocol",
+    "enableV3": "Access to SNMP monitoring via V3 protocol",
+    "community": "Community",
+    "user": "User name for access to SNMP monitoring",
+    "authProt": "Authentication protocol",
+    "authPass": "Password for authentication protocol",
+    "authPassRep": "Repeat password for authentication protocol",
+    "privProt": "Data transfer protocol",
+    "privPass": "Password for data transfer protocol",
+    "privPassRep": "Repeat password for data transfer protocol",
+    "engineId": "Identificator of SNMP device",
+    "withoutAuth": "Don't use authentication",
+    "withoutPriv": "Don't use encryption data transfer",
     "toast": {
       "successSaveSnmpSettings": "SNMP monitoring settings updated successfully.",
-	  "errorLoadAuthProtList": "Error lodaing SNMP authentication settings.",
-	  "errorLoadAuthProtList": "Error lodaing SNMP privacy transfer settings.",
-	  "errorLoadSnmpSettings": "Error lodaing SNMP settings.",
-	  "errorSaveSnmpSettings": "Error saving SNMP settings.",
-	  "errorCommunityInvalidSymbols": "Field 'Community' contents invalid symbols.",
-	  "errorCommunityInvalidLength": "Field 'Community' has invalid length.",
-	  "errorUserInvalidSymbols": "Field 'User' contents invalid symbols.",
-	  "errorUserInvalidLength": "Field 'User' has invalid length.",
+      "errorLoadAuthProtList": "Error lodaing SNMP authentication settings.",
+      "errorLoadAuthProtList": "Error lodaing SNMP privacy transfer settings.",
+      "errorLoadSnmpSettings": "Error lodaing SNMP settings.",
+      "errorSaveSnmpSettings": "Error saving SNMP settings.",
+      "errorCommunityInvalidSymbols": "Field 'Community' contents invalid symbols.",
+      "errorCommunityInvalidLength": "Field 'Community' has invalid length.",
+      "errorUserInvalidSymbols": "Field 'User' contents invalid symbols.",
+      "errorUserInvalidLength": "Field 'User' has invalid length.",
       "errorAuthPassInvalidSymbols": "Field 'AuthPass' contents invalid symbols.",
       "errorAuthPassInvalidLength": "Field 'AuthPass' has invalid length.",
       "errorAuthPassCheckFailed": "'AuthPass' repeated incorrectly.",
@@ -1031,6 +1036,61 @@
       "serverConnectionEstablished": "Server connection established",
       "serverClosedSuccessfully": "Server closed successfully",
       "serverClosedWithErrors": "Server closed with errors"
+    }
+  },
+  "pageRaidController": {
+    "checkBox": {
+      "disabled": "Disabled",
+      "enabled": "Enabled"
+    },
+    "table": {
+      "listRaidControllers": "Raid controllers list",
+      "installedDisks": "Installed disks",
+      "listOfVolumes": "Volumes",
+      "model": "model",
+      "manufacturer": "manufacturer",
+      "serialNumber": "serial number",
+      "size": "size",
+      "uniqKey": "ID",
+      "callName": "name",
+      "levelRaid": "RAID level",
+      "sizeStripe": "stripe size",
+      "status": "status",
+      "volume": "volume",
+      "bootable": "bootable",
+      "blockSize": "block size",
+      "softVersion": "soft version",
+      "type": "type",
+      "menoryCapacity": "memory capasity",
+      "buttons": {
+        "deleteVolume": "Delete volume",
+        "rebuildVolume": "Rebuild volume",
+        "addVolume": "Add Volume",
+        "cancel": "Cancel",
+        "addDriver": "Add Driver",
+        "driverLabel": "Driver file",
+        "scanPorts": "Scan ports"
+      }
+    },
+    "toast": {
+    },
+    "modal": {
+      "listVolumesTitle": "Add volume",
+      "enterTitle": "Enter title",
+      "raidLevel": "RAID Level",
+      "bootable": "Bootable",
+      "bootableText": {
+        "enable": "Enable",
+        "disable": "Disable"
+      },
+      "stripSize": "Stripe size",
+      "selectOption": "-- Please select an option --"
+    },
+    "alert": {
+      "errorLoadedDriver": "The driver was not loaded",
+      "successScanPorts": "Ports was scaned successful",
+      "successSendVolume": "Volumes was added successful",
+      "errorRequireField": "not all fields are filled in"
     }
   },
   "countries": {

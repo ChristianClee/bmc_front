@@ -162,6 +162,7 @@
 </template>
 
 <script>
+/*eslint-disable*/
 import VuelidateMixin from '@/components/Mixins/VuelidateMixin.js';
 import {
   required,
