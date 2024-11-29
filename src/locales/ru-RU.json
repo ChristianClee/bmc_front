@@ -898,6 +898,12 @@
   "pageSensors": {
     "exportFilePrefix": "sensors_",
     "searchForSensors": "Поиск датчиков",
+    "updateSensors": "авто-обновлене сенсоров",
+    "tables":{
+      "tableVoltage": "Напряжение и Ток",
+      "tableTemperature": "Температуры",
+      "tableRotation": "Вентиляторы"
+    },
     "table": {
       "currentValue": "Текущее значение",
       "lowerWarning": "Мин. значение",

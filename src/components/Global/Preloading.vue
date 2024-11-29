@@ -1,31 +1,51 @@
 <template>
   <div>
-    <canvas-screen-saver v-if="idProduction()" />
+    <picture-screen-saver v-if="isProduction()" />
     <static-requests-download v-else />
   </div>
 </template>
-
 <script>
-/*eslint-disable*/
 import StaticRequestsDownload from './StaticRequestsDownload.vue';
-import CanvasScreenSaver from '../Screensavers/CanvasScreenSaver.vue';
+import StarsScreenSaver from '../Screensavers/StarsScreenSaver.vue';
+import PictureScreenSaver from '../Screensavers/PictureScreenSaver.vue';
 export default {
   name: 'Preloading',
   components: {
     StaticRequestsDownload,
-    CanvasScreenSaver, 
+    StarsScreenSaver, /* eslint-disable-line */
+    PictureScreenSaver,
   },
-
-  created() {
-    (async () => {
+  data() {
+    return {
+      timeLoad: 0,
+      minTimeLoad: 2,
+    };
+  },
+  async created() {
+    // start loading
+    await this.startMainFlow();
+    this.startLazyLoad();
+    // close screenSaver and redirect
+    this.finishScreenSaver();
+    this.redirect();
+  },
+  methods: {
+    isProduction() {
+      const res = process.env.NODE_ENV === 'production';
+      return res; // ! "!res" - it is for testing regime, don't forget to fix it to "res" value
+    },
+    getMinTime() {
+      return 1500;
+    },
+    getMaxTime() {
+      return this.minTimeLoad * 2 * 1000;
+    },
+    async startMainFlow() {
       const start = Date.now();
       let request_1;
       let request_2;
       let request_3;
       let request_4;
-      // let paginationFinish;
-
-      
       await this.$store // ! recommit it back
         .dispatch('requestStore_1/getAllStartRequests_1')
         .finally(() => {
@@ -34,7 +54,6 @@ export default {
           result = Math.round(result / 100) / 10;
           this.$store.commit('startRequestGlobal/setTimeMainReq_1', result);
         });
-    
       await this.$store // ! recommit it back
         .dispatch('requestStore_2/getAllStartRequests_2')
         .finally(() => {
@@ -43,51 +62,22 @@ export default {
           result = Math.round(result / 100) / 10;
           this.$store.commit('startRequestGlobal/setTimeRequest_2', result);
         });
-
-      await this.$store // ! recommit it back
-        .dispatch('requestStore_3/getAllStartRequests_3')
-        .finally(() => {
-          request_3 = Date.now();
-          let result = request_3 - request_2;
-          result = Math.round(result / 100) / 10;
-          this.$store.commit('startRequestGlobal/setTimeRequest_3', result);
-        });
-
-      await this.$store // ! recommit it back
-        .dispatch('requestStore_4/getAllStartRequests_4')
-        .finally(() => {
-          request_4 = Date.now();
-          let result = request_4 - request_3;
-          result = Math.round(result / 100) / 10;
-          this.$store.commit('startRequestGlobal/setTimeRequest_4', result);
-        });
-  
-      this.$store // ! recommit it back 
-        .dispatch('lazyLoading/getAllLazyRequests')
-        .then(async() => {
-          await this.$store.dispatch('eventLog/getStartEventLogData')
-          await this.$store.dispatch('postCodeLogs/getPostCodesLogData')
-        })
-        .finally(() => { // ! recommit it back, 
-          this.$root.$emit('event-code-status-complete')
-          this.$root.$emit('post-code-status-complete')
-        })
-
-
-
-        // console.log('FINISH!!!!')
-      // await this.$store
-      //   .dispatch('paginationRequests/getAllPaginationRequests')
+      // await this.$store // ! recommit it back
+      //   .dispatch('requestStore_3/getAllStartRequests_3')
       //   .finally(() => {
-      //     paginationFinish = Date.now();
-      //     let result = paginationFinish - request_2;
+      //     request_3 = Date.now();
+      //     let result = request_3 - request_2;
       //     result = Math.round(result / 100) / 10;
-      //     this.$store.commit('startRequestGlobal/setTimePaginationReq', result);
+      //     this.$store.commit('startRequestGlobal/setTimeRequest_3', result);
       //   });
-
-      // let result = paginationFinish - start;
-      // let result = paginationFinish
-      //   ? paginationFinish - start
+      // await this.$store // ! recommit it back
+      //   .dispatch('requestStore_4/getAllStartRequests_4')
+      //   .finally(() => {
+      //     request_4 = Date.now();
+      //     let result = request_4 - request_3;
+      //     result = Math.round(result / 100) / 10;
+      //     this.$store.commit('startRequestGlobal/setTimeRequest_4', result);
+      //   });
       let result = request_4
         ? request_4 - start
         : request_3
@@ -100,22 +90,49 @@ export default {
       result = Math.round(result / 100) / 10;
       this.$store.commit('startRequestGlobal/setAllTime', result);
       this.$store.commit('startRequestGlobal/setDownloading', true);
-      this.$root.$emit('start-downloading-is-finished')
-
-      setTimeout(() => { // ! recommit it back 
-        window.location.hash = '/';
-      }, this.idProduction()? 6500 : 1500); 
-
-    })();
+      this.timeLoad = result;
+    },
+    async startLazyLoad() {
+      await this.$store
+        .dispatch('lazyLoading/getAllLazyRequests')
+        .then(async () => {
+          await this.$store.dispatch('eventLog/getStartEventLogData');
+          await this.$store.dispatch('postCodeLogs/getPostCodesLogData');
+        })
+        .finally(() => {
+          this.$root.$emit('event-code-status-complete');
+          this.$root.$emit('post-code-status-complete');
+        });
+      await this.$store.dispatch('requestStore_3/getAllStartRequests_3');
+      await this.$store
+        .dispatch('requestStore_4/getAllStartRequests_4')
+        .then(async () => {
+          await this.$store.dispatch('sensors/getPower');
+          await this.$store.dispatch('sensors/getRotationSensors');
+          await this.$store.dispatch('sensors/getTemperature');
+        })
+        .finally(() => {
+          this.$root.$emit('sensors-page-status-complete');
+        });
+    },
+    finishScreenSaver() {
+      if (this.minTimeLoad > this.timeLoad) {
+        setTimeout(() => {
+          this.$root.$emit('start-downloading-is-finished');
+        }, (this.minTimeLoad - this.timeLoad) * 1000);
+      } else {
+        this.$root.$emit('start-downloading-is-finished');
+      }
+    },
+    redirect() {
+      setTimeout(
+        () => {
+          window.location.hash = '/';
+        },
+        this.isProduction() ? this.getMaxTime() : this.getMinTime()
+      );
+    },
   },
-  methods: {
-    idProduction(){
-      const res = process.env.NODE_ENV === 'production'
-      return res // ! "!res" - it is for testing regime, don't forget to fix it to "res" value
-    }
-  }
 };
 </script>
-
-<style lang="scss" scoped>
-</style>
+<style lang="scss" scoped></style>

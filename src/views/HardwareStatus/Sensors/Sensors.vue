@@ -1,7 +1,7 @@
 <template>
   <div>
     <page-title />
-    <b-row>
+    <b-row v-if="this.isDownLoad()">
       <b-col>
         <b-form-checkbox
           v-model="autoUpdate"
@@ -9,7 +9,7 @@
           switch
           @change="tuggleUpdateSensors"
         >
-          auto update sensors
+          {{ $t('pageSensors.updateSensors') }}
         </b-form-checkbox>
       </b-col>
       <b-col>
@@ -60,14 +60,12 @@ export default {
     });
     const tableRotationPromise = new Promise((resolve) => {
       this.$root.$on('sensors-status-rotation-complete', () => resolve())
-    });
+    }); 
     Promise.all([
       tableVoltagePromise,
       tableTemperaturePromise,
       tableRotationPromise,
     ]).finally(() => this.endLoader())
-
-    
     const status = this.$store.getters['sensors/autoUpdate'];
     if(status){
       this.startUpdateSensors()
@@ -96,7 +94,12 @@ export default {
       this.clearSetTimeout()
       this.$store.commit('sensors/setAutoUpdate', false)
     },
-
+    isDownLoad(){
+      const isDownloadedPower = this.$store.getters['sensors/isDownloadedPower'];
+      const isDownloadedTemper = this.$store.getters['sensors/isDownloadedTemper'];
+      const isDownloadedRotate = this.$store.getters['sensors/isDownloadedRotate'];
+      return(isDownloadedPower && isDownloadedTemper && isDownloadedRotate)
+    },
     autoUpdateSensors(){
       if(this.stopIter) return;
       

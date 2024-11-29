@@ -7,7 +7,10 @@ const SensorsStore = {
     powerSensors: [],
     temperatureSensors: [],
     rotationSensors: [],
-    autoUpdate: true,
+    isDownloadedPower: false,
+    isDownloadedTemper: false,
+    isDownloadedRotate: false,
+    autoUpdate: false,
     autoUpdateTime: 30000,
   },
   getters: {
@@ -16,6 +19,9 @@ const SensorsStore = {
     rotationSensors: (state) => state.rotationSensors,
     autoUpdate: (state) => state.autoUpdate,
     autoUpdateTime: (state) => state.autoUpdateTime,
+    isDownloadedPower: (state) => state.isDownloadedPower,
+    isDownloadedTemper: (state) => state.isDownloadedTemper,
+    isDownloadedRotate: (state) => state.isDownloadedRotate,
   },
   mutations: {
     setPowerSensors: (state, date) => (state.powerSensors = date),
@@ -23,28 +29,37 @@ const SensorsStore = {
     setRotationSensors: (state, date) => (state.rotationSensors = date),
     setAutoUpdate: (state, date) => (state.autoUpdate = date),
     setAutoUpdateTime: (state, date) => (state.autoUpdateTime = date * 1000),
+    setDownloadedPower: (state, date) => (state.isDownloadedPower = date),
+    setDownloadedTemper: (state, date) => (state.isDownloadedTemper = date),
+    setDownloadedRotate: (state, date) => (state.isDownloadedRotate = date),
   },
   actions: {
     async getPower({ commit, rootGetters }) {
       const sensors_1 = rootGetters['requestStore_4/sensors'];
       const sensors_2 = rootGetters['requestStore_3/powerSensors'];
+      if(!sensors_1 && !sensors_2) return
       const field = 'Voltages';
       const data_1 = getSensors_2(sensors_1, sensorsData);
       const data_2 = getSensors_1(sensors_2, field, voltageData);
       const data = [...data_1, ...data_2];
       commit('setPowerSensors', data);
+      commit('setDownloadedPower', true);
     },
     async getTemperature({ commit, rootGetters }) {
       const sensors = rootGetters['requestStore_3/termalSensors'];
+      if(!sensors) return
       const field = 'Temperatures';
       const data = getSensors_1(sensors, field, temperatureData);
       commit('setTemperatureSensors', data);
+      commit('setDownloadedTemper', true);
     },
     async getRotationSensors({ commit, rootGetters }) {
       const sensors = rootGetters['requestStore_3/termalSensors'];
+      if(!sensors) return
       const field = 'Fans';
       const data = getSensors_1(sensors, field, fanData);
       commit('setRotationSensors', data);
+      commit('setDownloadedRotate', true);
     },
   },
 };

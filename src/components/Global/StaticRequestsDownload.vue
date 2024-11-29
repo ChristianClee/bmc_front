@@ -12,7 +12,7 @@
       </div>
       <div v-else class="loading">loading</div>
     </div>
-    <div class="column">
+    <!-- <div class="column">
       <div class="name">third requests</div>
       <div
         v-if="!timeFirstRequest || !timeSecondRequest || timeThirdRequest"
@@ -36,17 +36,7 @@
         {{ timeFourthRequest }}
       </div>
       <div v-else class="loading">loading</div>
-    </div>
-    <!-- <div class="column">  -->
-    <!-- <div class="name">pagination requests</div>
-      <div
-        v-if="!timeFirstRequest || !timeSecondRequest || timePaginationReq"
-        class="value"
-      >
-        {{ timePaginationReq }}
-      </div>
-      <div v-else class="loading">loading</div> -->
-    <!-- </div> -->
+    </div> -->
     <div class="column">
       <div class="name">all Time</div>
       <div class="value">{{ timeAllReq }}</div>

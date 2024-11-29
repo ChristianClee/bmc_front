@@ -900,6 +900,12 @@
   "pageSensors": {
     "exportFilePrefix": "sensors_",
     "searchForSensors": "Search for sensors",
+    "updateSensors": "auto update sensors",
+    "tables":{
+      "tableVoltage": "Voltage and Current",
+      "tableTemperature": "Temperatures",
+      "tableRotation": "Fans"
+    },
     "table": {
       "currentValue": "Current value",
       "lowerWarning": "Lower warning",
