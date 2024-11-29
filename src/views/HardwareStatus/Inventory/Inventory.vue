@@ -42,6 +42,9 @@
     <!-- Processors table -->
     <table-processors ref="processors" />
 
+    <!-- Remote disks table -->
+    <inventory-table-remote-disks ref="remoteDisks" />
+
     <!-- Assembly table -->
     <!-- <table-assembly ref="assembly" /> -->
     <!-- IPC'e table -->
@@ -66,6 +69,7 @@ import LoadingBarMixin from '@/components/Mixins/LoadingBarMixin';
 import PageSection from '@/components/Global/PageSection';
 import JumpLink16 from '@carbon/icons-vue/es/jump-link/16';
 import JumpLinkMixin from '@/components/Mixins/JumpLinkMixin';
+import InventoryTableRemoteDisks from './InventoryTableRemoteDisks';
 import { chunk } from 'lodash';
 
 export default {
@@ -79,6 +83,7 @@ export default {
     TableBmcManager,
     TableChassis,
     TableProcessors,
+    InventoryTableRemoteDisks,
     // TablePCIe,
     // TableAssembly,
     PageSection,
@@ -136,6 +141,12 @@ export default {
           href: '#processors',
           linkText: this.$t('pageInventory.processors'),
         },
+        {
+          id: 'remoteDisks',
+          dataRef: 'remoteDisks',
+          href: '#remoteDisks',
+          linkText: this.$t('pageInventory.remoteDisks'),
+        },
         // {
         //   id: 'assembly',
         //   dataRef: 'assembly',
@@ -185,6 +196,10 @@ export default {
     const systemTablePromise = new Promise((resolve) => {
       this.$root.$on('hardware-status-system-complete', () => resolve());
     });
+    const remoteDisksPromise = new Promise((resolve) => {
+      this.$root.$on('hardware-status-remoteDisks-complete', () => resolve());
+    })
+    
     // const assemblyTablePromise = new Promise((resolve) => {
     //   this.$root.$on('hardware-status-assembly-complete', () => resolve());
     // });
@@ -202,6 +217,7 @@ export default {
       processorsTablePromise,
       serviceIndicatorPromise,
       systemTablePromise,
+      remoteDisksPromise,
       // pciTablePromise,
       // assemblyTablePromise,
     ]).finally(() => this.endLoader());

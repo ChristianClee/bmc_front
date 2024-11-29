@@ -384,6 +384,7 @@
     "bmcManager": "BMC",
     "chassis": "Шасси",
     "processors": "Процессоры",
+    "remoteDisks": "Диски",
     "quicklinkTitle": "Быстрые ссылки к компонентам оборудования",
     "assemblies": "Сборки",
     "system": "Система",
@@ -416,6 +417,7 @@
       "id": "Идентификатор",
       "identifyLed": "Идентификационный LED",
       "instructionSet": "Набор инструкций",
+      "interface": "Интерфейс",
       "lastResetTime": "Время последнего сброса",
       "locationNumber": "Номер позиции",
       "managerType": "Тип обработчика",
@@ -448,8 +450,11 @@
       "systemType": "Тип системы",
       "totalCores": "Количество ядер",
       "totalThreads": "Общее количество потоков",
+      "type": "Тип",
       "uuid": "UUID",
-      "version": "Версия"
+      "version": "Версия",
+      "versionFW": "Версия микрокода",
+      "volume": "Объем"
     },
     "toast": {
       "errorDisableIdentifyLed": "Ошибка выключения идентификационного LED.",

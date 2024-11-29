@@ -385,6 +385,7 @@
     "bmcManager": "BMC manager",
     "chassis": "Chassis",
     "processors": "Processors",
+    "remoteDisks": "Disks",
     "quicklinkTitle": "Quick links to hardware components",
     "system": "System",
     "assemblies": "Assemblies",
@@ -418,6 +419,7 @@
       "id": "ID",
       "identifyLed": "Identify LED",
       "instructionSet": "Instruction set",
+      "interface": "Interface",
       "lastResetTime": "Last reset time",
       "locationNumber": "Location number",
       "managerType": "Manager type",
@@ -451,8 +453,11 @@
       "totalCores": "Total cores",
       "totalSystemMemoryGiB": "Total system memory",
       "totalThreads": "Total threads",
+      "type": "Type",
       "uuid": "UUID",
-      "version": "Version"
+      "version": "Version",
+      "versionFW": "FW version",
+      "volume": "Volume"
     },
     "toast": {
       "errorDisableIdentifyLed": "Error disabling Identify LED.",
