@@ -49,6 +49,7 @@
       </b-col>
     </b-row>
     <b-row>
+      <!-- Boot settings -->
       <b-col v-if="hasBootSourceOptions" sm="8" md="6" xl="4">
         <page-section
           :section-title="$t('pageServerPowerOperations.serverBootSettings')"
@@ -56,6 +57,9 @@
           <boot-settings />
         </page-section>
       </b-col>
+      <!-- Boot settings -->
+
+      <!-- Operations -->
       <b-col sm="8" md="6" xl="7">
         <page-section
           :section-title="$t('pageServerPowerOperations.operations')"
@@ -63,11 +67,9 @@
           <alert :show="oneTimeBootEnabled" variant="warning">
             {{ $t('pageServerPowerOperations.oneTimeBootWarning') }}
           </alert>
-          <template v-if="isOperationInProgress">
-            <alert variant="info">
-              {{ $t('pageServerPowerOperations.operationInProgress') }}
-            </alert>
-          </template>
+          <alert v-if="isOperationInProgress" variant="info">
+            {{ $t('pageServerPowerOperations.operationInProgress') }}
+          </alert>
           <template v-else-if="serverStatus === 'off'">
             <b-button
               variant="primary"
@@ -141,6 +143,7 @@
           </template>
         </page-section>
       </b-col>
+      <!-- Operations -->
     </b-row>
   </b-container>
 </template>
@@ -190,7 +193,6 @@ export default {
     },
   },
   created() {
-    console.log('hello world');
     this.startLoader();
     const bootSettingsPromise = new Promise((resolve) => {
       this.$root.$on('server-power-operations-boot-settings-complete', () =>

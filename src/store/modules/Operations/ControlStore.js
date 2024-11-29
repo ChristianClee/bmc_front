@@ -2,29 +2,76 @@ import api from '@/store/api';
 import i18n from '@/i18n';
 
 /**
- * Watch for serverStatus changes in GlobalStore module
- * to set isOperationInProgress state
- * Stop watching status changes and resolve Promise when
- * serverStatus value matches passed argument or after 5 minutes
  * @param {string} serverStatus
  * @returns {Promise}
  */
-const checkForServerStatus = function (serverStatus) {
-  return new Promise((resolve) => {
-    const timer = setTimeout(() => {
-      resolve();
-      unwatch();
-    }, 300000 /*5mins*/);
-    const unwatch = this.watch(
-      (state) => state.global.serverStatus,
-      (value) => {
-        if (value === serverStatus) {
-          resolve();
-          unwatch();
-          clearTimeout(timer);
+const checkForServerStatus = function (serverStatus, reboot) {
+  let count = 0;
+  const refreshOnOff = async () => {
+    await this.dispatch('global/getSystemInfo');
+    const currentStatus = this.getters['global/serverStatus'];
+    const isOnOff = currentStatus === 'off' || currentStatus === 'on';
+    if (isOnOff) {
+      return !(currentStatus === serverStatus);
+    } else {
+      return false;
+    }
+  };
+  const refreshReboot = async () => {
+    await this.dispatch('global/getSystemInfo');
+    const currentStatus = this.getters['global/serverStatus'];
+    const isOn = currentStatus === 'on';
+    if (isOn) {
+      return true;
+    } else {
+      return false;
+    }
+  };
+  const getRequestOnOff = async () => {
+    return new Promise((innerResolve) => {
+      setTimeout(async () => {
+        const stop = await refreshOnOff();
+        if (stop || count > 12) {
+          // 12 is shown max count server requests
+          innerResolve();
+        } else {
+          await getRequestOnOff();
+          innerResolve();
         }
-      }
-    );
+      }, getTime(5, 3));
+    });
+  };
+  const getRequestReboot = async () => {
+    return new Promise((innerResolve) => {
+      setTimeout(async () => {
+        const stop = await refreshReboot();
+        if (stop || count > 2) {
+          innerResolve();
+        } else {
+          await getRequestReboot();
+          innerResolve();
+        }
+        innerResolve();
+      }, getTime(12, 3));
+    });
+  };
+  const getTime = (firstDeley = 5, otherDeley = 3) => {
+    if (count) {
+      count += 1;
+      return otherDeley * 1000;
+    } else {
+      count += 1;
+      return firstDeley * 1000;
+    }
+  };
+
+  return new Promise(async (resolve) => { /* eslint-disable-line */
+    if (reboot) {
+      await getRequestOnOff();
+    } else {
+      await getRequestReboot();
+    }
+    resolve();
   });
 };
 
@@ -85,7 +132,7 @@ const ControlStore = {
     async serverPowerOn({ dispatch, commit }) {
       const data = { ResetType: 'On' };
       dispatch('serverPowerChange', data);
-      await checkForServerStatus.bind(this, 'on')();
+      await checkForServerStatus.bind(this, 'on', true)();
       commit('setOperationInProgress', false);
       dispatch('getLastPowerOperationTime');
     },
@@ -106,14 +153,14 @@ const ControlStore = {
     async serverSoftPowerOff({ dispatch, commit }) {
       const data = { ResetType: 'GracefulShutdown' };
       dispatch('serverPowerChange', data);
-      await checkForServerStatus.bind(this, 'off')();
+      await checkForServerStatus.bind(this, 'off', true)();
       commit('setOperationInProgress', false);
       dispatch('getLastPowerOperationTime');
     },
     async serverHardPowerOff({ dispatch, commit }) {
       const data = { ResetType: 'ForceOff' };
       dispatch('serverPowerChange', data);
-      await checkForServerStatus.bind(this, 'off')();
+      await checkForServerStatus.bind(this, 'off', true)();
       commit('setOperationInProgress', false);
       dispatch('getLastPowerOperationTime');
     },

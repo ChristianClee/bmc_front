@@ -17,14 +17,15 @@ export default {
   },
   data() {
     return {
-      timeLoad: 0,
+      timeMainFlowLoad: 0,
       minTimeLoad: 2,
     };
   },
   async created() {
     // start loading
-    await this.startMainFlow();
-    this.startLazyLoad();
+    await this.startMainFlow(); // ! if you commit this string recommit it back
+    this.unblockRedirect();
+    this.startLazyLoad(); // ! if you commit this string recommit it back
     // close screenSaver and redirect
     this.finishScreenSaver();
     this.redirect();
@@ -33,9 +34,6 @@ export default {
     isProduction() {
       const res = process.env.NODE_ENV === 'production';
       return res; // ! "!res" - it is for testing regime, don't forget to fix it to "res" value
-    },
-    getMinTime() {
-      return 1500;
     },
     getMaxTime() {
       return this.minTimeLoad * 2 * 1000;
@@ -88,9 +86,7 @@ export default {
         ? request_1 - start
         : 0;
       result = Math.round(result / 100) / 10;
-      this.$store.commit('startRequestGlobal/setAllTime', result);
-      this.$store.commit('startRequestGlobal/setDownloading', true);
-      this.timeLoad = result;
+      this.timeMainFlowLoad = result;
     },
     async startLazyLoad() {
       await this.$store
@@ -116,10 +112,10 @@ export default {
         });
     },
     finishScreenSaver() {
-      if (this.minTimeLoad > this.timeLoad) {
+      if (this.minTimeLoad > this.timeMainFlowLoad) {
         setTimeout(() => {
           this.$root.$emit('start-downloading-is-finished');
-        }, (this.minTimeLoad - this.timeLoad) * 1000);
+        }, (this.minTimeLoad - this.timeMainFlowLoad) * 1000);
       } else {
         this.$root.$emit('start-downloading-is-finished');
       }
@@ -129,8 +125,15 @@ export default {
         () => {
           window.location.hash = '/';
         },
-        this.isProduction() ? this.getMaxTime() : this.getMinTime()
+        this.isProduction() ? this.getMaxTime() : 1500
       );
+    },
+    unblockRedirect() {
+      this.$store.commit(
+        'startRequestGlobal/setAllTime',
+        this.timeMainFlowLoad
+      );
+      this.$store.commit('startRequestGlobal/setDownloading', true);
     },
   },
 };
