@@ -902,7 +902,10 @@
   "pageSensors": {
     "exportFilePrefix": "sensors_",
     "searchForSensors": "Поиск датчиков",
-    "updateSensors": "авто-обновлене сенсоров",
+    "updateSensors": "авто-обновление сенсоров",
+    "rotationMode": "Режим управления",
+    "manualMode": "Ручной",
+    "autoMode": "Автоматический",
     "tables":{
       "tableVoltage": "Напряжение и Ток",
       "tableTemperature": "Температуры",
@@ -916,6 +919,12 @@
       "status": "Статус",
       "upperWarning": "Макс. значение",
       "upperCritical": "Макс. крит. значение"
+    },
+    "modal":{
+      "fansControllerTitle": "Управление вентиляторами",
+      "fansControllerModeTitle": "Режимы",
+      "fansControllerManualSettings": "Ручная настройка",
+      "fansControllerSpeed": "Скорость"
     }
   },
   "pageSerialOverLan": {
@@ -1014,7 +1023,7 @@
   },
   "pageVirtualMedia": {
     "configureConnection": "Сконфигурировать соединение",
-    "defaultDeviceName": "Виртуальный носитель. Формат поддеживаемых файлов: iso.",
+    "defaultDeviceName": "Виртуальный носитель. Формат поддерживаемых файлов: iso.",
     "start": "Старт",
     "stop": "Стоп",
     "virtualMediaSubTitleFirst": "Подключить образ с помощью веб браузера",

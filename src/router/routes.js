@@ -71,7 +71,7 @@ const routes = [
     path: '/console',
     component: ConsoleLayout,
     meta: {
-      requiresAuth: true,
+      requiresAuth: false,
     },
     children: [
       {

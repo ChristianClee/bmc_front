@@ -906,6 +906,9 @@
     "exportFilePrefix": "sensors_",
     "searchForSensors": "Search for sensors",
     "updateSensors": "auto update sensors",
+    "rotationMode": "Mode rotation",
+    "manualMode": "Manual",
+    "autoMode": "Auto",
     "tables":{
       "tableVoltage": "Voltage and Current",
       "tableTemperature": "Temperatures",
@@ -919,6 +922,12 @@
       "status": "Status",
       "upperWarning": "Upper warning",
       "upperCritical": "Upper critical"
+    },
+    "modal":{
+      "fansControllerTitle": "Fans controller",
+      "fansControllerModeTitle": "Modes",
+      "fansControllerManualSettings": "Manual setting",
+      "fansControllerSpeed": "Speed"
     }
   },
   "pageSerialOverLan": {

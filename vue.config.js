@@ -36,13 +36,12 @@ module.exports = {
       },
     },
   },
-  devServer: { 
+  devServer: {
     https: true,
     port: 8000,
     host: 'dev.brb.lan',
     hot: true,
     disableHostCheck: true,
-    port: 8000,
     // proxy: {
     //   '/': {
     //     target: process.env.BASE_URL,

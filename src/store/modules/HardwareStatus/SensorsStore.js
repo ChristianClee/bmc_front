@@ -1,4 +1,5 @@
 /* eslint-disable */
+import api from '@/store/api';
 import { uniqBy } from 'lodash';
 
 const SensorsStore = {
@@ -12,6 +13,8 @@ const SensorsStore = {
     isDownloadedRotate: false,
     autoUpdate: false,
     autoUpdateTime: 30000,
+    isManualStatus: null,
+    isRedundancy: null,
   },
   getters: {
     powerSensors: (state) => state.powerSensors,
@@ -22,6 +25,8 @@ const SensorsStore = {
     isDownloadedPower: (state) => state.isDownloadedPower,
     isDownloadedTemper: (state) => state.isDownloadedTemper,
     isDownloadedRotate: (state) => state.isDownloadedRotate,
+    isManualStatus: (state) => state.isManualStatus,
+    isRedundancy: (state) => state.isRedundancy,
   },
   mutations: {
     setPowerSensors: (state, date) => (state.powerSensors = date),
@@ -32,6 +37,8 @@ const SensorsStore = {
     setDownloadedPower: (state, date) => (state.isDownloadedPower = date),
     setDownloadedTemper: (state, date) => (state.isDownloadedTemper = date),
     setDownloadedRotate: (state, date) => (state.isDownloadedRotate = date),
+    setManualStatus: (state, data) => (state.isManualStatus = data),
+    setRedundancy: (state, data) => (state.isRedundancy = data),
   },
   actions: {
     async getPower({ commit, rootGetters }) {
@@ -61,10 +68,137 @@ const SensorsStore = {
       commit('setRotationSensors', data);
       commit('setDownloadedRotate', true);
     },
+    async getTestRotationSensors({commit}){
+      //  ! <fan's task> <testing function>, it takes fans's data immediately from backend server ( average time 3-5 sec)
+      const url = "/redfish/v1/Chassis/Zvezda_Pegas_2x24_Chassis/Thermal";
+      const fans = (await api.get(url)).data.Fans
+        .map(fan => fanData(fan))
+      commit('setRotationSensors', fans)
+      commit('setDownloadedRotate', true);
+    },
+    async getManualStatus({commit, dispatch}){
+      // todo, this function is needed for updating
+      const url = '/xyz/openbmc_project/settings/fanctrl';
+      const field = 'Manual';
+      
+      const callbackIsArray = (response) => {
+        if(!Array.isArray(response)) return false;
+        if(!response.length) return false;
+        return response
+      };
+      const callbackIsFieldInObj = (response) => {
+        return field in response
+      };
+      
+      const paths =await getTTTT(url, callbackIsArray);
+      if(!paths) return;
+      let status = await api.all(paths.map(path => getTTTT(path, callbackIsFieldInObj)))
+      if(!status.length) return;
+      status = status.map(item => item[field]);
+      const isTrue = status.every(i => i === true);
+      const isFalse = status.every(i => i === false);
+      const isEqual = isTrue || isFalse;
+      // if(!isEqual) return // todo, the <return> needs to chenge of logic to make all elements the same, by POST request to server
+      if(!isEqual){
+        commit('setManualStatus', null);
+        dispatch('putManualDisable');
+        console.error('The data is not equal');
+        return;
+      }
+      if(isTrue){
+        commit('setManualStatus', true)
+      }else{
+        commit('setManualStatus', false)
+      }
+    },
+    async putManualEnable({commit, dispatch}){
+      // this is testing version of function
+      commit('setManualStatus', null);
+      const url_1 = '/xyz/openbmc_project/settings/fanctrl/zone0/attr/Manual';
+      const url_2 = '/xyz/openbmc_project/settings/fanctrl/zone1/attr/Manual';
+      const data = {data: true};
+
+      let res_1;
+      let res_2;
+
+      try{
+        res_1 = (await api.put(url_1, data)).data.message;
+        res_2 = (await api.put(url_2, data)).data.message;
+        setTimeout(()=>{
+          dispatch('getManualStatus');
+        },2000)
+      }
+      catch(e){
+        setTimeout(()=>{
+          dispatch('getManualStatus');
+          console.error(e.message);
+        },2000)
+      }
+      
+
+    },
+    async putManualDisable({commit, dispatch}){
+      // this is testing version of function
+      commit('setManualStatus', null);
+      const url_1 = '/xyz/openbmc_project/settings/fanctrl/zone0/attr/Manual';
+      const url_2 = '/xyz/openbmc_project/settings/fanctrl/zone1/attr/Manual';
+      const data = {data: false};
+
+      let res_1;
+      let res_2;
+
+      try{
+        res_1 = (await api.put(url_1, data)).data.message;
+        res_2 = (await api.put(url_2, data)).data.message;
+        setTimeout(()=>{
+          dispatch('getManualStatus');
+        },2000)
+      }
+      catch(e){
+        setTimeout(()=>{
+          dispatch('getManualStatus');
+          console.error(e.message);
+        },2000)
+      }
+
+  
+      
+    },
+    async putTestSpeedFan({dispatch, commit}, fans){
+
+      const changedFans = []
+      fans.forEach(fan => {
+        const name = fan.name.split(' ').join('_');
+        const url = `/xyz/openbmc_project/sensors/fan_pwm/${name}/attr/Value`;
+        const value = Number(fan.currentValue)
+        changedFans.push({url, value})
+      })
+
+      
+      try{
+        commit('setManualStatus', null);
+        await api.all(
+          changedFans.map(fan => api.put(fan.url, {data: fan.value})
+          )
+
+        )
+        setTimeout(()=>{
+          dispatch('getTestRotationSensors')
+          commit('setManualStatus', true);
+        }, 2000)
+        
+      }catch(e){
+        console.error(e);
+      }
+      
+    },
   },
 };
 
 export default SensorsStore;
+
+
+
 
 function sensorsData(data) {
   return {
@@ -155,3 +289,27 @@ function getStatusFan(func, sensor){
   }
 }
 
+async function getTTTT(url, callback){
+  let response = false;
+  let isSatisfy = false;
+  async function voidResponse(addPath = ''){
+    response = (await api.get(url + addPath)).data.data;
+    isSatisfy = callback(response)
+  };
+  async function tryCatch(addPath = '') {
+    try{
+      await voidResponse(addPath)
+    }
+    catch(e){
+      console.error(e.message);
+    };  
+  };
+  await tryCatch();
+  if (isSatisfy) return response;
+  await tryCatch('/')
+  if (isSatisfy) return response;
+  return false;
+}
+async function getPaths(url,) {
+  
+}

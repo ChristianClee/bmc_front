@@ -28,9 +28,9 @@
 <script>
 /* eslint-disable */
 import PageTitle from '@/components/Global/PageTitle';
-import SensorsTableTemperature from './SensorsTableTemperature';
-import SensorsTableVoltage from './SensorsTableVoltage';
-import SensorsTableRotation from './SensorsTableRotation';
+import SensorsTableTemperature from './SensorsTableTemperature/SensorsTableTemperature';
+import SensorsTableVoltage from './SensorsTableVoltage/SensorsTableVoltage';
+import SensorsTableRotation from './SensorsTableRotation/SensorsTableRotation';
 import LoadingBarMixin from '@/components/Mixins/LoadingBarMixin';
 
 

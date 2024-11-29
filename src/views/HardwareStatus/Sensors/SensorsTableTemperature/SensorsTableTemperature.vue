@@ -1,6 +1,7 @@
 <template>
   <b-container fluid="xl">
-    <page-section :section-title="$t('pageSensors.tables.tableVoltage')">
+    <!-- <h2>Table Temperature</h2> -->
+    <page-section :section-title="$t('pageSensors.tables.tableTemperature')">
       <b-row class="align-items-end">
         <b-col sm="6" md="5" xl="4">
           <search
@@ -124,10 +125,10 @@ import TableSortMixin from '@/components/Mixins/TableSortMixin';
 import SearchFilterMixin, {
   searchFilter,
 } from '@/components/Mixins/SearchFilterMixin';
-import PageSection from '../../../components/Global/PageSection.vue';
+import PageSection from '@/components/Global/PageSection.vue';
 
 export default {
-  name: 'SensorsTableVoltage',
+  name: 'SensorsTableTemperature',
   components: {
     PageTitle,
     Search,
@@ -136,7 +137,7 @@ export default {
     TableFilter,
     TableToolbar,
     TableToolbarExport,
-    PageSection,
+    PageSection
   },
   mixins: [
     TableFilterMixin,
@@ -212,7 +213,7 @@ export default {
   },
   computed: {
     allSensors() {
-      return this.$store.getters['sensors/powerSensors'];
+      return this.$store.getters['sensors/temperatureSensors'];
     },
     filteredRows() {
       return this.searchFilter
@@ -224,18 +225,17 @@ export default {
     },
   },
   created() {
-    const isDownloadedPower = this.$store.getters['sensors/isDownloadedPower'];
-    if(isDownloadedPower){
-      this.$root.$emit('sensors-status-voltage-complete');
+    const isDownloadedTemper = this.$store.getters['sensors/isDownloadedTemper'];
+    if(isDownloadedTemper){
+      this.$root.$emit('sensors-status-temperature-complete');
     }else{
       new Promise((resolve) => {
         this.$root.$on('sensors-page-status-complete', () => {
-          this.$root.$emit('sensors-status-voltage-complete');
+          this.$root.$emit('sensors-status-temperature-complete');
           resolve()
-        })
+          })
       })
     }
-
   },
   methods: {
     sortCompare(a, b, key) {
