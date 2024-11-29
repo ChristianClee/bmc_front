@@ -206,6 +206,7 @@ export default {
   created() {
     // Reset auth state to check if user is authenticated based
     // on available browser cookies
+    // console.log('hello world')
     this.$store.dispatch('authentication/resetStoreState');
     this.getSystemInfo();
   },

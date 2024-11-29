@@ -35,7 +35,7 @@ const ProcessorStore = {
         } = processor;
         return {
           id: Id,
-          health: Status.Health,
+          health: Status.State !== 'Enabled' ? 'Absent' : Status.Health,
           healthRollup: Status.HealthRollup,
           partNumber: PartNumber,
           sparePartNumber: SparePartNumber,

@@ -17,6 +17,8 @@ const DataFormatterMixin = {
           return 'warning';
         case 'Critical':
           return 'danger';
+        case 'Absent':
+          return 'secondary';
         default:
           return '';
       }

@@ -50,7 +50,7 @@
         {{ value }}
       </template>
       <!-- Toggle identify LED -->
-      <template #cell(identifyLed)="row">
+      <!-- <template #cell(identifyLed)="row">
         <b-form-checkbox
           v-model="row.item.identifyLed"
           name="switch"
@@ -62,7 +62,7 @@
           </span>
           <span v-else> {{ $t('global.status.off') }} </span>
         </b-form-checkbox>
-      </template>
+      </template> -->
       <template #row-details="{ item }">
         <b-container fluid>
           <b-row>
@@ -155,6 +155,7 @@
 </template>
 
 <script>
+/*eslint-disable*/
 import PageSection from '@/components/Global/PageSection';
 import IconChevron from '@carbon/icons-vue/es/chevron--down/20';
 
@@ -203,11 +204,11 @@ export default {
           label: this.$t('pageInventory.table.locationNumber'),
           formatter: this.dataFormatter,
         },
-        {
-          key: 'identifyLed',
-          label: this.$t('pageInventory.table.identifyLed'),
-          formatter: this.dataFormatter,
-        },
+        // {
+        //   key: 'identifyLed',
+        //   label: this.$t('pageInventory.table.identifyLed'),
+        //   formatter: this.dataFormatter,
+        // },
       ],
       searchFilter: searchFilter,
       searchTotalFilteredRows: 0,

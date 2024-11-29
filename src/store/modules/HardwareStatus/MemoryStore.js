@@ -1,5 +1,17 @@
+/*eslint-disable*/
 import api from '@/store/api';
 import i18n from '@/i18n';
+function getStatusDim(StatusState, statusHealth, capacityMiB){
+  switch(true){
+    case StatusState !== 'Enabled':
+      return 'Absent'
+    case capacityMiB === 0:
+      return 'Critical'
+    default:
+      return statusHealth
+  }
+}
+
 
 const MemoryStore = {
   namespaced: true,
@@ -32,7 +44,7 @@ const MemoryStore = {
         } = item;
         return {
           id: Id,
-          health: Status.Health,
+          health: getStatusDim(Status.State, Status.Health, CapacityMiB),
           baseModuleType: BaseModuleType,
           busWidthBits: BusWidthBits,
           capacityMiB: CapacityMiB,

@@ -190,6 +190,7 @@ export default {
     },
   },
   created() {
+    console.log('hello world');
     this.startLoader();
     const bootSettingsPromise = new Promise((resolve) => {
       this.$root.$on('server-power-operations-boot-settings-complete', () =>

@@ -164,11 +164,11 @@ export default {
           formatter: this.dataFormatter,
           sortable: true,
         },
-        {
-          key: 'identifyLed',
-          label: this.$t('pageInventory.table.identifyLed'),
-          formatter: this.dataFormatter,
-        },
+        // {
+        //   key: 'identifyLed',
+        //   label: this.$t('pageInventory.table.identifyLed'),
+        //   formatter: this.dataFormatter,
+        // },
       ],
       searchFilter: searchFilter,
       searchTotalFilteredRows: 0,

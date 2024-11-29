@@ -28,7 +28,7 @@
         {{ value }}
       </template>
       <!-- Toggle identify LED -->
-      <template #cell(identifyLed)="row">
+      <!-- <template #cell(identifyLed)="row">
         <b-form-checkbox
           v-if="hasIdentifyLed(row.item.identifyLed)"
           v-model="row.item.identifyLed"
@@ -42,7 +42,7 @@
           <span v-else> {{ $t('global.status.off') }} </span>
         </b-form-checkbox>
         <div v-else>--</div>
-      </template>
+      </template> -->
       <template #row-details="{ item }">
         <b-container fluid>
           <b-row>
@@ -150,11 +150,11 @@ export default {
           label: this.$t('pageInventory.table.locationNumber'),
           formatter: this.dataFormatter,
         },
-        {
-          key: 'identifyLed',
-          label: this.$t('pageInventory.table.identifyLed'),
-          formatter: this.dataFormatter,
-        },
+        // {
+        //   key: 'identifyLed',
+        //   label: this.$t('pageInventory.table.identifyLed'),
+        //   formatter: this.dataFormatter,
+        // },
       ],
       expandRowLabel: expandRowLabel,
     };
