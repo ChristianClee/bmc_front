@@ -26,7 +26,7 @@ const FanStore = {
         let health = undefined;
         switch (true) {
           case parseInt(Reading) === 0:
-            health = 'Absent';
+            health = 'Critical';
             break;
           case parseInt(LowerThresholdCritical) > parseInt(Reading):
             health = 'Warning';
