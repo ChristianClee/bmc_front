@@ -545,7 +545,7 @@
       "deleteConfirmMessage": "Вы уверены, что хотите удалить пользователя '%{user}'? Это действие нельзя отменить.",
       "manual": "Ручное",
       "maxFailedLoginAttempts": "Максимальное количество попыток входа",
-      "sessionTimeout": "Таймаут сессии (в секундах)",
+      "sessionTimeout": "Таймаут сессии (в секундах). 0 для отключения таймаута.",
       "noSpecialCharactersExceptUnderscore": "Никаких специальных символов, кроме знака подчёркивания",
       "passwordMustBeBetween": "Пароль должен быть от %{min} до %{max} символов",
       "passwordsDoNotMatch": "Пароли не совпадают",

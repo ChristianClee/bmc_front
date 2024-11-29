@@ -548,7 +548,7 @@
       "deleteConfirmMessage": "Are you sure you want to delete user '%{user}'? This action cannot be undone.",
       "manual": "Manual",
       "maxFailedLoginAttempts": "Max failed login attempts",
-      "sessionTimeout": "Session timeout (seconds)",
+      "sessionTimeout": "Session timeout (seconds). 0 for disable",
       "noSpecialCharactersExceptUnderscore": "No special characters except underscore",
       "passwordMustBeBetween": "Password must be between %{min} – %{max} characters",
       "passwordsDoNotMatch": "Passwords do not match",

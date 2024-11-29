@@ -56,7 +56,7 @@
               <b-form-text id="session-timeout-help-block">
                 {{
                   $t('global.form.valueMustBeBetween', {
-                    min: 30,
+                    min: 0,
                     max: 86400,
                   })
                 }}
@@ -77,7 +77,8 @@
                 <template
                   v-if="
                     !$v.form.sessionTimeout.minLength ||
-                    !$v.form.sessionTimeout.maxLength
+                    !$v.form.sessionTimeout.maxLength ||
+                    0
                   "
                 >
                   {{
@@ -214,7 +215,7 @@ export default {
         }),
       },
       sessionTimeout: {
-        minValue: minValue(30),
+        minValue: minValue(0),
         maxValue: maxValue(86400),
         required,
       },
