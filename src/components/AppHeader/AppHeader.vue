@@ -70,6 +70,7 @@
               id="app-header-refresh"
               variant="link"
               data-test-id="appHeader-button-refresh"
+              :disabled="isRefreshDisabled"
               @click="refresh"
             >
               <icon-renew :title="$t('appHeader.titleRefresh')" />
@@ -116,6 +117,8 @@ import IconMenu from '@carbon/icons-vue/es/menu/20';
 import IconRenew from '@carbon/icons-vue/es/renew/20';
 import StatusIcon from '@/components/Global/StatusIcon';
 import LoadingBar from '@/components/Global/LoadingBar';
+import CashMixin from '@/components/Mixins/CashMixin.js';
+import LoadingBarMixin from '@/components/Mixins/LoadingBarMixin.js';
 
 export default {
   name: 'AppHeader',
@@ -127,7 +130,7 @@ export default {
     StatusIcon,
     LoadingBar,
   },
-  mixins: [BVToastMixin],
+  mixins: [BVToastMixin, CashMixin, LoadingBarMixin],
   props: {
     routerKey: {
       type: Number,
@@ -136,7 +139,8 @@ export default {
   },
   data() {
     return {
-      isNavigationOpen: false,
+      isNavigationOpen: true,
+      isRefreshDisabled: false,
       altLogo: process.env.VUE_APP_COMPANY_NAME || 'Built on OpenBMC',
     };
   },
@@ -220,8 +224,16 @@ export default {
     getSystemInfo() {
       this.$store.dispatch('global/getSystemInfo');
     },
-    refresh() {
-      this.$emit('refresh');
+    async refresh() {
+      // this.$emit('refresh');
+      console.log(this.isRefreshDisabled);
+      
+      this.isRefreshDisabled = true
+      this.startLoader();
+      await this.startMainFlow();
+      await this.startLazyLoad();
+      this.endLoader();
+      this.isRefreshDisabled = false
     },
     logout() {
       this.$store.dispatch('authentication/logout');
