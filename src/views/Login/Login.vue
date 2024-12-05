@@ -10,6 +10,7 @@
       <b-form-select
         id="language"
         v-model="$i18n.locale"
+        :change="changeLanguage()"
         :options="languages"
         data-test-id="login-select-language"
       ></b-form-select>
@@ -116,6 +117,9 @@ export default {
     },
   },
   methods: {
+    changeLanguage(){
+      localStorage.setItem('storedLanguage', i18n.locale);
+    },
     login: function () {
       this.$v.$touch();
       if (this.$v.$invalid) {
