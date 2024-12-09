@@ -105,6 +105,9 @@ const routes = [
         component: Overview,
         meta: {
           title: i18n.t('appPageTitle.overview'),
+          getTitle() {
+            return i18n.t('appPageTitle.overview');
+          },
         },
       },
       {
@@ -113,6 +116,9 @@ const routes = [
         component: ProfileSettings,
         meta: {
           title: i18n.t('appPageTitle.profileSettings'),
+          getTitle() {
+            return i18n.t('appPageTitle.profileSettings');
+          },
         },
       },
       {
@@ -121,6 +127,9 @@ const routes = [
         component: EventLogs,
         meta: {
           title: i18n.t('appPageTitle.eventLogs'),
+          getTitle() {
+            return i18n.t('appPageTitle.eventLogs');
+          },
         },
       },
       {
@@ -129,6 +138,9 @@ const routes = [
         component: PostCodeLogs,
         meta: {
           title: i18n.t('appPageTitle.postCodeLogs'),
+          getTitle() {
+            return i18n.t('appPageTitle.postCodeLogs');
+          },
         },
       },
       {
@@ -137,6 +149,9 @@ const routes = [
         component: Inventory,
         meta: {
           title: i18n.t('appPageTitle.inventory'),
+          getTitle() {
+            return i18n.t('appPageTitle.inventory');
+          },
         },
       },
       {
@@ -145,6 +160,9 @@ const routes = [
         component: Sensors,
         meta: {
           title: i18n.t('appPageTitle.sensors'),
+          getTitle() {
+            return i18n.t('appPageTitle.sensors');
+          },
         },
       },
       {
@@ -153,6 +171,9 @@ const routes = [
         component: Sessions,
         meta: {
           title: i18n.t('appPageTitle.sessions'),
+          getTitle() {
+            return i18n.t('appPageTitle.sessions');
+          },
         },
       },
       {
@@ -161,6 +182,9 @@ const routes = [
         component: Ldap,
         meta: {
           title: i18n.t('appPageTitle.ldap'),
+          getTitle() {
+            return i18n.t('appPageTitle.ldap');
+          },
         },
       },
       {
@@ -169,6 +193,9 @@ const routes = [
         component: UserManagement,
         meta: {
           title: i18n.t('appPageTitle.userManagement'),
+          getTitle() {
+            return i18n.t('appPageTitle.userManagement');
+          },
         },
       },
       {
@@ -177,6 +204,9 @@ const routes = [
         component: Policies,
         meta: {
           title: i18n.t('appPageTitle.policies'),
+          getTitle() {
+            return i18n.t('appPageTitle.policies');
+          },
         },
       },
       {
@@ -185,6 +215,9 @@ const routes = [
         component: Certificates,
         meta: {
           title: i18n.t('appPageTitle.certificates'),
+          getTitle() {
+            return i18n.t('appPageTitle.certificates');
+          },
         },
       },
       {
@@ -193,6 +226,9 @@ const routes = [
         component: DateTime,
         meta: {
           title: i18n.t('appPageTitle.dateTime'),
+          getTitle() {
+            return i18n.t('appPageTitle.dateTime');
+          },
         },
       },
       {
@@ -201,6 +237,9 @@ const routes = [
         component: FactoryReset,
         meta: {
           title: i18n.t('appPageTitle.factoryReset'),
+          getTitle() {
+            return i18n.t('appPageTitle.factoryReset');
+          },
         },
       },
       {
@@ -209,6 +248,9 @@ const routes = [
         component: Kvm,
         meta: {
           title: i18n.t('appPageTitle.kvm'),
+          getTitle() {
+            return i18n.t('appPageTitle.kvm');
+          },
         },
       },
       {
@@ -217,6 +259,9 @@ const routes = [
         component: Firmware,
         meta: {
           title: i18n.t('appPageTitle.firmware'),
+          getTitle() {
+            return i18n.t('appPageTitle.firmware');
+          },
         },
       },
       {
@@ -225,6 +270,9 @@ const routes = [
         component: Network,
         meta: {
           title: i18n.t('appPageTitle.network'),
+          getTitle() {
+            return i18n.t('appPageTitle.network');
+          },
         },
       },
       {
@@ -233,6 +281,9 @@ const routes = [
         component: RemoteLogs,
         meta: {
           title: i18n.t('appPageTitle.remoteLogs'),
+          getTitle() {
+            return i18n.t('appPageTitle.remoteLogs');
+          },
         },
       },
       {
@@ -241,6 +292,9 @@ const routes = [
         component: Snmp,
         meta: {
           title: i18n.t('appPageTitle.snmp'),
+          getTitle() {
+            return i18n.t('appPageTitle.snmp');
+          },
         },
       },
       {
@@ -249,6 +303,9 @@ const routes = [
         component: PowerRestorePolicy,
         meta: {
           title: i18n.t('appPageTitle.powerRestorePolicy'),
+          getTitle() {
+            return i18n.t('appPageTitle.powerRestorePolicy');
+          },
         },
       },
       {
@@ -257,6 +314,9 @@ const routes = [
         component: Power,
         meta: {
           title: i18n.t('appPageTitle.power'),
+          getTitle() {
+            return i18n.t('appPageTitle.power');
+          },
         },
       },
       {
@@ -265,6 +325,9 @@ const routes = [
         component: RebootBmc,
         meta: {
           title: i18n.t('appPageTitle.rebootBmc'),
+          getTitle() {
+            return i18n.t('appPageTitle.rebootBmc');
+          },
         },
       },
       {
@@ -273,6 +336,9 @@ const routes = [
         component: SerialOverLan,
         meta: {
           title: i18n.t('appPageTitle.serialOverLan'),
+          getTitle() {
+            return i18n.t('appPageTitle.serialOverLan');
+          },
         },
       },
       {
@@ -281,6 +347,9 @@ const routes = [
         component: ServerPowerOperations,
         meta: {
           title: i18n.t('appPageTitle.serverPowerOperations'),
+          getTitle() {
+            return i18n.t('appPageTitle.serverPowerOperations');
+          },
         },
       },
       {
@@ -289,6 +358,9 @@ const routes = [
         component: VirtualMedia,
         meta: {
           title: i18n.t('appPageTitle.virtualMedia'),
+          getTitle() {
+            return i18n.t('appPageTitle.virtualMedia');
+          },
         },
       },
       {
@@ -297,6 +369,9 @@ const routes = [
         component: RaidController,
         meta: {
           title: i18n.t('appPageTitle.raidController'),
+          getTitle() {
+            return i18n.t('appPageTitle.raidController');
+          },
         },
       },
       {
@@ -305,6 +380,9 @@ const routes = [
         component: PageNotFound,
         meta: {
           title: i18n.t('appPageTitle.pageNotFound'),
+          getTitle() {
+            return i18n.t('appPageTitle.pageNotFound');
+          },
         },
       },
     ],
