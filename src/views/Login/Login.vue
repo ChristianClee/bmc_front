@@ -95,10 +95,6 @@ export default {
         },
       ],
     };
-    if(process.env.NODE_ENV !== 'production'){
-      data.userInfo.username = 'zvezda';
-      data.userInfo.password = '1r1d1um';
-    }
     return data 
   },
   computed: {
@@ -132,7 +128,6 @@ export default {
       this.$store
         .dispatch('authentication/login', { username, password })
         .then(() => {
-          localStorage.setItem('storedLanguage', i18n.locale);
           localStorage.setItem('storedUsername', username);
           this.$store.commit('global/setUsername', username);
           this.$store.commit('global/setLanguagePreference', i18n.locale);
