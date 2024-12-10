@@ -19,16 +19,21 @@ const VirtualMediaStore = {
     proxyDevices: [],
     legacyDevices: [],
     connections: [],
+    selectedFile: '',
   },
   getters: {
     proxyDevices: (state) => state.proxyDevices,
     legacyDevices: (state) => state.legacyDevices,
+    selectedFile: (state) => state.selectedFile,
   },
   mutations: {
     setProxyDevicesData: (state, deviceData) =>
       (state.proxyDevices = deviceData),
     setLegacyDevicesData: (state, deviceData) =>
       (state.legacyDevices = deviceData),
+    setSelectedFile: (state, data) => {
+      state.selectedFile = data;
+    },
   },
   actions: {
     async getData({ commit }) {
