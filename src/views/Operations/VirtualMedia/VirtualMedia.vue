@@ -29,14 +29,21 @@
               >
                 {{ $t('pageVirtualMedia.start') }}
               </b-button>
-              <b-button
-                v-if="dev.isActive"
-                variant="primary"
-                :disabled="!dev.file"
-                @click="stopVM(dev)"
-              >
-                {{ $t('pageVirtualMedia.stop') }}
-              </b-button>
+              <b-row>
+                <b-col>
+                  <b-button
+                    v-if="dev.isActive"
+                    variant="primary"
+                    :disabled="!dev.file"
+                    @click="stopVM(dev)"
+                  >
+                    {{ $t('pageVirtualMedia.stop') }}
+                  </b-button>
+                </b-col>
+                <b-col>
+                  {{ getSelectedFile() }}
+                </b-col>
+              </b-row>
             </b-col>
           </b-row>
         </page-section>
@@ -116,6 +123,7 @@ export default {
         process.env.VUE_APP_VIRTUAL_MEDIA_LIST_ENABLED === 'true'
           ? true
           : false,
+      fileName: this.$refs.formFile,
     };
   },
   computed: {
@@ -135,6 +143,7 @@ export default {
   },
   methods: {
     startVM(device) {
+      this.$store.commit('virtualMedia/setSelectedFile', device.file.name);
       const token = this.$store.getters['authentication/token'];
       device.nbd = new NbdServer(
         `wss://${window.location.host}${device.websocket}`,
@@ -157,8 +166,8 @@ export default {
           );
         device.file = null;
         device.isActive = false;
+        this.$store.commit('virtualMedia/setSelectedFile', '');
       };
-
       device.nbd.start();
       device.isActive = true;
     },
@@ -215,6 +224,9 @@ export default {
     },
     concatId(val) {
       return val.split(' ').join('_').toLowerCase();
+    },
+    getSelectedFile() {
+      return this.$store.getters['virtualMedia/selectedFile'];
     },
   },
 };
