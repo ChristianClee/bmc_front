@@ -2,17 +2,21 @@ import api, { getResponseCount } from '@/store/api';
 import i18n from '@/i18n';
 
 const getHealthStatus = (events, loadedEvents) => {
-  let status = loadedEvents ? 'OK' : '';
+  let result = loadedEvents ? 'OK' : '';
+  console.log(events);
   for (const event of events) {
-    if (event.severity === 'Warning') {
-      status = 'Warning';
+    const isCritical = event.severity === 'Critical' && !event.status;
+    const isWarning = event.severity === 'Warning' && !event.status;
+    if (isWarning) {
+      result = 'Warning';
     }
-    if (event.severity === 'Critical') {
-      status = 'Critical';
+    if (isCritical) {
+      console.log('Test Critical');
+      result = 'Critical';
       break;
     }
   }
-  return status;
+  return result;
 };
 
 // TODO: High priority events should also check if Log

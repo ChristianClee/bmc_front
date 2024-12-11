@@ -46,24 +46,19 @@ export default {
     },
     criticalEvents() {
       return this.eventLogData
-        .filter((log) => log.severity === 'Critical')
+        .filter((log) => log.severity === 'Critical' && !log.status)
         .map((log) => {
           return log;
         });
     },
     warningEvents() {
       return this.eventLogData
-        .filter((log) => log.severity === 'Warning')
+        .filter((log) => log.severity === 'Warning' && !log.status)
         .map((log) => {
           return log;
         });
     },
   },
-  // created() {
-    // this.$store.dispatch('eventLog/getStartEventLogData').finally(() => {
-    //   this.$root.$emit('overview-events-complete');
-    // });
-  // },
   methods: {
     exportFileNameByDate() {
       // Create export file name based on date
