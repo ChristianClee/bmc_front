@@ -225,9 +225,6 @@ export default {
       this.$store.dispatch('global/getSystemInfo');
     },
     async refresh() {
-      // this.$emit('refresh');
-      console.log(this.isRefreshDisabled);
-      
       this.isRefreshDisabled = true
       this.startLoader();
       await this.startMainFlow();

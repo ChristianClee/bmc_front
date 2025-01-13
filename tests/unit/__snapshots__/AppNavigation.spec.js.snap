@@ -357,6 +357,15 @@ exports[`AppNavigation.vue should render correctly 1`] = `
                   appNavigation.virtualMedia
                 
                 </a>
+                <a
+                  class="nav-link"
+                  data-test-id="nav-item-raid-controller"
+                  href="#/operations/raid-controller"
+                >
+                  
+                  appNavigation.raidController
+                
+                </a>
               </li>
             </ul>
           </transition-stub>
@@ -451,6 +460,24 @@ exports[`AppNavigation.vue should render correctly 1`] = `
                 >
                   
                   appNavigation.powerRestorePolicy
+                
+                </a>
+                <a
+                  class="nav-link"
+                  data-test-id="nav-item-remote-logs"
+                  href="#/settings/remote-logs"
+                >
+                  
+                  appNavigation.remoteLogs
+                
+                </a>
+                <a
+                  class="nav-link"
+                  data-test-id="nav-item-snmp"
+                  href="#/settings/snmp"
+                >
+                  
+                  appNavigation.snmp
                 
                 </a>
               </li>
@@ -1018,6 +1045,15 @@ exports[`AppNavigation.vue should render with nav-container open 1`] = `
                   appNavigation.virtualMedia
                 
                 </a>
+                <a
+                  class="nav-link"
+                  data-test-id="nav-item-raid-controller"
+                  href="#/operations/raid-controller"
+                >
+                  
+                  appNavigation.raidController
+                
+                </a>
               </li>
             </ul>
           </transition-stub>
@@ -1112,6 +1148,24 @@ exports[`AppNavigation.vue should render with nav-container open 1`] = `
                 >
                   
                   appNavigation.powerRestorePolicy
+                
+                </a>
+                <a
+                  class="nav-link"
+                  data-test-id="nav-item-remote-logs"
+                  href="#/settings/remote-logs"
+                >
+                  
+                  appNavigation.remoteLogs
+                
+                </a>
+                <a
+                  class="nav-link"
+                  data-test-id="nav-item-snmp"
+                  href="#/settings/snmp"
+                >
+                  
+                  appNavigation.snmp
                 
                 </a>
               </li>

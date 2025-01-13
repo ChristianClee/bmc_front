@@ -14,6 +14,7 @@ describe('PageTitle.vue', () => {
       $route: {
         meta: {
           title: 'Page Title',
+          getTitle: () => 'Page Title',
         },
       },
     },
