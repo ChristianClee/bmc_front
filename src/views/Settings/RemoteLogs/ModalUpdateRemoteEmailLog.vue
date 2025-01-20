@@ -129,18 +129,20 @@
         :label="$t('pageRemoteLogs.modal.userPass')"
         label-for="userPass"
       >
-        <b-form-input
-          id="userPass"
-          v-model="form.userPass"
-          type="password"
-          :state="getValidationState($v.form.userPass)"
-          @input="$v.form.userPass.$touch()"
-        />
-        <b-form-invalid-feedback role="alert">
-          <template v-if="!$v.form.userPass.required">
-            {{ $t('global.form.fieldRequired') }}
-          </template>
-        </b-form-invalid-feedback>
+        <input-password-toggle>
+          <b-form-input
+            id="userPass"
+            v-model="form.userPass"
+            type="password"
+            :state="getValidationState($v.form.userPass)"
+            @input="$v.form.userPass.$touch()"
+          />
+          <b-form-invalid-feedback role="alert">
+            <template v-if="!$v.form.userPass.required">
+              {{ $t('global.form.fieldRequired') }}
+            </template>
+          </b-form-invalid-feedback>
+        </input-password-toggle>
       </b-form-group>
 
       <b-form-group
@@ -197,8 +199,10 @@
 //import { required, ipAddress, requiredIf } from 'vuelidate/lib/validators';
 import { required } from 'vuelidate/lib/validators';
 import VuelidateMixin from '@/components/Mixins/VuelidateMixin.js';
+import InputPasswordToggle from '@/components/Global/InputPasswordToggle';
 
 export default {
+  components: { InputPasswordToggle },
   mixins: [VuelidateMixin],
   props: {
     remoteEmailLog: {
