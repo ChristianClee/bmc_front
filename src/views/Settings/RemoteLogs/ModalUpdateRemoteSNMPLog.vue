@@ -202,10 +202,7 @@
                 v-model="form.authPass"
                 type="password"
                 :state="getValidationState($v.form.authPass)"
-                :disabled="
-                  form.trapType != 'v3' ||
-                  form.authProt == authProtOptions[0].value
-                "
+                :disabled="form.trapType != 'v3'"
                 class="form-control-with-button"
                 @input="$v.form.authPass.$touch()"
               />
@@ -234,10 +231,7 @@
               v-model="form.privProt"
               :options="privProtOptions"
               :state="getValidationState($v.form.privProt)"
-              :disabled="
-                form.trapType != 'v3' ||
-                form.authProt == authProtOptions[0].value
-              "
+              :disabled="form.trapType != 'v3'"
               @input="$v.form.privProt.$touch()"
             >
             </b-form-select>
@@ -259,11 +253,7 @@
                 v-model="form.privPass"
                 type="password"
                 :state="getValidationState($v.form.privPass)"
-                :disabled="
-                  form.trapType != 'v3' ||
-                  form.authProt == authProtOptions[0].value ||
-                  form.privProt == privProtOptions[0].value
-                "
+                :disabled="form.trapType != 'v3'"
                 class="form-control-with-button"
                 @input="$v.form.privPass.$touch()"
               />
