@@ -385,11 +385,10 @@
     "bmcManager": "BMC manager",
     "chassis": "Chassis",
     "processors": "Processors",
-    "remoteDisks": "Disks",
     "quicklinkTitle": "Quick links to hardware components",
     "system": "System",
     "assemblies": "Assemblies",
-    "pci": "PCI Express devices",
+    "pci": "PCIe",
     "systemIndicator": {
       "powerStatus": "Power status",
       "identifyLed": "System identify LED",
@@ -419,7 +418,6 @@
       "id": "ID",
       "identifyLed": "Identify LED",
       "instructionSet": "Instruction set",
-      "interface": "Interface",
       "lastResetTime": "Last reset time",
       "locationNumber": "Location number",
       "managerType": "Manager type",
@@ -453,11 +451,8 @@
       "totalCores": "Total cores",
       "totalSystemMemoryGiB": "Total system memory",
       "totalThreads": "Total threads",
-      "type": "Type",
       "uuid": "UUID",
-      "version": "Version",
-      "versionFW": "FW version",
-      "volume": "Volume"
+      "version": "Version"
     },
     "toast": {
       "errorDisableIdentifyLed": "Error disabling Identify LED.",
@@ -553,7 +548,7 @@
       "deleteConfirmMessage": "Are you sure you want to delete user '%{user}'? This action cannot be undone.",
       "manual": "Manual",
       "maxFailedLoginAttempts": "Max failed login attempts",
-      "sessionTimeout": "Session timeout (seconds). 0 for disable",
+      "sessionTimeout": "Session timeout (seconds)",
       "noSpecialCharactersExceptUnderscore": "No special characters except underscore",
       "passwordMustBeBetween": "Password must be between %{min} – %{max} characters",
       "passwordsDoNotMatch": "Passwords do not match",
@@ -573,6 +568,7 @@
       "passwordMustIncludeUpLetter": "Password must include uppercase letter",
       "passwordMustIncludeLoLetter": "Password must include lowercase letter",
       "passwordMustIncludeSpecSymbol": "Password must include special symbol",
+      "passwordMustNotIncludeSpecSymbol": "Password must not include %{symbol} symbols",
       "passwordFascistCheck": "Password must be checked by Fascist algorithm",
       "TwoFactorAuthentication": "Two factor authentication",
       "TwoFactorAuthenticationMessage": "To receive the 2FA application, send a request to support@zvezda.ltd"

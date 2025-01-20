@@ -384,11 +384,10 @@
     "bmcManager": "BMC",
     "chassis": "Шасси",
     "processors": "Процессоры",
-    "remoteDisks": "Диски",
     "quicklinkTitle": "Быстрые ссылки к компонентам оборудования",
     "assemblies": "Сборки",
     "system": "Система",
-    "pci": "Устройства PCI Express",
+    "pci": "PCI'e",
     "systemIndicator": {
       "powerStatus": "Состояние питания",
       "identifyLed": "Идентификационный LED системы",
@@ -417,7 +416,6 @@
       "id": "Идентификатор",
       "identifyLed": "Идентификационный LED",
       "instructionSet": "Набор инструкций",
-      "interface": "Интерфейс",
       "lastResetTime": "Время последнего сброса",
       "locationNumber": "Номер позиции",
       "managerType": "Тип обработчика",
@@ -450,11 +448,8 @@
       "systemType": "Тип системы",
       "totalCores": "Количество ядер",
       "totalThreads": "Общее количество потоков",
-      "type": "Тип",
       "uuid": "UUID",
-      "version": "Версия",
-      "versionFW": "Версия микрокода",
-      "volume": "Объем"
+      "version": "Версия"
     },
     "toast": {
       "errorDisableIdentifyLed": "Ошибка выключения идентификационного LED.",
@@ -550,7 +545,7 @@
       "deleteConfirmMessage": "Вы уверены, что хотите удалить пользователя '%{user}'? Это действие нельзя отменить.",
       "manual": "Ручное",
       "maxFailedLoginAttempts": "Максимальное количество попыток входа",
-      "sessionTimeout": "Таймаут сессии (в секундах). 0 для отключения таймаута.",
+      "sessionTimeout": "Таймаут сессии (в секундах)",
       "noSpecialCharactersExceptUnderscore": "Никаких специальных символов, кроме знака подчёркивания",
       "passwordMustBeBetween": "Пароль должен быть от %{min} до %{max} символов",
       "passwordsDoNotMatch": "Пароли не совпадают",
@@ -570,6 +565,7 @@
       "passwordMustIncludeUpLetter": "Пароль должен содержать заглавную букву",
       "passwordMustIncludeLoLetter": "Пароль должен содержать строчную букву",
       "passwordMustIncludeSpecSymbol": "Пароль должен содержать специальный символ",
+      "passwordMustNotIncludeSpecSymbol": "Пароль не должен включать %{symbol} символов",
       "passwordFascistCheck": "Пароль должен быть проверен с помощью Fascist алгоритма",
       "TwoFactorAuthentication": "Много факторная аутонтификация",
       "TwoFactorAuthenticationMessage": "Для получения приложения 2FA направьте запрос на support@zvezda.ltd"
