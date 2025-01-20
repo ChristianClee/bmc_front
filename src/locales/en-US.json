@@ -568,6 +568,7 @@
       "passwordMustIncludeUpLetter": "Password must include uppercase letter",
       "passwordMustIncludeLoLetter": "Password must include lowercase letter",
       "passwordMustIncludeSpecSymbol": "Password must include special symbol",
+      "passwordMustNotIncludeSpecSymbol": "Password must not include %{symbol} symbols",
       "passwordFascistCheck": "Password must be checked by Fascist algorithm",
       "TwoFactorAuthentication": "Two factor authentication",
       "TwoFactorAuthenticationMessage": "To receive the 2FA application, send a request to support@zvezda.ltd"

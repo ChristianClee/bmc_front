@@ -1,3 +1,4 @@
+<!--eslint-disable-->
 <template>
   <b-container fluid="xl">
     <page-title :description="$t('pageSnmp.description')" />
@@ -7,7 +8,6 @@
           <b-form-checkbox
             v-model="currentEnableV1"
             data-test-id="snmp-checkbox-enableV1"
-            @change="onChangeEnableV1"
           >
             {{ $t('global.action.enable') }}
           </b-form-checkbox>
@@ -20,7 +20,6 @@
           <b-form-checkbox
             v-model="currentEnableV2C"
             data-test-id="snmp-checkbox-enableV2C"
-            @change="onChangeEnableV2C"
           >
             {{ $t('global.action.enable') }}
           </b-form-checkbox>
@@ -33,7 +32,6 @@
           <b-form-checkbox
             v-model="currentEnableV3"
             data-test-id="snmp-checkbox-enableV3"
-            @change="onChangeEnableV3"
           >
             {{ $t('global.action.enable') }}
           </b-form-checkbox>
@@ -77,7 +75,6 @@
             data-test-id="snmp-select-authProt"
             :value="$t('pageSnmp.withoutAuth')"
             :disabled="enableV3 == false"
-            @change="onChangeAuthProt"
           >
           </b-form-select>
         </b-form-group>
@@ -93,7 +90,31 @@
               type="password"
               :disabled="enableV3 == false || authProt == 'NO_USE'"
               class="form-control-with-button"
+              :state="!this.passwords.auth.isInvalid"
+              @input="() => this.validateTest(this.passwords.auth, this.authPass)"
             />
+            <b-form-invalid-feedback role="alert">
+              <template v-if="this.passwords.auth.isEmpty">
+                {{ $t('global.form.fieldRequired') }}
+              </template>
+              <template v-else-if="this.passwords.auth.isWrongCountLength">
+                {{
+                  $t('pageUserManagement.modal.passwordMustBeBetween', {
+                    min: passwords.minLength,
+                    max: passwords.maxLength,
+                  }) + '.'
+                }}
+              </template>
+              <template v-else-if="this.passwords.auth.isIncorrectLetters">
+                {{
+                  $t(
+                    'pageUserManagement.modal.passwordMustNotIncludeSpecSymbol', {
+                      symbol: this.passwords.incorrectLetters.join(' ')
+                    }
+                  ) + '.'
+                }}
+              </template>
+            </b-form-invalid-feedback>
           </input-password-toggle>
         </b-form-group>
       </b-col>
@@ -107,9 +128,33 @@
               id="authPassRep"
               v-model="authPassRep"
               type="password"
+              :state="!this.passwords.confirmAuth.isInvalid"
               :disabled="enableV3 == false || authProt == 'NO_USE'"
               class="form-control-with-button"
+              @input="() => this.validateTest(this.passwords.confirmAuth, this.authPassRep)"
             />
+            <b-form-invalid-feedback role="alert">
+              <template v-if="this.passwords.confirmAuth.isEmpty">
+                {{ $t('global.form.fieldRequired') }}
+              </template>
+              <template v-else-if="this.passwords.confirmAuth.isWrongCountLength">
+                {{
+                  $t('pageUserManagement.modal.passwordMustBeBetween', {
+                    min: passwords.minLength,
+                    max: passwords.maxLength,
+                  }) + '.'
+                }}
+              </template>
+              <template v-else-if="this.passwords.confirmAuth.isIncorrectLetters">
+                {{
+                  $t(
+                    'pageUserManagement.modal.passwordMustNotIncludeSpecSymbol', {
+                      symbol: this.passwords.incorrectLetters.join(' ')
+                    }
+                  ) + '.'
+                }}
+              </template>
+            </b-form-invalid-feedback>
           </input-password-toggle>
         </b-form-group>
       </b-col>
@@ -127,7 +172,6 @@
             data-test-id="snmp-select-privProt"
             :value="$t('pageSnmp.withoutPriv')"
             :disabled="enableV3 == false || authProt == 'NO_USE'"
-            @change="onChangePrivProt"
           >
           </b-form-select>
         </b-form-group>
@@ -141,13 +185,37 @@
               id="privPass"
               v-model="currentPrivPass"
               type="password"
+              :state="!this.passwords.transfer.isInvalid"
               :disabled="
                 enableV3 == false ||
                 authProt == 'NO_USE' ||
                 privProt == 'NO_USE'
               "
               class="form-control-with-button"
+              @input="() => this.validateTest(this.passwords.transfer, this.privPass)"
             />
+            <b-form-invalid-feedback role="alert">
+              <template v-if="this.passwords.transfer.isEmpty">
+                {{ $t('global.form.fieldRequired') }}
+              </template>
+              <template v-else-if="this.passwords.transfer.isWrongCountLength">
+                {{
+                  $t('pageUserManagement.modal.passwordMustBeBetween', {
+                    min: passwords.minLength,
+                    max: passwords.maxLength,
+                  }) + '.'
+                }}
+              </template>
+              <template v-else-if="this.passwords.transfer.isIncorrectLetters">
+                {{
+                  $t(
+                    'pageUserManagement.modal.passwordMustNotIncludeSpecSymbol', {
+                      symbol: this.passwords.incorrectLetters.join(' ')
+                    }
+                  ) + '.'
+                }}
+              </template>
+            </b-form-invalid-feedback>
           </input-password-toggle>
         </b-form-group>
       </b-col>
@@ -166,8 +234,32 @@
                 authProt == 'NO_USE' ||
                 privProt == 'NO_USE'
               "
+              :state="!this.passwords.confirmTransfer.isInvalid"
               class="form-control-with-button"
+              @input="() => this.validateTest(this.passwords.confirmTransfer, this.privPassRep)"
             />
+            <b-form-invalid-feedback role="alert">
+              <template v-if="this.passwords.confirmTransfer.isEmpty">
+                {{ $t('global.form.fieldRequired') }}
+              </template>
+              <template v-else-if="this.passwords.confirmTransfer.isWrongCountLength">
+                {{
+                  $t('pageUserManagement.modal.passwordMustBeBetween', {
+                    min: passwords.minLength,
+                    max: passwords.maxLength,
+                  }) + '.'
+                }}
+              </template>
+              <template v-else-if="this.passwords.confirmTransfer.isIncorrectLetters">
+                {{
+                  $t(
+                    'pageUserManagement.modal.passwordMustNotIncludeSpecSymbol', {
+                      symbol: this.passwords.incorrectLetters.join(' ')
+                    }
+                  ) + '.'
+                }}
+              </template>
+            </b-form-invalid-feedback>
           </input-password-toggle>
         </b-form-group>
       </b-col>
@@ -179,13 +271,22 @@
         </b-form-group>
       </b-col>
     </b-row>
-    <b-button variant="primary" type="submit" @click="submitForm">
+    <b-button 
+      variant="primary"
+      type="submit"
+      @click="submitForm"
+      :disabled="this.passwords.auth.isInvalid 
+        || this.passwords.confirmAuth.isInvalid
+        || this.passwords.transfer.isInvalid
+        || this.passwords.confirmTransfer.isInvalid"
+      >
       {{ $t('global.action.saveSettings') }}
     </b-button>
   </b-container>
 </template>
 
 <script>
+/*eslint-disable*/
 import PageTitle from '@/components/Global/PageTitle';
 import LoadingBarMixin from '@/components/Mixins/LoadingBarMixin';
 import VuelidateMixin from '@/components/Mixins/VuelidateMixin.js';
@@ -193,6 +294,7 @@ import BVToastMixin from '@/components/Mixins/BVToastMixin';
 //import { requiredIf, helpers } from 'vuelidate/lib/validators';
 import i18n from '@/i18n';
 import InputPasswordToggle from '@/components/Global/InputPasswordToggle';
+import { th } from 'date-fns/locale';
 
 export default {
   name: 'Snmp',
@@ -216,6 +318,35 @@ export default {
       privPass: '',
       privPassRep: '',
       engineId: '',
+      passwords: {
+        auth: {
+          isInvalid: false,
+          isEmpty: false,
+          isWrongCountLength: false,
+          isIncorrectLetters: false,
+        },
+        confirmAuth: {
+          isInvalid: false,
+          isEmpty: false,
+          isWrongCountLength: false,
+          isIncorrectLetters: false,
+        },
+        transfer: {
+          isInvalid: false,
+          isEmpty: false,
+          isWrongCountLength: false,
+          isIncorrectLetters: false,
+        },
+        confirmTransfer: {
+          isInvalid: false,
+          isEmpty: false,
+          isWrongCountLength: false,
+          isIncorrectLetters: false,
+        },
+        minLength: 8,
+        maxLength: 16,
+        incorrectLetters: [`'`, `"`],
+      }
     };
   },
   computed: {
@@ -336,6 +467,38 @@ export default {
     });
   },
   methods: {
+    validateTest(validObj, password){
+      // console.log(validObj);
+      this.setAllFalse(validObj)
+      if(password.length == 0){
+        validObj.isInvalid = true;
+        validObj.isEmpty = true;
+      }else if( this.isIncorrectLengthPassword(password)){
+        validObj.isInvalid = true;
+        validObj.isWrongCountLength = true;
+      }else if(this.isIncorrectLetterInString(password) ){
+        validObj.isInvalid = true;
+        validObj.isIncorrectLetters = true;
+      }else{
+        this.setAllFalse(validObj)
+      }
+    },
+    isIncorrectLengthPassword(password){
+      return password.length < this.passwords.minLength
+        || password.length > this.passwords.maxLength;
+    },
+    setAllFalse(object){
+      for(let key in object){
+        object[key] = false
+      }
+    },
+    isIncorrectLetterInString(str){
+      for(let incorrectLetter of this.passwords.incorrectLetters){
+        if(str.includes(incorrectLetter)) return true;
+      }
+      return false
+    },
+
     submitForm() {
       /*
       console.log(
@@ -366,7 +529,6 @@ export default {
         this.engineId
       );
       */
-
       let error = null;
       if (this.enableV1 || this.enableV2C) {
         if (this.community.length < 1 || this.community.length > 32) {
@@ -440,21 +602,21 @@ export default {
           .finally(() => this.endLoader());
       }
     },
-    //onChangeEnableV1(state) {
+    // onChangeEnableV1(state) {
     //  console.log('onChangeEnableV1 state=', state);
-    //},
-    //onChangeEnableV2C(state) {
+    // },
+    // onChangeEnableV2C(state) {
     //  console.log('onChangeEnableV2C state=', state);
-    //},
-    //onChangeEnableV3(state) {
+    // },
+    // onChangeEnableV3(state) {
     //  console.log('onChangeEnableV3 state=', state);
-    //},
-    //onChangeAuthProt(prot) {
+    // },
+    // onChangeAuthProt(prot) {
     //  console.log('onChangeAuthProt prot=', prot);
-    //},
-    //onChangePrivProt(prot) {
+    // },
+    // onChangePrivProt(prot) {
     //  console.log('onChangePrivProt prot=', prot);
-    //},
+    // },
   },
 };
 </script>

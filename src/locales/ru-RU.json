@@ -565,6 +565,7 @@
       "passwordMustIncludeUpLetter": "Пароль должен содержать заглавную букву",
       "passwordMustIncludeLoLetter": "Пароль должен содержать строчную букву",
       "passwordMustIncludeSpecSymbol": "Пароль должен содержать специальный символ",
+      "passwordMustNotIncludeSpecSymbol": "Пароль не должен включать %{symbol} символов",
       "passwordFascistCheck": "Пароль должен быть проверен с помощью Fascist алгоритма",
       "TwoFactorAuthentication": "Много факторная аутонтификация",
       "TwoFactorAuthenticationMessage": "Для получения приложения 2FA направьте запрос на support@zvezda.ltd"
