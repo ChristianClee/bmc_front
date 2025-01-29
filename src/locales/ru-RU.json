@@ -387,7 +387,8 @@
     "quicklinkTitle": "Быстрые ссылки к компонентам оборудования",
     "assemblies": "Сборки",
     "system": "Система",
-    "pci": "PCI'e",
+    "remoteDisks": "Накопители",
+    "pci": "Устройства PCI Express",
     "systemIndicator": {
       "powerStatus": "Состояние питания",
       "identifyLed": "Идентификационный LED системы",
