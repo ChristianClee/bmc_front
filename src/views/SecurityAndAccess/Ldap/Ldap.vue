@@ -25,7 +25,7 @@
             class="m-0"
             :label="$t('pageLdap.ariaLabel.ldapSettings')"
             label-class="sr-only"
-            :disabled="!form.ldapAuthenticationEnabled || loading"
+            :disabled="!form.ldapAuthenticationEnabled | loading"
           >
             <b-row>
               <b-col md="3" lg="4" xl="3">
@@ -271,8 +271,8 @@ export default {
         baseDn: '',
         userIdAttribute: '',
         groupIdAttribute: '',
-        loading,
       },
+      loading,
     };
   },
   computed: {
