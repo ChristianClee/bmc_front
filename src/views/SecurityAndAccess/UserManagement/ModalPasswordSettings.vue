@@ -232,6 +232,7 @@
 
 <script>
 import VuelidateMixin from '@/components/Mixins/VuelidateMixin.js';
+import LoadingBarMixin from '@/components/Mixins/LoadingBarMixin';
 import {
   required,
   requiredIf,
@@ -240,7 +241,7 @@ import {
 } from 'vuelidate/lib/validators';
 
 export default {
-  mixins: [VuelidateMixin],
+  mixins: [VuelidateMixin, LoadingBarMixin],
   props: {
     settings: {
       type: Object,
@@ -451,6 +452,18 @@ export default {
       this.form.passwordMustIncludeSpecSymbol = this.settings.passwordMustIncludeSpecSymbol;
       this.form.passwordFascistCheck = this.settings.passwordFascistCheck;
       this.$v.$reset(); // clear validations
+    },
+    onChangePasswordFascistCheck() {
+      /*implementation*/
+    },
+    onChangePasswordMustIncludeSpecSymbol() {
+      /*implementation*/
+    },
+    onChangePasswordMustIncludeLoLetter() {
+      /*implementation*/
+    },
+    onChangePasswordMustIncludeUpLetter() {
+      /*implementation*/
     },
   },
 };
