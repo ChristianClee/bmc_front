@@ -26,7 +26,7 @@
             class="m-0"
             :label="$t('pageLdap.ariaLabel.ldapSettings')"
             label-class="sr-only"
-            :disabled="!form.ldapAuthenticationEnabled | loading"
+            :disabled="!form.ldapAuthenticationEnabled || loading"
           >
             <b-row>
               <b-col md="3" lg="4" xl="3">
@@ -93,17 +93,7 @@
                   </b-col>
                 </b-row>
                 <b-row>
-                  <!-- ++!  my inputs -->
-                   <!-- +! list of data's v-model: 
-                        +! <form.serverUri>
-                        +! <form.bindDn>
-                        +! <form.bindPassword>
-                        +! <form.baseDn>
-                        +! <form.userIdAttribute>
-                        +! <form.groupIdAttribute> 
-                   +! -->
                   <b-col sm="6" xl="4">
-                    <!-- ! imput <form.serverUri> -->
                     <b-form-group label-for="server-uri">
                       <template #label>
                         {{ $t('pageLdap.form.serverUri') }}
@@ -126,7 +116,6 @@
                     </b-form-group>
                   </b-col>
                   <b-col sm="6" xl="4">
-                    <!-- ! imput <form.bindDn> -->
                     <b-form-group
                       :label="$t('pageLdap.form.bindDn')"
                       label-for="bind-dn"
@@ -144,7 +133,6 @@
                     </b-form-group>
                   </b-col>
                   <b-col sm="6" xl="4">
-                    <!-- ! imput <form.bindPassword> -->
                     <b-form-group
                       :label="$t('pageLdap.form.bindPassword')"
                       label-for="bind-password"
@@ -167,7 +155,6 @@
                     </b-form-group>
                   </b-col>
                   <b-col sm="6" xl="4">
-                    <!-- ! imput <form.baseDn> -->
                     <b-form-group
                       :label="$t('pageLdap.form.baseDn')"
                       label-for="base-dn"
@@ -185,7 +172,6 @@
                     </b-form-group>
                   </b-col>
                   <b-col sm="6" xl="4">
-                    <!-- ! imput <form.userIdAttribute> -->
                     <b-form-group label-for="user-id-attribute">
                       <template #label>
                         {{ $t('pageLdap.form.userIdAttribute') }} -
@@ -202,7 +188,6 @@
                     </b-form-group>
                   </b-col>
                   <b-col sm="6" xl="4">
-                    <!-- ! imput <form.groupIdAttribute> -->
                     <b-form-group label-for="group-id-attribute">
                       <template #label>
                         {{ $t('pageLdap.form.groupIdAttribute') }} -
@@ -253,7 +238,7 @@ import { requiredIf } from 'vuelidate/lib/validators';
 
 import BVToastMixin from '@/components/Mixins/BVToastMixin';
 import VuelidateMixin from '@/components/Mixins/VuelidateMixin';
-import LoadingBarMixin, { loading } from '@/components/Mixins/LoadingBarMixin';
+import LoadingBarMixin from '@/components/Mixins/LoadingBarMixin';
 import InputPasswordToggle from '@/components/Global/InputPasswordToggle';
 import PageTitle from '@/components/Global/PageTitle';
 import PageSection from '@/components/Global/PageSection';
@@ -289,7 +274,6 @@ export default {
         userIdAttribute: '',   // input data
         groupIdAttribute: '',  // input data
       },
-      loading,
     };
   },
   computed: {
@@ -425,6 +409,7 @@ export default {
           this.form.bindPassword = '';
           this.$v.form.$reset();
           this.endLoader();
+          this.setFormValues();
         });
     },
     onChangeServiceType(isActiveDirectoryEnabled) {
