@@ -405,11 +405,12 @@ export default {
         .catch(({ message }) => {
           this.errorToast(message);
         })
-        .finally(() => {
+        .finally(async() => {
           this.form.bindPassword = '';
           this.$v.form.$reset();
           this.endLoader();
-          this.setFormValues();
+          await this.$store.dispatch('ldap/getAccountSettings');
+          this.setFormValues(this.ldap);
         });
     },
     onChangeServiceType(isActiveDirectoryEnabled) {
