@@ -42,7 +42,7 @@
 <script>
 import BVToastMixin from '@/components/Mixins/BVToastMixin';
 import DataFormatterMixin from '@/components/Mixins/DataFormatterMixin';
-import LoadingBarMixin, { loading } from '@/components/Mixins/LoadingBarMixin';
+import LoadingBarMixin from '@/components/Mixins/LoadingBarMixin';
 import ModalMacAddress from './ModalMacAddress.vue';
 import ModalHostname from './ModalHostname.vue';
 import ModalIpv4 from './ModalIpv4.vue';
@@ -79,7 +79,6 @@ export default {
       currentHostname: '',
       currentMacAddress: '',
       defaultGateway: '',
-      loading,
       tabIndex: 0,
     };
   },

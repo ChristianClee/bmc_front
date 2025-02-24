@@ -1,5 +1,3 @@
-export const loading = true;
-
 const LoadingBarMixin = {
   data() {
     return {

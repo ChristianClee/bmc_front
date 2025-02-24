@@ -87,7 +87,7 @@
 import { requiredIf } from 'vuelidate/lib/validators';
 
 import BVToastMixin from '@/components/Mixins/BVToastMixin';
-import LoadingBarMixin, { loading } from '@/components/Mixins/LoadingBarMixin';
+import LoadingBarMixin from '@/components/Mixins/LoadingBarMixin';
 import VuelidateMixin from '@/components/Mixins/VuelidateMixin.js';
 
 import Alert from '@/components/Global/Alert';
@@ -110,7 +110,6 @@ export default {
   },
   data() {
     return {
-      loading,
       isWorkstationSelected: true,
       file: null,
       tftpFileAddress: null,

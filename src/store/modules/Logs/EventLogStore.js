@@ -3,7 +3,7 @@ import i18n from '@/i18n';
 
 const getHealthStatus = (events, loadedEvents) => {
   let result = loadedEvents ? 'OK' : '';
-  console.log(events);
+  // console.log(events);
   for (const event of events) {
     const isCritical = event.severity === 'Critical' && !event.status;
     const isWarning = event.severity === 'Warning' && !event.status;
@@ -11,7 +11,7 @@ const getHealthStatus = (events, loadedEvents) => {
       result = 'Warning';
     }
     if (isCritical) {
-      console.log('Test Critical');
+      // console.log('Test Critical');
       result = 'Critical';
       break;
     }
