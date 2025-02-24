@@ -1,3 +1,4 @@
+<!--eslint-disable-->
 <template>
   <b-container fluid="xl">
     <page-title :description="$t('pageLdap.pageDescription')" />
@@ -92,7 +93,17 @@
                   </b-col>
                 </b-row>
                 <b-row>
+                  <!-- ++!  my inputs -->
+                   <!-- +! list of data's v-model: 
+                        +! <form.serverUri>
+                        +! <form.bindDn>
+                        +! <form.bindPassword>
+                        +! <form.baseDn>
+                        +! <form.userIdAttribute>
+                        +! <form.groupIdAttribute> 
+                   +! -->
                   <b-col sm="6" xl="4">
+                    <!-- ! imput <form.serverUri> -->
                     <b-form-group label-for="server-uri">
                       <template #label>
                         {{ $t('pageLdap.form.serverUri') }}
@@ -115,6 +126,7 @@
                     </b-form-group>
                   </b-col>
                   <b-col sm="6" xl="4">
+                    <!-- ! imput <form.bindDn> -->
                     <b-form-group
                       :label="$t('pageLdap.form.bindDn')"
                       label-for="bind-dn"
@@ -132,6 +144,7 @@
                     </b-form-group>
                   </b-col>
                   <b-col sm="6" xl="4">
+                    <!-- ! imput <form.bindPassword> -->
                     <b-form-group
                       :label="$t('pageLdap.form.bindPassword')"
                       label-for="bind-password"
@@ -154,6 +167,7 @@
                     </b-form-group>
                   </b-col>
                   <b-col sm="6" xl="4">
+                    <!-- ! imput <form.baseDn> -->
                     <b-form-group
                       :label="$t('pageLdap.form.baseDn')"
                       label-for="base-dn"
@@ -171,6 +185,7 @@
                     </b-form-group>
                   </b-col>
                   <b-col sm="6" xl="4">
+                    <!-- ! imput <form.userIdAttribute> -->
                     <b-form-group label-for="user-id-attribute">
                       <template #label>
                         {{ $t('pageLdap.form.userIdAttribute') }} -
@@ -187,6 +202,7 @@
                     </b-form-group>
                   </b-col>
                   <b-col sm="6" xl="4">
+                    <!-- ! imput <form.groupIdAttribute> -->
                     <b-form-group label-for="group-id-attribute">
                       <template #label>
                         {{ $t('pageLdap.form.groupIdAttribute') }} -
@@ -230,6 +246,7 @@
 </template>
 
 <script>
+/*eslint-disable*/
 import { mapGetters } from 'vuex';
 import { find } from 'lodash';
 import { requiredIf } from 'vuelidate/lib/validators';
@@ -265,12 +282,12 @@ export default {
         activeDirectoryEnabled: this.$store.getters[
           'ldap/isActiveDirectoryEnabled'
         ],
-        serverUri: '',
-        bindDn: '',
-        bindPassword: '',
-        baseDn: '',
-        userIdAttribute: '',
-        groupIdAttribute: '',
+        serverUri: '',         // imput data
+        bindDn: '',            // input data
+        bindPassword: '',      // input data
+        baseDn: '',            // input data
+        userIdAttribute: '',   // input data
+        groupIdAttribute: '',  // input data
       },
       loading,
     };
@@ -345,12 +362,12 @@ export default {
       groupIdAttribute: {},
     },
   },
-  created() {
+  async created() {
     this.startLoader();
-    this.$store
+    await this.$store
       .dispatch('ldap/getAccountSettings')
       .finally(() => this.endLoader());
-    this.$store
+    await this.$store
       .dispatch('certificates/getCertificates')
       .finally(() => this.endLoader());
     this.setFormValues();
