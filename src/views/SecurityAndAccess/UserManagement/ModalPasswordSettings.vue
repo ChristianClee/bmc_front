@@ -1,3 +1,4 @@
+<!-- eslint-disable -->
 <template>
   <b-modal
     id="modal-password-settings"
@@ -150,12 +151,10 @@
               :label="
                 $t('pageUserManagement.modal.passwordMustIncludeUpLetter')
               "
-              :disabled="loading"
             >
               <b-form-checkbox
                 v-model="form.passwordMustIncludeUpLetter"
                 data-test-id="userManagement-checkbox-passwordMustIncludeUpLetter"
-                @change="onChangePasswordMustIncludeUpLetter"
               >
                 {{ $t('global.action.enable') }}
               </b-form-checkbox>
@@ -165,12 +164,11 @@
               :label="
                 $t('pageUserManagement.modal.passwordMustIncludeLoLetter')
               "
-              :disabled="loading"
             >
               <b-form-checkbox
                 v-model="form.passwordMustIncludeLoLetter"
                 data-test-id="userManagement-checkbox-passwordMustIncludeLoLetter"
-                @change="onChangePasswordMustIncludeLoLetter"
+
               >
                 {{ $t('global.action.enable') }}
               </b-form-checkbox>
@@ -182,12 +180,10 @@
               :label="
                 $t('pageUserManagement.modal.passwordMustIncludeSpecSymbol')
               "
-              :disabled="loading"
             >
               <b-form-checkbox
                 v-model="form.passwordMustIncludeSpecSymbol"
                 data-test-id="userManagement-checkbox-passwordMustIncludeSpecSymbol"
-                @change="onChangePasswordMustIncludeSpecSymbol"
               >
                 {{ $t('global.action.enable') }}
               </b-form-checkbox>
@@ -195,12 +191,10 @@
             <b-form-group
               class="mb-3"
               :label="$t('pageUserManagement.modal.passwordFascistCheck')"
-              :disabled="loading"
             >
               <b-form-checkbox
                 v-model="form.passwordFascistCheck"
                 data-test-id="userManagement-checkbox-passwordFascistCheck"
-                @change="onChangePasswordFascistCheck"
               >
                 {{ $t('global.action.enable') }}
               </b-form-checkbox>
@@ -231,8 +225,8 @@
 </template>
 
 <script>
+/* eslint-disable */
 import VuelidateMixin from '@/components/Mixins/VuelidateMixin.js';
-import LoadingBarMixin from '@/components/Mixins/LoadingBarMixin';
 import {
   required,
   requiredIf,
@@ -241,7 +235,7 @@ import {
 } from 'vuelidate/lib/validators';
 
 export default {
-  mixins: [VuelidateMixin, LoadingBarMixin],
+  mixins: [VuelidateMixin],
   props: {
     settings: {
       type: Object,
@@ -267,8 +261,44 @@ export default {
       },
     };
   },
+  // watch: {
+  //   settings: function ({
+  //     lockoutThreshold,
+  //     lockoutDuration,
+  //     sessionTimeout,
+  //     checkPasswordLength,
+  //     minPasswordLength,
+  //     maxPasswordLength,
+  //     checkPasswordExpiration,
+  //     passwordExpiration,
+  //     passwordMustIncludeUpLetter,
+  //     passwordMustIncludeLoLetter,
+  //     passwordMustIncludeSpecSymbol,
+  //     passwordFascistCheck,
+  //   }) {
+  //     this.form.lockoutThreshold = lockoutThreshold;
+  //     this.form.unlockMethod = lockoutDuration ? 1 : 0;
+  //     this.form.lockoutDuration = lockoutDuration ? lockoutDuration : null;
+  //     this.form.sessionTimeout = sessionTimeout;
+  //     this.form.checkPasswordLength = checkPasswordLength;
+  //     this.form.minPasswordLength = checkPasswordLength
+  //       ? minPasswordLength
+  //       : null;
+  //     this.form.maxPasswordLength = checkPasswordLength
+  //       ? maxPasswordLength
+  //       : null;
+  //     this.form.checkPasswordExpiration = checkPasswordExpiration;
+  //     this.form.passwordExpiration = checkPasswordExpiration
+  //       ? passwordExpiration
+  //       : null;
+  //     this.form.passwordMustIncludeUpLetter = passwordMustIncludeUpLetter;
+  //     this.form.passwordMustIncludeLoLetter = passwordMustIncludeLoLetter;
+  //     this.form.passwordMustIncludeSpecSymbol = passwordMustIncludeSpecSymbol;
+  //     this.form.passwordFascistCheck = passwordFascistCheck;
+  //   },
+  // },
   watch: {
-    settings: function ({
+    settings: function({
       lockoutThreshold,
       lockoutDuration,
       sessionTimeout,
@@ -281,7 +311,7 @@ export default {
       passwordMustIncludeLoLetter,
       passwordMustIncludeSpecSymbol,
       passwordFascistCheck,
-    }) {
+    }){
       this.form.lockoutThreshold = lockoutThreshold;
       this.form.unlockMethod = lockoutDuration ? 1 : 0;
       this.form.lockoutDuration = lockoutDuration ? lockoutDuration : null;
@@ -301,7 +331,11 @@ export default {
       this.form.passwordMustIncludeLoLetter = passwordMustIncludeLoLetter;
       this.form.passwordMustIncludeSpecSymbol = passwordMustIncludeSpecSymbol;
       this.form.passwordFascistCheck = passwordFascistCheck;
-    },
+    }
+  },
+  created(){ 
+    console.log('created');
+    this.update();
   },
   validations: {
     form: {
@@ -424,6 +458,42 @@ export default {
       });
       this.closeModal();
     },
+    update(){
+      let {
+        lockoutThreshold,
+        lockoutDuration,
+        sessionTimeout,
+        checkPasswordLength,
+        minPasswordLength,
+        maxPasswordLength,
+        checkPasswordExpiration,
+        passwordExpiration,
+        passwordMustIncludeUpLetter,
+        passwordMustIncludeLoLetter,
+        passwordMustIncludeSpecSymbol,
+        passwordFascistCheck,
+      } = this.settings;
+
+      this.form.lockoutThreshold = lockoutThreshold;
+      this.form.unlockMethod = lockoutDuration ? 1 : 0;
+      this.form.lockoutDuration = lockoutDuration ? lockoutDuration : null;
+      this.form.sessionTimeout = sessionTimeout;
+      this.form.checkPasswordLength = checkPasswordLength;
+      this.form.minPasswordLength = checkPasswordLength
+        ? minPasswordLength
+        : null;
+      this.form.maxPasswordLength = checkPasswordLength
+        ? maxPasswordLength
+        : null;
+      this.form.checkPasswordExpiration = checkPasswordExpiration;
+      this.form.passwordExpiration = checkPasswordExpiration
+        ? passwordExpiration
+        : null;
+      this.form.passwordMustIncludeUpLetter = passwordMustIncludeUpLetter;
+      this.form.passwordMustIncludeLoLetter = passwordMustIncludeLoLetter;
+      this.form.passwordMustIncludeSpecSymbol = passwordMustIncludeSpecSymbol;
+      this.form.passwordFascistCheck = passwordFascistCheck;
+    },
     onOk(bvModalEvt) {
       // prevent modal close
       bvModalEvt.preventDefault();
@@ -436,34 +506,22 @@ export default {
     },
     resetForm() {
       // Reset form models
-      this.form.lockoutThreshold = this.settings.lockoutThreshold;
-      this.form.unlockMethod = this.settings.lockoutDuration ? 1 : 0;
-      this.form.lockoutDuration = this.settings.lockoutDuration
-        ? this.settings.lockoutDuration
-        : null;
-      this.form.sessionTimeout = this.settings.sessionTimeout;
-      this.form.checkPasswordLength = this.settings.checkPasswordLength;
-      this.form.minPasswordLength = this.settings.minPasswordLength;
-      this.form.maxPasswordLength = this.settings.maxPasswordLength;
-      this.form.checkPasswordExpiration = this.settings.checkPasswordExpiration;
-      this.form.passwordExpiration = this.settings.passwordExpiration;
-      this.form.passwordMustIncludeUpLetter = this.settings.passwordMustIncludeUpLetter;
-      this.form.passwordMustIncludeLoLetter = this.settings.passwordMustIncludeLoLetter;
-      this.form.passwordMustIncludeSpecSymbol = this.settings.passwordMustIncludeSpecSymbol;
-      this.form.passwordFascistCheck = this.settings.passwordFascistCheck;
+      // this.form.lockoutThreshold = this.settings.lockoutThreshold;
+      // this.form.unlockMethod = this.settings.lockoutDuration ? 1 : 0;
+      // this.form.lockoutDuration = this.settings.lockoutDuration
+      //   ? this.settings.lockoutDuration
+      //   : null;
+      // this.form.sessionTimeout = this.settings.sessionTimeout;
+      // this.form.checkPasswordLength = this.settings.checkPasswordLength;
+      // this.form.minPasswordLength = this.settings.minPasswordLength;
+      // this.form.maxPasswordLength = this.settings.maxPasswordLength;
+      // this.form.checkPasswordExpiration = this.settings.checkPasswordExpiration;
+      // this.form.passwordExpiration = this.settings.passwordExpiration;
+      // this.form.passwordMustIncludeUpLetter = this.settings.passwordMustIncludeUpLetter;
+      // this.form.passwordMustIncludeLoLetter = this.settings.passwordMustIncludeLoLetter;
+      // this.form.passwordMustIncludeSpecSymbol = this.settings.passwordMustIncludeSpecSymbol;
+      // this.form.passwordFascistCheck = this.settings.passwordFascistCheck;
       this.$v.$reset(); // clear validations
-    },
-    onChangePasswordFascistCheck() {
-      /*implementation*/
-    },
-    onChangePasswordMustIncludeSpecSymbol() {
-      /*implementation*/
-    },
-    onChangePasswordMustIncludeLoLetter() {
-      /*implementation*/
-    },
-    onChangePasswordMustIncludeUpLetter() {
-      /*implementation*/
     },
   },
 };

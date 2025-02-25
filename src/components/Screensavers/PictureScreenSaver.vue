@@ -1,5 +1,5 @@
 <template>
-  <canvas class="canvas" ref="myCanvas"></canvas>
+  <canvas ref="myCanvas" class="canvas"></canvas>
 </template>
 
 <script>
@@ -8,9 +8,6 @@ import {canvasPicture} from "./canvasPicture";
 import zvzPict from "../../assets/images/Logo-ICL_red.png"
 export default {
   mounted(){
-    
-  
-
   const canvas = this.$refs['myCanvas']
   const currentPage = this.$route.path
   const pixelParam =  { pixelSize: 3, pixelBorder: 0}

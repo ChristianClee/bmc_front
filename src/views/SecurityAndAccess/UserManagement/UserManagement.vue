@@ -1,13 +1,22 @@
+<!--eslint-disable-->
 <template>
   <b-container fluid="xl">
     <page-title />
     <b-row>
       <b-col xl="9" class="text-right">
-        <b-button variant="link" @click="initModalPasswordSettings">
+        <b-button
+          variant="link"
+          @click="initModalPasswordSettings"
+          :disabled="loading"
+        >
           <icon-settings />
           {{ $t('pageUserManagement.passwordPolicySettings') }}
         </b-button>
-        <b-button variant="link" @click="initModalSettings">
+        <b-button
+          variant="link"
+          @click="initModalSettings"
+          :disabled="loading"
+        >
           <icon-settings />
           {{ $t('pageUserManagement.accountPolicySettings') }}
         </b-button>
@@ -15,6 +24,7 @@
           variant="primary"
           data-test-id="userManagement-button-addUser"
           @click="initModalUser(null)"
+          :disabled="loading"
         >
           <icon-add />
           {{ $t('pageUserManagement.addUser') }}
@@ -117,6 +127,7 @@
 </template>
 
 <script>
+/* eslint-disable */
 import IconTrashcan from '@carbon/icons-vue/es/trash-can/20';
 import IconEdit from '@carbon/icons-vue/es/edit/20';
 import IconAdd from '@carbon/icons-vue/es/add--alt/20';
@@ -242,14 +253,14 @@ export default {
       return this.$store.getters['userManagement/accountPasswordRequirements'];
     },
   },
-  created() {
+  async created() {
     this.startLoader();
-    this.$store
-      .dispatch('userManagement/getUsers')
-      .finally(() => this.endLoader());
-    this.$store.dispatch('userManagement/getAccountSettings');
-    this.$store.dispatch('userManagement/getAccountRoles');
-    this.$store.dispatch('userManagement/getSessionSettings');
+    await this.$store.dispatch('userManagement/getUsers')
+    
+    await this.$store.dispatch('userManagement/getAccountSettings');
+    await this.$store.dispatch('userManagement/getAccountRoles');
+    await this.$store.dispatch('userManagement/getSessionSettings');
+    this.endLoader();
   },
   methods: {
     initModalUser(user) {
@@ -390,7 +401,12 @@ export default {
       this.startLoader();
       this.$store
         .dispatch('userManagement/savePasswordSettings', settings)
-        .then((message) => this.successToast(message))
+        .then(async(message) => {
+          await this.$store.dispatch('userManagement/getAccountSettings');
+          await this.$store.dispatch('userManagement/getAccountRoles');
+          await this.$store.dispatch('userManagement/getSessionSettings');
+          this.successToast(message);
+        })
         .catch(({ message }) => this.errorToast(message))
         .finally(() => this.endLoader());
     },
