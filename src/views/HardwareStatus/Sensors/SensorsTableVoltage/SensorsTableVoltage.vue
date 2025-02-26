@@ -161,6 +161,7 @@ export default {
           key: 'name',
           sortable: true,
           label: this.$t('pageSensors.table.name'),
+          tdClass: 'no-wrap'
         },
         {
           key: 'status',

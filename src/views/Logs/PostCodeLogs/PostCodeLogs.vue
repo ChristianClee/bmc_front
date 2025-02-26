@@ -218,6 +218,7 @@ export default {
           key: 'date',
           label: this.$t('pagePostCodeLogs.table.created'),
           sortable: true,
+          tdClass: 'text-nowrap'
         },
         {
           key: 'timeStampOffset',

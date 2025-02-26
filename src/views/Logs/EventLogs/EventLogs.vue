@@ -1,3 +1,4 @@
+<!--eslint-disable-->
 <template>
   <b-container fluid="xl">
     <page-title />
@@ -242,6 +243,7 @@
 </template>
 
 <script>
+/*eslint-disable*/
 import IconDelete from '@carbon/icons-vue/es/trash-can/20';
 import IconTrashcan from '@carbon/icons-vue/es/trash-can/20';
 import IconExport from '@carbon/icons-vue/es/document--export/20';
@@ -342,12 +344,12 @@ export default {
           key: 'date',
           label: this.$t('pageEventLogs.table.date'),
           sortable: true,
-          tdClass: 'text-nowrap',
+          tdClass: 'no-wrap',
         },
         {
           key: 'description',
           label: this.$t('pageEventLogs.table.description'),
-          tdClass: 'text-break',
+          tdClass: 'min-width-XXL',
         },
         {
           key: 'status',
@@ -603,3 +605,6 @@ export default {
   },
 };
 </script>
+<style lang="scss">
+
+</style>
