@@ -387,8 +387,9 @@
     "processors": "Processors",
     "quicklinkTitle": "Quick links to hardware components",
     "system": "System",
+    "remoteDisks": "Storage",
     "assemblies": "Assemblies",
-    "pci": "PCIe",
+    "pci": "Device PCI Express",
     "systemIndicator": {
       "powerStatus": "Power status",
       "identifyLed": "System identify LED",

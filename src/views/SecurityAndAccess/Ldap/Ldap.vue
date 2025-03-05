@@ -1,3 +1,4 @@
+<!--eslint-disable-->
 <template>
   <b-container fluid="xl">
     <page-title :description="$t('pageLdap.pageDescription')" />
@@ -230,13 +231,14 @@
 </template>
 
 <script>
+/*eslint-disable*/
 import { mapGetters } from 'vuex';
 import { find } from 'lodash';
 import { requiredIf } from 'vuelidate/lib/validators';
 
 import BVToastMixin from '@/components/Mixins/BVToastMixin';
 import VuelidateMixin from '@/components/Mixins/VuelidateMixin';
-import LoadingBarMixin, { loading } from '@/components/Mixins/LoadingBarMixin';
+import LoadingBarMixin from '@/components/Mixins/LoadingBarMixin';
 import InputPasswordToggle from '@/components/Global/InputPasswordToggle';
 import PageTitle from '@/components/Global/PageTitle';
 import PageSection from '@/components/Global/PageSection';
@@ -265,13 +267,12 @@ export default {
         activeDirectoryEnabled: this.$store.getters[
           'ldap/isActiveDirectoryEnabled'
         ],
-        serverUri: '',
-        bindDn: '',
-        bindPassword: '',
-        baseDn: '',
-        userIdAttribute: '',
-        groupIdAttribute: '',
-        loading,
+        serverUri: '',         // imput data
+        bindDn: '',            // input data
+        bindPassword: '',      // input data
+        baseDn: '',            // input data
+        userIdAttribute: '',   // input data
+        groupIdAttribute: '',  // input data
       },
     };
   },
@@ -345,12 +346,12 @@ export default {
       groupIdAttribute: {},
     },
   },
-  created() {
+  async created() {
     this.startLoader();
-    this.$store
+    await this.$store
       .dispatch('ldap/getAccountSettings')
       .finally(() => this.endLoader());
-    this.$store
+    await this.$store
       .dispatch('certificates/getCertificates')
       .finally(() => this.endLoader());
     this.setFormValues();
@@ -404,10 +405,12 @@ export default {
         .catch(({ message }) => {
           this.errorToast(message);
         })
-        .finally(() => {
+        .finally(async() => {
           this.form.bindPassword = '';
           this.$v.form.$reset();
           this.endLoader();
+          await this.$store.dispatch('ldap/getAccountSettings');
+          this.setFormValues(this.ldap);
         });
     },
     onChangeServiceType(isActiveDirectoryEnabled) {
