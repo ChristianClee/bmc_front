@@ -3,7 +3,7 @@
     <div class="login-container">
       <div class="login-main">
         <div>
-          <div class="login-brand mb-5">
+          <div v-if="isShow()" class="login-brand mb-5">
             <img
               width="90px"
               src="@/assets/images/login-company-logo.svg"
@@ -20,7 +20,7 @@
         <div class="login-aside__logo-brand">
           <!-- Add Secondary brand logo if needed -->
         </div>
-        <div class="login-aside__logo-bmc">
+        <div v-if="isShow()" class="login-aside__logo-bmc">
           <img
             height="60px"
             src="@/assets/images/built-on-openbmc-logo.svg"
@@ -40,6 +40,11 @@ export default {
       altLogo: process.env.VUE_APP_COMPANY_NAME || 'OpenBMC',
       customizableGuiName: process.env.VUE_APP_GUI_NAME || '',
     };
+  },
+  methods: {
+    isShow() {
+      return document.location.hash !== '#/login/preloading';
+    },
   },
 };
 </script>
