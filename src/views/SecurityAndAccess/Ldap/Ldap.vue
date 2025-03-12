@@ -410,7 +410,7 @@ export default {
           this.$v.form.$reset();
           this.endLoader();
           await this.$store.dispatch('ldap/getAccountSettings');
-          this.setFormValues(this.ldap);
+          this.setFormValues();
         });
     },
     onChangeServiceType(isActiveDirectoryEnabled) {
