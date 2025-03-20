@@ -1,6 +1,6 @@
 <!--eslint-disable-->
 <template>
-  <page-section :section-title="$t('pageInventory.remoteDisks')">
+  <page-section :section-title="$t('pageInventory.frontStorage')">
     <b-row class="align-items-end">
       <b-col sm="6" md="5" xl="4">
         <search
@@ -11,7 +11,7 @@
       <b-col sm="6" md="3" xl="2">
         <table-cell-count
           :filtered-items-count="filteredRows"
-          :total-number-of-cells="remoteDisks.length"
+          :total-number-of-cells="storageDisks.length"
         ></table-cell-count>
       </b-col>
     </b-row>
@@ -21,7 +21,7 @@
       hover
       responsive="md"
       show-empty
-      :items="remoteDisks"
+      :items="storageDisks"
       :fields="fields"
       :sort-desc="true"
       :filter="searchFilter"
@@ -48,22 +48,19 @@
         {{ value }}
       </template>
 
-      <!-- Toggle identify LED -->
-      <!-- <template #cell(identifyLed)="row">
+      <template #cell(locationIndicatorActive)="{ item, index }">
         <b-form-checkbox
-          v-if="hasIdentifyLed(row.item.identifyLed)"
-          v-model="row.item.identifyLed"
-          name="switch"
+          v-model="item.locationIndicatorActive"
+          data-test-id="inventorySystem-toggle-identifyLed"
           switch
-          @change="toggleIdentifyLedValue(row.item)"
+          @click="($event) => toggleIdentifyLedSwitch( $event, {currentStatus: item.locationIndicatorActive, index})"
         >
-          <span v-if="row.item.identifyLed">
+          <span v-if="item.locationIndicatorActive">
             {{ $t('global.status.on') }}
           </span>
-          <span v-else> {{ $t('global.status.off') }} </span>
+          <span v-else>{{ $t('global.status.off') }}</span>
         </b-form-checkbox>
-        <div v-else>--</div>
-      </template> -->
+      </template>
 
       <template #row-details="{ item }">
         <b-container fluid>
@@ -100,6 +97,8 @@
           </b-row>
         </b-container>
       </template>
+
+
     </b-table>
   </page-section>
 
@@ -121,8 +120,9 @@
   import TableRowExpandMixin, {
     expandRowLabel,
   } from '@/components/Mixins/TableRowExpandMixin';
+
   export default {
-    name: 'InventoryTableRemoteDisks',
+    name: 'TableRearStorage',
     components: { IconChevron, PageSection, StatusIcon, TableCellCount, Search },
     mixins: [
       SearchFilterMixin,
@@ -135,16 +135,23 @@
       filteredRows() {
         return this.searchFilter
           ? this.searchTotalFilteredRows
-          : this.remoteDisks.length;
+          : this.storageDisks.length;
       },
-      remoteDisks() {
-         return this.$store.getters['remoteDisks/disks'];
+      storageDisks() {
+         return this.$store.getters['storageDisks/frontDisks'];
       },
     },
     methods:{
       onFiltered(filteredItems) {
         this.searchTotalFilteredRows = filteredItems.length;
       },
+      toggleIdentifyLedSwitch(event, state) {
+        console.log(event, state);
+        this.$store
+          .dispatch('storageDisks/changeIdentifyLedStateFrontDiscs', state)
+        //   .catch(({ message }) => this.errorToast(message));
+      },
+      
     },
     watch: {},
 
@@ -159,7 +166,7 @@
           },
           {
             key: 'id',
-            label: this.$t('pageInventory.table.id'),
+            label: this.$t('pageInventory.table.diskSlot'),
             formatter: this.dataFormatter,
             sortable: true,
           },
@@ -172,9 +179,15 @@
           },
           {
             key: 'locationNumber',
-            label: this.$t('pageInventory.table.locationNumber'),
+            label: this.$t('pageInventory.table.type'),
             formatter: this.dataFormatter,
             sortable: true,
+          },
+          {
+            key: 'locationIndicatorActive',
+            label: this.$t('pageInventory.table.locate'),
+            formatter: this.dataFormatter,
+            sortable: false,
           },
         ],
         searchFilter: searchFilter,
@@ -183,7 +196,7 @@
       };
     },
     created(){
-      this.$root.$emit('hardware-status-remoteDisks-complete');
+      this.$root.$emit('hardware-status-frontStorageDisks-complete');
     },
     beforeRouteLeave(to, from, next){},
   }

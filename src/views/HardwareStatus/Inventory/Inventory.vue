@@ -42,6 +42,12 @@
     <!-- Processors table -->
     <table-processors ref="processors" />
 
+    <!-- FrontStorage table -->
+    <table-front-storage ref="tableFrontStorage" />
+
+    <!-- RearStorage table -->
+    <table-rear-storage ref="tableRearStorage" />
+
     <!-- Assembly table -->
     <!-- <table-assembly ref="assembly" /> -->
     <!-- IPC'e table -->
@@ -66,6 +72,9 @@ import LoadingBarMixin from '@/components/Mixins/LoadingBarMixin';
 import PageSection from '@/components/Global/PageSection';
 import JumpLink16 from '@carbon/icons-vue/es/jump-link/16';
 import JumpLinkMixin from '@/components/Mixins/JumpLinkMixin';
+import TableFrontStorage from './InventoryTableFrontStorage.vue';
+import TableRearStorage from './InventoryTableRearStorage.vue';
+
 import { chunk } from 'lodash';
 
 export default {
@@ -81,6 +90,8 @@ export default {
     TableProcessors,
     // TablePCIe,
     // TableAssembly,
+    TableFrontStorage,
+    TableRearStorage,
     PageSection,
     JumpLink: JumpLink16,
   },
@@ -136,6 +147,19 @@ export default {
           href: '#processors',
           linkText: this.$t('pageInventory.processors'),
         },
+        {
+          id: 'tableFrontStorage',
+          dataRef: 'tableFrontStorage',
+          href: '#tableFrontStorage',
+          linkText: this.$t('pageInventory.frontStorage'),
+        },
+        {
+          id: 'tableRearStorage',
+          dataRef: 'tableRearStorage',
+          href: '#tableRearStorage',
+          linkText: this.$t('pageInventory.rearStorage'),
+        },
+
         // {
         //   id: 'assembly',
         //   dataRef: 'assembly',
@@ -185,6 +209,12 @@ export default {
     const systemTablePromise = new Promise((resolve) => {
       this.$root.$on('hardware-status-system-complete', () => resolve());
     });
+    const frontStorageDisks = new Promise((resolve) => {
+      this.$root.$on('hardware-status-frontStorageDisks-complete', () => resolve());
+    });
+    const rearStorageDisks = new Promise((resolve) => {
+      this.$root.$on('hardware-status-rearStorageDisks-complete', () => resolve());
+    });
     // const assemblyTablePromise = new Promise((resolve) => {
     //   this.$root.$on('hardware-status-assembly-complete', () => resolve());
     // });
@@ -202,6 +232,8 @@ export default {
       processorsTablePromise,
       serviceIndicatorPromise,
       systemTablePromise,
+      frontStorageDisks,
+      rearStorageDisks,
       // pciTablePromise,
       // assemblyTablePromise,
     ]).finally(() => this.endLoader());
