@@ -1,127 +1,20 @@
 /*eslint-disable*/
+import api from '@/store/api';
+import { remove } from 'lodash';
 const RemoteDisksStore = {
   namespaced: true,
   state: {
     frontDisks: [
-      {
-        id: "1", // checked
-        health: 'OK', // checked
-        locationNumber: "BMC/SSD0", // checked , may be <location code>
-        model:"MZ-7L3960",  // checked
-        volume: 960, 
-        manufacturer: "Samsung", // checked
-        type: "SSD",
-        interface: "SATA",
-        serialNumber: "S6EKNE0T700497", // checked
-        versionFW: "JXTE2D4Q",
-        locationIndicatorActive: false,
-      },
-      {
-        id: "2", // checked
-        health: 'OK', // checked
-        locationNumber: "BMC/SSD1", // checked , may be <location code>
-        model:"MZ-7L3960",  // checked
-        volume: 960, 
-        manufacturer: "Samsung", // checked
-        type: "SSD",
-        interface: "SATA",
-        serialNumber: "S6EKNE0T703954", // checked
-        versionFW: "JXTE2D4Q",
-        locationIndicatorActive: true,
-      },
-      {
-        id: "3", // checked
-        health: 'OK', // checked
-        locationNumber: "BMC/SSD2", // checked , may be <location code>
-        model:"MZ-ILT3T8B",  // checked
-        volume: 3840, 
-        manufacturer: "Samsung", // checked
-        type: "SSD",
-        interface: "SATA",
-        serialNumber: "S5G0NN0X114511", // checked
-        versionFW: "GXA5",
-        locationIndicatorActive: false,
-      },
-      {
-        id: "4", // checked
-        health: 'OK', // checked
-        locationNumber: "BMC/SSD3", // checked , may be <location code>
-        model:"MZ-ILT3T8B",  // checked
-        volume: 3840, 
-        manufacturer: "Samsung", // checked
-        type: "SSD",
-        interface: "SATA",
-        serialNumber: "S5G0NCDX110791", // checked
-        versionFW: "GXA5",
-        locationIndicatorActive: true,
-      },
-      {
-        id: "5", // checked
-        health: 'OK', // checked
-        locationNumber: "BMC/SSD4", // checked , may be <location code>
-        model:"MZ-ILT3T8B",  // checked
-        volume: 3840, 
-        manufacturer: "Samsung", // checked
-        type: "SSD",
-        interface: "SATA",
-        serialNumber: "S5GDNC0X110792", // checked
-        versionFW: "GXA5",
-        locationIndicatorActive: true,
-      },
-      {
-        id: "6", // checked
-        health: 'OK', // checked
-        locationNumber: "BMC/SSD5", // checked , may be <location code>
-        model:"MZ-ILT3T8B",  // checked
-        volume: 3840, 
-        manufacturer: "Samsung", // checked
-        type: "SSD",
-        interface: "SATA",
-        serialNumber: "S5G0NNDX114506", // checked
-        versionFW: "GXA5",
-        locationIndicatorActive: true,
-      },
+      // {
+      //   CurrentDriveState: {value: "Absent", text: 'Null'}, // "Ok" | "Fail" | "Rebuild"    // this info should display status (picture)
+      //   DriveProtocol: "None", // "SATA" | "NVMe" | "None"     // this info should display type (picture)
+      //   Locate: 0, // bool                                    // this is state of regulation of thumb
+      //   Present: false,  // bool,                              // this 
+      //   order: 0, // number
+      // },
+
     ],
     rearDisks: [
-      {
-        id: "1", // checked
-        health: 'OK', // checked
-        locationNumber: "BMC/SSD0", // checked , may be <location code>
-        model:"MZ-7L3960",  // checked
-        volume: 960, 
-        manufacturer: "Samsung", // checked
-        type: "SSD",
-        interface: "SATA",
-        serialNumber: "S6EKNE0T700497", // checked
-        versionFW: "JXTE2D4Q",
-        locationIndicatorActive: true,
-      },
-      {
-        id: "2", // checked
-        health: 'OK', // checked
-        locationNumber: "BMC/SSD1", // checked , may be <location code>
-        model:"MZ-7L3960",  // checked
-        volume: 960, 
-        manufacturer: "Samsung", // checked
-        type: "SSD",
-        interface: "SATA",
-        serialNumber: "S6EKNE0T703954", // checked
-        versionFW: "JXTE2D4Q",
-        locationIndicatorActive: true,
-      },
-      {
-        id: "3", // checked
-        health: 'OK', // checked
-        locationNumber: "BMC/SSD2", // checked , may be <location code>
-        model:"MZ-ILT3T8B",  // checked
-        volume: 3840, 
-        manufacturer: "Samsung", // checked
-        type: "SSD",
-        interface: "SATA",
-        serialNumber: "S5G0NN0X114511", // checked
-        versionFW: "GXA5",
-        locationIndicatorActive: true,
-      },
     ]
   },
   getters: {
@@ -129,21 +22,103 @@ const RemoteDisksStore = {
     rearDisks: (state) => state.rearDisks,
   },
   mutations: {
-    setFrontDisksIndicatorActive: (state, data) => {
-      state.frontDisks[data.index].locationIndicatorActive = !data.currentStatus
-    },
-    setRearDisksIndicatorActive: (state, data) => {
-      state.rearDisks[data.index].locationIndicatorActive = !data.currentStatus
+    setDisks: (state, data) => {
+      // typeDisk = 'frontDisks' | 'rearDisks'
+      const result = data.data
+        .filter(i => i.Present)
+        .map(i => {
+          i.Locate = getLocate(i.Locate);
+          i.CurrentDriveState = getCurrentDriveState(i.CurrentDriveState);
+          return i
+        })
+      state[data.typeDisk] = result;
     },
   },
   actions: {
-    changeIdentifyLedStateFrontDiscs({ commit }, data){
-      commit('setFrontDisksIndicatorActive', {currentStatus: data.currentStatus, index:data.index})
+    async getFrontDisks({commit}){
+      const gropePath = '/xyz/openbmc_project/inventory/system/board/HDDBP12';
+      const itemPath = '/Disk';
+      const count = 12;
+      const additionPath = '/attr/';
+      const frontPaths = Array(count)
+        .fill()
+        .map((_,index) => gropePath + itemPath + index + additionPath);
+
+      let data = [];
+      const frontPromise = frontPaths.map((path, index) => {
+        return api.get(path)
+          .then((resp) => {
+            const result = resp.data.data;
+            result.order = index;
+            data.push(resp.data.data)
+          })
+          .catch((e) => console.error(e.message) )
+        }
+      );
+      return Promise.allSettled(frontPromise).then( res => {
+        commit('setDisks', {data, typeDisk: 'frontDisks'});
+      });
     },
-    changeIdentifyLedStateRearDiscs({ commit }, data){
-      commit('setRearDisksIndicatorActive', {currentStatus: data.currentStatus, index:data.index})
+    async getRearDisks({commit}){
+      const gropePath = '/xyz/openbmc_project/inventory/system/board/HDDBP2';
+      const itemPath = '/Disk';
+      const count = 2;
+      const additionPath = '/attr/';
+      const rearPaths = Array(count)
+        .fill()
+        .map((_,index) => gropePath + itemPath + index + additionPath);
+
+      let data = [];
+      const rearPromise = rearPaths.map((path, index) => {
+        return api.get(path)
+          .then((resp) => {
+            const result = resp.data.data;
+            result.order = index;
+            console.log(result);
+            
+            data.push(resp.data.data)
+          })
+          .catch((e) => console.error(e.message) )
+        }
+      );
+      return Promise.allSettled(rearPromise).then( res => {
+        commit('setDisks', {data, typeDisk: 'rearDisks'});
+      });
     },
+    
   },
 };
 
 export default RemoteDisksStore;
+
+function getCurrentDriveState(value){
+  const result = {};
+  result.text = value;
+  result.value = getHealth(value);
+  return result;
+};
+function getHealth(value){
+  const ok = 'ok';
+  const warning = 'rebuild';
+  const critical = 'fail';
+
+  value = value.toLowerCase();
+
+  switch (true) {
+    case value === critical:
+      return 'Critical';
+    case value === warning:
+      return 'Warning';
+    case value === ok:
+      return 'OK';
+    default:
+      return 'Absent';
+  }
+};
+function getLocate(value){
+  if(value){
+    return true;
+  }else{
+    return false;
+  };
+};
