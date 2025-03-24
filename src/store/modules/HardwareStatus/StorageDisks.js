@@ -10,7 +10,7 @@ const RemoteDisksStore = {
       //   DriveProtocol: "None", // "SATA" | "NVMe" | "None"     // this info should display type (picture)
       //   Locate: 0, // bool                                    // this is state of regulation of thumb
       //   Present: false,  // bool,                              // this 
-      //   order: 0, // number
+      //   DriveNumber: 1, // number
       // },
 
     ],
@@ -26,11 +26,11 @@ const RemoteDisksStore = {
       // typeDisk = 'frontDisks' | 'rearDisks'
       const result = data.data
         .filter(i => i.Present)
-        .map(i => {
+        .map((i, index) => {
           i.Locate = getLocate(i.Locate);
           i.CurrentDriveState = getCurrentDriveState(i.CurrentDriveState);
           return i
-        })
+        });
       state[data.typeDisk] = result;
     },
   },
@@ -43,19 +43,22 @@ const RemoteDisksStore = {
       const frontPaths = Array(count)
         .fill()
         .map((_,index) => gropePath + itemPath + index + additionPath);
-
       let data = [];
       const frontPromise = frontPaths.map((path, index) => {
         return api.get(path)
           .then((resp) => {
-            const result = resp.data.data;
-            result.order = index;
-            data.push(resp.data.data)
+            const result = JSON.parse(JSON.stringify(resp.data.data));
+            result.DriveProtocol = changeTestingValue(result.DriveProtocol, index, 'NVNe'); // ! this is testing function, you must delete it for production virsion
+            result.additionData = getTestingData(result.DriveProtocol, 'NVNe'); // ! this is testing function, you must delete it for production virsion
+            
+            data.push(result);
           })
           .catch((e) => console.error(e.message) )
         }
       );
+      
       return Promise.allSettled(frontPromise).then( res => {
+        // console.log(data); // * my log for development mode!!! delete it later
         commit('setDisks', {data, typeDisk: 'frontDisks'});
       });
     },
@@ -72,11 +75,11 @@ const RemoteDisksStore = {
       const rearPromise = rearPaths.map((path, index) => {
         return api.get(path)
           .then((resp) => {
-            const result = resp.data.data;
-            result.order = index;
-            console.log(result);
-            
-            data.push(resp.data.data)
+            const result = JSON.parse(JSON.stringify(resp.data.data));
+            result.Present = true; // ! this is testing function, you must delete it for production virsion
+            result.DriveProtocol = changeTestingValue(result.DriveProtocol, index, 'NVNe'); // ! this is testing function, you must delete it for production virsion
+            result.additionData = getTestingData(result.DriveProtocol, 'NVNe'); // ! this is testing function, you must delete it for production virsion
+            data.push(result)
           })
           .catch((e) => console.error(e.message) )
         }
@@ -122,3 +125,29 @@ function getLocate(value){
     return false;
   };
 };
+function changeTestingValue(value, index, text) {
+  if(index === 0 ) {
+    return text;
+  }
+  return value;
+}
+
+function getTestingRequest(){
+  const url = '/xyz/openbmc_project/inventory/system/nvme/NVMe_Samsung_PM9A3_1';
+  api.get(url)
+  .then(res => console.log(res))
+  .catch(e => console.error(e.message));
+}
+
+function getTestingData(DriveProtocol, matchData){
+  if(DriveProtocol === matchData){
+    return {
+      Manufacturer: "Sumsung",
+      Model: "PM9A3 1",
+      PartNumbber: "HELDFLDWDFH-00A07",
+      SerialNumber: "S234324skjfdskhj"
+    }
+  }else{
+    return null
+  }
+}

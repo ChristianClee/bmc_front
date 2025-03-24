@@ -29,6 +29,48 @@
       :empty-filtered-text="$t('global.table.emptySearchMessage')"
       @filtered="onFiltered"
     >
+      <!-- Expand button -->
+      <template  #cell(expandRow)="row">
+        <b-button
+          v-if="row.item.additionData"
+          variant="link"
+          data-test-id="hardwareStatus-button-expandProcessors"
+          :title="expandRowLabel"
+          class="btn-icon-only"
+          @click="toggleRowDetails(row)"
+        >
+          <icon-chevron /> 
+          <span class="sr-only">{{ expandRowLabel }}</span>
+        </b-button>
+      </template>
+
+      <!-- Expand row -->
+      <template #row-details="{ item }" >
+        <b-container fluid v-if="item.additionData">
+          <b-row>
+            <b-col class="mt-2" sm="6" xl="6">
+              <dl>
+                <!-- Manufacturer Number -->
+                <dt>{{ $t('pageInventory.table.manufacturer') }}:</dt>
+                <dd>{{ dataFormatter(item.additionData.Manufacturer) }}</dd>
+                <!-- Model -->
+                <dt>{{ $t('pageInventory.table.model') }}:</dt>
+                <dd>{{ dataFormatter(item.additionData.Model) }}</dd>
+              </dl>
+            </b-col>
+            <b-col class="mt-2" sm="6" xl="6">
+              <dl>
+                <!-- PartNumbber -->
+                <dt>{{ $t('pageInventory.table.partNumber') }}:</dt>
+                <dd>{{ dataFormatter(item.additionData.PartNumbber) }}</dd>
+                <!-- SerialNumber -->
+                <dt>{{ $t('pageInventory.table.serialNumber') }}:</dt>
+                <dd>{{ dataFormatter(item.additionData.SerialNumber) }}</dd>
+              </dl>
+            </b-col>
+          </b-row>
+        </b-container>
+      </template>
 
       <!-- Health -->
       <template #cell(CurrentDriveState)="{ value }">
@@ -89,7 +131,12 @@
       return{
         fields: [
           {
-            key: 'order',
+            key: 'expandRow',
+            label: '',
+            tdClass: 'table-row-expand',
+          },
+          {
+            key: 'DriveNumber',
             label: this.$t('pageInventory.table.diskSlot'),
             formatter: this.dataFormatter,
             sortable: true,
