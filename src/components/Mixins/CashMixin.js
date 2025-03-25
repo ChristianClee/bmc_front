@@ -3,13 +3,6 @@ const CashMixin = {
   components: {},
   methods: {
     async startMainFlow(args = null){
-      /*
-        list of paths
-        .dispatch('requestStore_1/getAllStartRequests_1')
-        .dispatch('requestStore_2/getAllStartRequests_2')
-        .dispatch('requestStore_3/getAllStartRequests_3')
-        .dispatch('requestStore_4/getAllStartRequests_4')
-      */
       await this.$store 
         .dispatch('requestStore_1/getAllStartRequests_1')
         .finally(() => {

@@ -41,7 +41,7 @@ import PaginationRequests from './modules/StartRequests/PaginationRequests';
 import LazyLoading from './modules/StartRequests/LazyLoading';
 import PciStore from './modules/HardwareStatus/PciStore';
 import RaidControllerStore from './modules/Operations/RaidControllerStore';
-import RemoteDisks from './modules/HardwareStatus/RemoteDisks';
+import StorageDisks from './modules/HardwareStatus/StorageDisks';
 
 // import WebSocketPlugin from './plugins/WebSocketPlugin';
 import DateTimeStore from './modules/Settings/DateTimeStore';
@@ -96,7 +96,7 @@ export default new Vuex.Store({
     pci: PciStore,
     lazyLoading: LazyLoading,
     raidController: RaidControllerStore,
-    remoteDisks: RemoteDisks,
+    storageDisks: StorageDisks,
   },
   // plugins: [WebSocketPlugin],
 });

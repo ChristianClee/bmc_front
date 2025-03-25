@@ -210,7 +210,6 @@ export default {
   created() {
     // Reset auth state to check if user is authenticated based
     // on available browser cookies
-    // console.log('hello world')
     this.$store.dispatch('authentication/resetStoreState');
     this.getSystemInfo();
   },
@@ -225,9 +224,6 @@ export default {
       this.$store.dispatch('global/getSystemInfo');
     },
     async refresh() {
-      // this.$emit('refresh');
-      console.log(this.isRefreshDisabled);
-      
       this.isRefreshDisabled = true
       this.startLoader();
       await this.startMainFlow();
