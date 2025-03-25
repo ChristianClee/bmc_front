@@ -46,19 +46,16 @@ const RemoteDisksStore = {
       let data = [];
       const frontPromise = frontPaths.map((path, index) => {
         return api.get(path)
-          .then((resp) => {
+          .then(async(resp) => {
             const result = JSON.parse(JSON.stringify(resp.data.data));
-            result.DriveProtocol = changeTestingValue(result.DriveProtocol, index, 'NVNe'); // ! this is testing function, you must delete it for production virsion
-            result.additionData = getTestingData(result.DriveProtocol, 'NVNe'); // ! this is testing function, you must delete it for production virsion
-            
+            result.additionData = await getTestingData(result.DriveProtocol, result.DriveNumber, 'NVNe');
             data.push(result);
           })
           .catch((e) => console.error(e.message) )
         }
       );
       
-      return Promise.allSettled(frontPromise).then( res => {
-        // console.log(data); // * my log for development mode!!! delete it later
+      return Promise.allSettled(frontPromise).then( _ => {
         commit('setDisks', {data, typeDisk: 'frontDisks'});
       });
     },
@@ -76,9 +73,7 @@ const RemoteDisksStore = {
         return api.get(path)
           .then((resp) => {
             const result = JSON.parse(JSON.stringify(resp.data.data));
-            result.Present = true; // ! this is testing function, you must delete it for production virsion
-            result.DriveProtocol = changeTestingValue(result.DriveProtocol, index, 'NVNe'); // ! this is testing function, you must delete it for production virsion
-            result.additionData = getTestingData(result.DriveProtocol, 'NVNe'); // ! this is testing function, you must delete it for production virsion
+            result.additionData = null;
             data.push(result)
           })
           .catch((e) => console.error(e.message) )
@@ -132,21 +127,32 @@ function changeTestingValue(value, index, text) {
   return value;
 }
 
-function getTestingRequest(){
-  const url = '/xyz/openbmc_project/inventory/system/nvme/NVMe_Samsung_PM9A3_1';
-  api.get(url)
-  .then(res => console.log(res))
-  .catch(e => console.error(e.message));
-}
-
-function getTestingData(DriveProtocol, matchData){
-  if(DriveProtocol === matchData){
+async function getTestingRequest(num){
+  const url = getUrl(num);
+  try
+  {
+    const data = await(await api.get(url)).data.data;
     return {
-      Manufacturer: "Sumsung",
-      Model: "PM9A3 1",
-      PartNumbber: "HELDFLDWDFH-00A07",
-      SerialNumber: "S234324skjfdskhj"
+      Manufacturer: data.Manufacturer,
+      Model: data.Model,
+      PartNumber: data.PartNumber,
+      SerialNumber: data.SerialNumber,
     }
+  }
+  catch(e)
+  {
+    console.error(e);
+    return null;
+  };
+  function getUrl(num){
+    num += 13;
+    return `/xyz/openbmc_project/inventory/system/nvme/NVMe_Samsung_PM9A3_1_on_${num}`;
+  };
+};
+
+async function getTestingData(DriveProtocol, DriveNumber, matchData){
+  if(DriveProtocol === matchData){
+    return await getTestingRequest(DriveNumber);
   }else{
     return null
   }
