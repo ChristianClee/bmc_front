@@ -72,6 +72,11 @@
         </b-container>
       </template>
 
+      <!-- Locate -->
+      <template #cell(Locate)="{ value }">
+        <lamp-elem :status="value"/>
+      </template>
+
       <!-- Health -->
       <template #cell(CurrentDriveState)="{ value }">
         <status-icon :status="statusIcon(value.value)" />
@@ -99,10 +104,11 @@
   import TableRowExpandMixin, {
     expandRowLabel,
   } from '@/components/Mixins/TableRowExpandMixin';
+  import LampElem from '@/views/HardwareStatus/Inventory/LampElem.vue';
 
   export default {
     name: 'TableRearStorage',
-    components: { IconChevron, PageSection, StatusIcon, TableCellCount, Search },
+    components: { IconChevron, PageSection, StatusIcon, TableCellCount, Search, LampElem },
     mixins: [
       SearchFilterMixin,
       BVToastMixin,

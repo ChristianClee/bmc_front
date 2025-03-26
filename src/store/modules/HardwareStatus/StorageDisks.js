@@ -8,14 +8,18 @@ const RemoteDisksStore = {
       // {
       //   CurrentDriveState: {value: "Absent", text: 'Null'}, // "Ok" | "Fail" | "Rebuild"    // this info should display status (picture)
       //   DriveProtocol: "None", // "SATA" | "NVMe" | "None"     // this info should display type (picture)
-      //   Locate: 0, // bool                                    // this is state of regulation of thumb
+      //   Locate: false, // bool                                    // this is state of regulation of thumb
       //   Present: false,  // bool,                              // this 
       //   DriveNumber: 1, // number
+      //   additionData:{
+      //     Manufacturer: 'sumsung',
+      //     Model: 1121111,
+      //     PartNumber: 444444444444444,
+      //     SerialNumber: 12345,
+      //   }
       // },
-
     ],
-    rearDisks: [
-    ]
+    rearDisks: []
   },
   getters: {
     frontDisks: (state) => state.frontDisks,
@@ -30,6 +34,10 @@ const RemoteDisksStore = {
           i.Locate = getLocate(i.Locate);
           i.CurrentDriveState = getCurrentDriveState(i.CurrentDriveState);
           return i
+        })
+        .sort((two,one) => {
+          if(two.DriveProtocol > one.DriveProtocol) return 0;
+          return -1
         });
       state[data.typeDisk] = result;
     },
@@ -48,7 +56,7 @@ const RemoteDisksStore = {
         return api.get(path)
           .then(async(resp) => {
             const result = JSON.parse(JSON.stringify(resp.data.data));
-            result.additionData = await getTestingData(result.DriveProtocol, result.DriveNumber, 'NVNe');
+            result.additionData = await getTestingData(result.DriveProtocol, result.DriveNumber, 'NVMe');
             data.push(result);
           })
           .catch((e) => console.error(e.message) )
@@ -67,7 +75,6 @@ const RemoteDisksStore = {
       const rearPaths = Array(count)
         .fill()
         .map((_,index) => gropePath + itemPath + index + additionPath);
-
       let data = [];
       const rearPromise = rearPaths.map((path, index) => {
         return api.get(path)
