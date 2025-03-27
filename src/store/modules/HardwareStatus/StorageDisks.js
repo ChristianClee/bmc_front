@@ -36,7 +36,7 @@ const RemoteDisksStore = {
           return i
         })
         .sort((two,one) => {
-          if(two.DriveProtocol > one.DriveProtocol) return 0;
+          if(two.DriveNumber > one.DriveNumber) return 0;
           return -1
         });
       state[data.typeDisk] = result;
@@ -44,6 +44,17 @@ const RemoteDisksStore = {
   },
   actions: {
     async getFrontDisks({commit}){
+      const testPath = "/xyz/openbmc_project/inventory/system/nvme/";
+      let namesNVMe = [];
+      try{
+        namesNVMe = (await api.get(testPath)).data.data;
+      }catch(e){
+        console.error(e.massage)
+      };
+      namesNVMe = namesNVMe.map(path => path.split('/').slice(-1,).join(''));
+      
+
+
       const gropePath = '/xyz/openbmc_project/inventory/system/board/HDDBP12';
       const itemPath = '/Disk';
       const count = 12;
@@ -54,9 +65,9 @@ const RemoteDisksStore = {
       let data = [];
       const frontPromise = frontPaths.map((path, index) => {
         return api.get(path)
-          .then(async(resp) => {
+          .then( async(resp) => {
             const result = JSON.parse(JSON.stringify(resp.data.data));
-            result.additionData = await getTestingData(result.DriveProtocol, result.DriveNumber, 'NVMe');
+            result.additionData = await getTestingData(result.DriveProtocol, result.DriveNumber, namesNVMe, 'NVMe');
             data.push(result);
           })
           .catch((e) => console.error(e.message) )
@@ -134,8 +145,9 @@ function changeTestingValue(value, index, text) {
   return value;
 }
 
-async function getTestingRequest(num){
-  const url = getUrl(num);
+async function getTestingRequest(DriveNumber, namesNVMe){
+  const url = getUrl(DriveNumber, namesNVMe);
+  if(!url) return;
   try
   {
     const data = await(await api.get(url)).data.data;
@@ -151,15 +163,26 @@ async function getTestingRequest(num){
     console.error(e);
     return null;
   };
-  function getUrl(num){
-    num += 13;
-    return `/xyz/openbmc_project/inventory/system/nvme/NVMe_Samsung_PM9A3_1_on_${num}`;
+  function getUrl(DriveNumber, namesNVMe){
+    const difference = 13
+    const url = `/xyz/openbmc_project/inventory/system/nvme/`;
+    
+    const path = namesNVMe.filter(i => {
+      const ss = parseInt(i.split('_').slice(-1,).join(''));
+      return ss == DriveNumber + difference;
+    })[0];
+    console.log(path);
+    
+    if(path) {
+      return url + path;
+    }
+    return null;
   };
 };
 
-async function getTestingData(DriveProtocol, DriveNumber, matchData){
+async function getTestingData(DriveProtocol, DriveNumber, namesNVMe, matchData){
   if(DriveProtocol === matchData){
-    return await getTestingRequest(DriveNumber);
+    return await getTestingRequest(DriveNumber, namesNVMe);
   }else{
     return null
   }

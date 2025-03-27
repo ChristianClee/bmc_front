@@ -55,10 +55,10 @@
   }
   @keyframes blink{
     0%{
-      fill: rgb(118, 228, 114);
+      fill: rgb(114, 177, 228);
     }
     100%{
-      fill: rgb(18, 151, 13);
+      fill: rgb(23, 109, 180);
     }
   }
 </style>

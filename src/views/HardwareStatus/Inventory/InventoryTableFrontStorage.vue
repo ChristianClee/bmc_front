@@ -62,7 +62,7 @@
               <dl>
                 <!-- PartNumbber -->
                 <dt>{{ $t('pageInventory.table.partNumber') }}:</dt>
-                <dd>{{ dataFormatter(item.additionData.PartNumbber) }}</dd>
+                <dd>{{ dataFormatter(item.additionData.PartNumber) }}</dd>
                 <!-- SerialNumber -->
                 <dt>{{ $t('pageInventory.table.serialNumber') }}:</dt>
                 <dd>{{ dataFormatter(item.additionData.SerialNumber) }}</dd>
