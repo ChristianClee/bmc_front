@@ -59,15 +59,6 @@ const StartRequest_1 = {
       await dispatch('getProcessors');
       await dispatch('getPCIeDevices');
     },
-    // async getEntries({ commit }) {
-    //   const path = '/redfish/v1/Systems/system/LogServices/EventLog/Entries';
-    //   const setProperty = 'setEntries';
-    //   try {
-    //     await getRequest(setProperty, path, commit);
-    //   } catch {
-    //     (e) => errorMessage(e, path);
-    //   }
-    // },
     async getBios({ commit }) {
       const path = '/redfish/v1/Systems/system/Bios';
       const setProperty = 'setBios';

@@ -41,13 +41,6 @@ export default {
       return this.minTimeLoad * 2 * 1000;
     },
     async getStartMainFlow() {
-      /*
-        list of paths
-        this.$store.commit('startRequestGlobal/setTimeMainReq_1', result);
-        this.$store.commit('startRequestGlobal/setTimeRequest_2', result);
-        this.$store.commit('startRequestGlobal/setTimeRequest_3', result);
-        this.$store.commit('startRequestGlobal/setTimeRequest_4', result);
-      */
       const start = Date.now();
       let request_1;
       let request_2;

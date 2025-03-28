@@ -172,10 +172,10 @@
       };
     },
     created(){
-      this.$store.dispatch('storageDisks/getRearDisks')
-        .finally(()=>{
+      // this.$store.dispatch('storageDisks/getRearDisks')
+        // .finally(()=>{
           this.$root.$emit('hardware-status-rearStorageDisks-complete');
-        })
+        // })
     },
     beforeRouteLeave(to, from, next){},
   }

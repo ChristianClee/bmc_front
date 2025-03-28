@@ -18,6 +18,8 @@ const CashMixin = {
         .finally(() => {
           if(args?.three) args.three();
         })
+      await this.$store.dispatch('storageDisks/getFrontDisks');
+      await this.$store.dispatch('storageDisks/getRearDisks');
     },
     async startLazyLoad(){
       await this.$store

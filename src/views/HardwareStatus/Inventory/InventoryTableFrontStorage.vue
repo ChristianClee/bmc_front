@@ -173,10 +173,10 @@
       };
     },
     created(){
-      this.$store.dispatch('storageDisks/getFrontDisks')
-        .finally(()=>{
+      // this.$store.dispatch('storageDisks/getFrontDisks')
+        // .finally(()=>{
           this.$root.$emit('hardware-status-frontStorageDisks-complete');
-        })
+        // })
     },
     beforeRouteLeave(to, from, next){},
   }
