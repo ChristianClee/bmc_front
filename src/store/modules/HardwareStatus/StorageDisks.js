@@ -164,7 +164,7 @@ async function getTestingRequest(DriveNumber, namesNVMe){
     return null;
   };
   function getUrl(DriveNumber, namesNVMe){
-    const difference = 13
+    const difference = 14
     const url = `/xyz/openbmc_project/inventory/system/nvme/`;
     
     const path = namesNVMe.filter(i => {
