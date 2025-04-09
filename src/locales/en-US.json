@@ -501,7 +501,7 @@
       "ldapAuthentication": "LDAP authentication",
       "ldapCertificateValidUntil": "LDAP Certificate valid until",
       "manageSslCertificates": "Manage SSL certificates",
-      "secureLdapHelper": "A CA certificate and an LDAP certificate are required to enable secure LDAP",
+      "secureLdapHelper": "A CA certificate or an LDAP server certificate are required to enable secure LDAP",
       "secureLdapUsingSsl": "Secure LDAP using SSL",
       "serverUri": "Server URI",
       "serverUriTooltip": "Enabling Secure LDAP changes URI scheme to ldaps",
