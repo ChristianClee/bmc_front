@@ -8,20 +8,15 @@ const CashMixin = {
         .finally(() => {
           if(args?.one) args.one();
         })
-      await this.$store
-        .dispatch('requestStore_2/getAllStartRequests_2')
-        .finally(() => {
-          if(args?.two) args.two();
-        })
-      await this.$store
-        .dispatch('paginationRequests/getAllPaginationRequests')
-        .finally(() => {
-          if(args?.three) args.three();
-        })
-      await this.$store.dispatch('storageDisks/getFrontDisks');
-      await this.$store.dispatch('storageDisks/getRearDisks');
+      // await this.$store
+      //   .dispatch('requestStore_2/getAllStartRequests_2')
+      //   .finally(() => {
+      //     if(args?.two) args.two();
+      //   })
     },
     async startLazyLoad(){
+      await this.$store
+      .dispatch('requestStore_2/getAllStartRequests_2')
       await this.$store
         .dispatch('lazyLoading/getAllLazyRequests')
         .then(async () => {
