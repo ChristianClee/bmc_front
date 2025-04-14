@@ -498,7 +498,7 @@
       "ldapAuthentication": "Аутентификация LDAP",
       "ldapCertificateValidUntil": "Сертификат LDAP действителен до",
       "manageSslCertificates": "Управление SSL сертификатами",
-      "secureLdapHelper": "Сертификат CA и сертификат LDAP необходимы для включения защищённого LDAP",
+      "secureLdapHelper": "Сертификат CA или сертификат LDAP сервера необходимы для включения защищённого LDAP",
       "secureLdapUsingSsl": "Использовать SSL для подключения к LDAP",
       "serverUri": "URI сервера",
       "serverUriTooltip": "Включение защищённого LDAP изменяет схему URI на ldaps",

@@ -43,7 +43,7 @@
                     aria-describedby="enable-secure-help-block"
                     data-test-id="ldap-checkbox-secureLdapEnabled"
                     :disabled="
-                      !caCertificateExpiration || !ldapCertificateExpiration
+                      !caCertificateExpiration && !ldapCertificateExpiration
                     "
                     @change="$v.form.secureLdapEnabled.$touch()"
                   >

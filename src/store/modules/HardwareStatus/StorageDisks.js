@@ -55,8 +55,8 @@ const RemoteDisksStore = {
       
 
 
-      const gropePath = '/xyz/openbmc_project/inventory/system/board/HDDBP12';
-      const itemPath = '/Disk';
+      const gropePath = '/xyz/openbmc_project/inventory/system/board/Front_HDD_BP12';
+      const itemPath = '/disk';
       const count = 12;
       const additionPath = '/attr/';
       const frontPaths = Array(count)
@@ -79,8 +79,8 @@ const RemoteDisksStore = {
       });
     },
     async getRearDisks({commit}){
-      const gropePath = '/xyz/openbmc_project/inventory/system/board/HDDBP2';
-      const itemPath = '/Disk';
+      const gropePath = '/xyz/openbmc_project/inventory/system/board/Rear_HDD_BP2';
+      const itemPath = '/disk';
       const count = 2;
       const additionPath = '/attr/';
       const rearPaths = Array(count)
