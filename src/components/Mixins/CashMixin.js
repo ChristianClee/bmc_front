@@ -8,6 +8,8 @@ const CashMixin = {
         .finally(() => {
           if(args?.one) args.one();
         })
+     
+
       // await this.$store
       //   .dispatch('requestStore_2/getAllStartRequests_2')
       //   .finally(() => {
@@ -41,6 +43,10 @@ const CashMixin = {
         .finally(() => {
           this.$root.$emit('sensors-page-status-complete');
         });
+      await this.$store.dispatch('storageDisks/getFrontDisks');
+      await this.$store.dispatch('storageDisks/getRearDisks');
+      await this.$store
+        .dispatch('paginationRequests/getAllPaginationRequests')
     }
   },
 };
