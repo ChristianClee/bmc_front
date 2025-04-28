@@ -397,6 +397,10 @@
       "sectionTitle": "LED light control"
     },
     "table": {
+      "countDownloadedDevices": "Element's count",
+      "progressDownloading": "progress downloading",
+      "filter": "filter",
+      "showAll": "Show all",
       "assetTag": "Asset tag",
       "baseModuleType": "Base module type",
       "busWidthBits": "Bus width bits",
@@ -407,7 +411,9 @@
       "coreCount": "Core count",
       "count": "Count",
       "dataWidthBits": "Data width bits",
+      "busSpeed": "Bus speed",
       "deviceType": "Device tipe",
+      "deviceClass": "Device Class",
       "description": "Description",
       "diskSlot": "Disk slot #",
       "efficiencyPercent": "Efficiency percent",

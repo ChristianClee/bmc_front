@@ -8,13 +8,6 @@ const CashMixin = {
         .finally(() => {
           if(args?.one) args.one();
         })
-     
-
-      // await this.$store
-      //   .dispatch('requestStore_2/getAllStartRequests_2')
-      //   .finally(() => {
-      //     if(args?.two) args.two();
-      //   })
     },
     async startLazyLoad(){
       await this.$store
@@ -45,8 +38,7 @@ const CashMixin = {
         });
       await this.$store.dispatch('storageDisks/getFrontDisks');
       await this.$store.dispatch('storageDisks/getRearDisks');
-      await this.$store
-        .dispatch('paginationRequests/getAllPaginationRequests')
+      this.$store.dispatch('pci_v2/startDownloadPci')
     }
   },
 };

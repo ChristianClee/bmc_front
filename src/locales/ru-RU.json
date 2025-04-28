@@ -396,6 +396,10 @@
       "sectionTitle": "Управление LED"
     },
     "table": {
+      "countDownloadedDevices": "Колличество элементов",
+      "progressDownloading": "Загрузка",
+      "showAll": "Показать всё",
+      "filter": "фильтр",
       "assetTag": "Метка",
       "baseModuleType": "Тип базового модуля",
       "busWidthBits": "Ширина шины в битах",
@@ -405,8 +409,10 @@
       "connectTypesSupported": "Поддерживаемые типы подключений",
       "count": "Количество",
       "dataWidthBits": "Ширина шины данных в битах",
+      "busSpeed": "Скорость интерфейса",
       "description": "Описание",
       "deviceType": "Тип устройства",
+      "deviceClass": "Класс устройства",
       "diskSlot": "Слот диска №",
       "efficiencyPercent": "Процент эффективности",
       "enabled": "Включено",

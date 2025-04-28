@@ -171,7 +171,6 @@ async function getTestingRequest(DriveNumber, namesNVMe){
       const ss = parseInt(i.split('_').slice(-1,).join(''));
       return ss == DriveNumber + difference;
     })[0];
-    console.log(path);
     
     if(path) {
       return url + path;
