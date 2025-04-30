@@ -1,21 +1,50 @@
+<!--eslint-disable-->
 <template>
   <page-section :section-title="$t('pageInventory.pci')">
-    <div class="my-pagination mb-2">
-      <div
-        v-for="index in ipcPages"
-        :key="index"
-        :class="{
-          'my-page': true,
-          'my-current-page': isCurrent(index),
-          'my-page-blocked': isBusy,
-          'my-current-page-blocked': isBusy && isCurrent(index),
-        }"
-        @click="changePage(index)"
-      >
-        {{ index }}
+    <div class="downloading-info">
+      <div class="progressDownloading" v-if="!downloadParams.isDownload">
+         {{this.$t('pageInventory.table.progressDownloading') }} {{ downloadParams.progressPercentDownload }}%
+      </div>
+      <table-cell-count :filteredItemsCount="items.length" :totalNumberOfCells="countAlldevices"/>
+
+      <div class="filterDevice">
+        <label for="manufacturerFilter">{{this.$t('pageInventory.table.manufacturer')}} {{this.$t('pageInventory.table.filter')}}:</label>
+        <select 
+          id="manufacturerFilter"
+          :value="manufacturerFilter"
+          @change="($event) => testClick({manufacturer: $event.target.value})
+        ">
+          <option value="all">{{this.$t('pageInventory.table.showAll')}}</option>
+          <option v-for="(manufacturer) in filteredParams.manufacturer" :value="manufacturer">{{ manufacturer }}</option>
+        </select>
+      </div>
+      <div class="filterDevice">
+        <label for="deviceClassFilter">{{ this.$t('pageInventory.table.deviceClass') }} {{this.$t('pageInventory.table.filter')}}:</label>
+        <select
+          id="deviceClassFilter"
+          :value="deviceClassFilter"
+          @change="($event) => testClick({deviceClass: $event.target.value})"
+        >
+          <option value="all">{{this.$t('pageInventory.table.showAll')}}</option>
+          <option v-for="(deviceClass) in filteredParams.deviceClass" :value="deviceClass">{{ deviceClass }}</option>
+        </select>
+      </div>
+      <div class="filterDevice">
+        <label for="busSpeedFilter">{{ this.$t('pageInventory.table.busSpeed') }} {{this.$t('pageInventory.table.filter')}}:</label>
+        <select 
+          id="busSpeedFilter"
+          :value="busSpeedFilter"
+          @change="($event) => testClick({busSpeed: $event.target.value})"
+        >
+          <option value="all" > {{this.$t('pageInventory.table.showAll')}} </option>
+          <option v-for="(busSpeed) in filteredParams.busSpeed" :value="busSpeed" >{{ busSpeed }}</option>
+        </select>
       </div>
     </div>
     <b-table
+      class="table"
+      sticky-header
+      ref="table"
       sort-icon-left
       no-sort-reset
       hover
@@ -26,19 +55,6 @@
       :empty-text="$t('global.table.emptyMessage')"
       :busy="isBusy"
     >
-      <!-- Expand chevron icon -->
-      <template #cell(expandRow)="row">
-        <b-button
-          variant="link"
-          data-test-id="hardwareStatus-button-expandPci"
-          :title="expandRowLabel"
-          class="btn-icon-only"
-          @click="toggleRowDetails(row)"
-        >
-          <icon-chevron />
-          <span class="sr-only">{{ expandRowLabel }}</span>
-        </b-button>
-      </template>
     </b-table>
   </page-section>
 </template>
@@ -47,16 +63,17 @@
 /* eslint-disable */
 import PageSection from '@/components/Global/PageSection';
 import IconChevron from '@carbon/icons-vue/es/chevron--down/20';
-// import BVToastMixin from '@/components/Mixins/BVToastMixin';
 import TableRowExpandMixin, {
   expandRowLabel,
 } from '@/components/Mixins/TableRowExpandMixin';
 import DataFormatterMixin from '@/components/Mixins/DataFormatterMixin';
 import LoadingBarMixin from '@/components/Mixins/LoadingBarMixin';
 import JumpLinkMixin from '@/components/Mixins/JumpLinkMixin';
+import TableCellCount from '@/components/Global/TableCellCount.vue';
+
 
 export default {
-  components: { IconChevron, PageSection },
+  components: { IconChevron, PageSection, TableCellCount },
   mixins: [
     TableRowExpandMixin,
     DataFormatterMixin,
@@ -67,19 +84,8 @@ export default {
     return {
       isBusy: true,
       fields: [
-        // {
-        //   key: 'expandRow',
-        //   label: '',
-        //   tdClass: 'table-row-expand',
-        // },
         {
-          key: 'id',
-          label: this.$t('pageInventory.table.id'),
-          formatter: this.dataFormatter,
-          sortable: true,
-        },
-        {
-          key: 'name',
+          key: 'deviceName',
           label: this.$t('pageInventory.table.name'),
           formatter: this.dataFormatter,
           sortable: true,
@@ -91,83 +97,80 @@ export default {
           sortable: true,
         },
         {
-          key: 'deviceType',
-          label: this.$t('pageInventory.table.deviceType'),
+          key: 'deviceClass',
+          label: this.$t('pageInventory.table.deviceClass'),
+          formatter: this.dataFormatter,
+          sortable: true,
+        },
+        {
+          key: 'busSpeed',
+          label: this.$t('pageInventory.table.busSpeed'),
           formatter: this.dataFormatter,
           sortable: true,
         },
       ],
+      manufacturerFilter: this.$store.getters['pci_v2/filteredParams'].currentFilters.manufacturer,
+      deviceClassFilter: this.$store.getters['pci_v2/filteredParams'].currentFilters.deviceClass,
+      busSpeedFilter: this.$store.getters['pci_v2/filteredParams'].currentFilters.busSpeed,
       expandRowLabel: expandRowLabel,
     };
   },
+
   computed: {
-    ipcPages() {
-      return this.$store.getters['paginationRequests/pciCountPage'];
-    },
-    ipcs() {
-      return this.$store.getters['paginationRequests/pciInfo'];
-    },
     items() {
-      if (this.ipcs?.length) {
-        return this.ipcs;
-      } else {
-        return [];
-      }
+      return this.$store.getters['pci_v2/filteredDevices'];
     },
-    currentPage() {
-      return this.$store.getters['pci/currentPage'];
+    countAlldevices(){
+      return this.$store.getters['pci_v2/countAlldevices'];
+    },
+    filteredParams(){
+      return this.$store.getters['pci_v2/filteredParams'];
+    },
+    downloadParams(){
+      return this.$store.getters['pci_v2/downloadParams'];
     },
   },
   created() {
     this.$root.$emit('hardware-status-pci-complete');
     this.isBusy = false;
   },
-  methods: {
-    isCurrent(index) {
-      return this.currentPage === index;
+  mounted() {},
+  methods:{
+    testClick(filterOption){
+      const filter = 'Filter'
+      const prop = Object.keys(filterOption)[0] + filter;
+      this[prop] =  Object.values(filterOption)[0];
+      this.$store.dispatch('pci_v2/setCurrentFilters',filterOption)
     },
-    changePage(index) {
-      if (!this.isBusy) {
-        this.startLoader();
-        this.isBusy = true;
-        this.$store.commit('pci/setCurrentPage', index);
-        this.$store
-          .dispatch('paginationRequests/getPciInfo', index)
-          .finally(() => {
-            this.endLoader();
-            this.isBusy = false;
-          });
-      }
-    },
-  },
+  }
 };
 </script>
 
-<style scoped>
-.my-pagination {
-  display: flex;
+<style scoped lang="scss">
+.table{
+  max-height: 30rem;
+  overflow-y: auto;
 }
-.my-page {
-  border: 1px solid black;
-  width: 2rem;
-  height: 2rem;
-  margin-left: 0.1rem;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-weight: bold;
-  cursor: pointer;
+.progressDownloading{
+  color: blue;
 }
-.my-current-page {
-  background: rgb(64, 152, 253);
-  color: white;
+.downloading-info{
+  padding: 1rem;
+  & label{
+
+  }
+  & select{
+    padding: .2rem 0.5rem;
+    min-width: 20rem;
+    & option:first-child{
+      background-color: rgba(85, 132, 179, 0.388);
+    }
+  }
 }
-.my-page-blocked {
-  border: 1px solid gray;
-  color: gray;
-}
-.my-current-page-blocked {
-  background: rgb(136, 155, 177);
-  color: white;
+.filterDevice{
+
+  & label{
+    min-width: 18rem;
+  }
 }
 </style>

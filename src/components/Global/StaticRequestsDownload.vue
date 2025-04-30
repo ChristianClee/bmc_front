@@ -61,9 +61,6 @@ export default{
     timeFourthRequest() {
       return this.$store.getters['startRequestGlobal/timePodRequest_4'];
     },
-    // timePaginationReq() {
-    //   return this.$store.getters['startRequestGlobal/timePaginationReq'];
-    // },
     timeAllReq() {
       return this.$store.getters['startRequestGlobal/allTime'];
     },
