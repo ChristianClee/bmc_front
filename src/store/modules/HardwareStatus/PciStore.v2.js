@@ -60,14 +60,14 @@ class HandlerData{
   };
   static getMultiplyDevice(devicePci){
     const devices = [];
-    const devicesCount = this.#getCountOfDevices(devicePci);
+    const devicesCount = this.getCountOfDevices(devicePci);
     for(let i = 0; i < devicesCount; i ++ ){
       const device = this.getSingleDevice(devicePci, i);
       devices.push(device);
     }
     return devices;
   };
-  static #getCountOfDevices(devicePci){
+  static getCountOfDevices(devicePci){
     let count = 0;
     const reg = new RegExp(ServerSpaceName.preffics, "gi")
     Object.keys(devicePci).forEach(i => {
@@ -85,19 +85,19 @@ class HandlerData{
     device[deviceNameSpace.deviceClass] = devicePci[ServerSpaceName.getDeviceClass(num)] || "";
     device[deviceNameSpace.busSpeed] = devicePci[ServerSpaceName.busSpeed] || "";
 
-    device[deviceNameSpace.busSpeed] = this.#getHandleString(device[deviceNameSpace.busSpeed]);
+    device[deviceNameSpace.busSpeed] = this.getHandleString(device[deviceNameSpace.busSpeed]);
     return device;
   };
   static setFilterParamsSingle(filterParams, device){
-    const isNewManufacturer = this.#isNewFilter(
+    const isNewManufacturer = this.isNewFilter(
       filterParams[deviceNameSpace.manufacturer],
       device[deviceNameSpace.manufacturer]
     );
-    const isNewDeviceClass = this.#isNewFilter(
+    const isNewDeviceClass = this.isNewFilter(
       filterParams[deviceNameSpace.deviceClass],
       device[deviceNameSpace.deviceClass]
     );
-    const isNewBusSpeed = this.#isNewFilter(
+    const isNewBusSpeed = this.isNewFilter(
       filterParams[deviceNameSpace.busSpeed],
       device[deviceNameSpace.busSpeed]
     );
@@ -120,11 +120,11 @@ class HandlerData{
       this.setFilterParamsSingle(filterParams,device)
     };
   };
-  static #isNewFilter(list, item){
+  static isNewFilter(list, item){
     if (item === "") return false;
     return !list.includes(item);
   };
-  static #getHandleString(device){
+  static getHandleString(device){
     if(device){
       return device.split('.').slice(-1,).join('')
     }
@@ -153,21 +153,21 @@ class HandlerFilter{
     this.devices = devices;
     const filterValue = this.currentFilters[deviceNameSpace.manufacturer];
     const deviceKey = deviceNameSpace.manufacturer;
-    return this.#getFilter(filterValue, deviceKey);
+    return this.getFilter(filterValue, deviceKey);
   };
   static setDeviceClassFilter(devices){
     this.devices = devices;
     const filterValue = this.currentFilters[deviceNameSpace.deviceClass];
     const deviceKey = deviceNameSpace.deviceClass;
-    return this.#getFilter(filterValue, deviceKey);
+    return this.getFilter(filterValue, deviceKey);
   };
   static setBusSpeedFilter(devices){
     this.devices = devices;
     const filterValue = this.currentFilters[deviceNameSpace.busSpeed];
     const deviceKey = deviceNameSpace.busSpeed;
-    return this.#getFilter(filterValue, deviceKey);
+    return this.getFilter(filterValue, deviceKey);
   };
-  static #getFilter(filterValue, deviceKey){
+  static getFilter(filterValue, deviceKey){
     return this.devices.filter(device => {
       if(filterValue === 'all') return true;
       return device[deviceKey] === filterValue;
