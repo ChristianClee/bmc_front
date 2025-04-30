@@ -13,17 +13,6 @@ const CashMixin = {
       await this.$store
       .dispatch('requestStore_2/getAllStartRequests_2')
       await this.$store
-        .dispatch('lazyLoading/getAllLazyRequests')
-        .then(async () => {
-          await this.$store.dispatch('eventLog/getStartEventLogData');
-          await this.$store.dispatch('postCodeLogs/getPostCodesLogData');
-        })
-        .finally(() => {
-          this.$root.$emit('event-code-status-complete');
-          this.$root.$emit('post-code-status-complete');
-        });
-
-      await this.$store
         .dispatch('requestStore_3/getAllStartRequests_3');
         
       await this.$store
@@ -36,13 +25,24 @@ const CashMixin = {
         .finally(() => {
           this.$root.$emit('sensors-page-status-complete');
         });
+
       await this.$store.dispatch('chassis/getStartChassisInfo');
       await this.$store.dispatch('memory/getStartDimms');
       await this.$store.dispatch('powerSupply/getStartAllPowerSupplies');
       await this.$store.dispatch('processors/getStartProcessorsInfo')
       await this.$store.dispatch('storageDisks/getFrontDisks');
       await this.$store.dispatch('storageDisks/getRearDisks');
-      this.$store.dispatch('pci_v2/startDownloadPci')
+      await this.$store.dispatch('pci_v2/startDownloadPci');
+      await this.$store
+      .dispatch('lazyLoading/getAllLazyRequests')
+      .then(async () => {
+        await this.$store.dispatch('eventLog/getStartEventLogData');
+        await this.$store.dispatch('postCodeLogs/getPostCodesLogData');
+      })
+      .finally(() => {
+        this.$root.$emit('event-code-status-complete');
+        this.$root.$emit('post-code-status-complete');
+      });
     }
   },
 };

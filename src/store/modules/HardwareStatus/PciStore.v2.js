@@ -172,7 +172,20 @@ class HandlerFilter{
       if(filterValue === 'all') return true;
       return device[deviceKey] === filterValue;
     })
-  }
+  };
+  static isCorrectDevice(device){
+    if(device[deviceNameSpace.deviceName]) return true;
+    return false;
+  };
+  static getFilteredDevices(devices){
+    const filteredDevices = [];
+    for(let device of devices){
+      if(this.isCorrectDevice(device)){
+        filteredDevices.push(device);
+      } 
+    };
+    return filteredDevices;
+  };
 }
 
 
@@ -214,11 +227,13 @@ const PciStore_v2 = {
     setPciDevice: (state, data) => {
       
       if( HandlerData.isMultiply(data) ){
-        const devices = HandlerData.getMultiplyDevice(data);
+        let devices = HandlerData.getMultiplyDevice(data);
+        devices = HandlerFilter.getFilteredDevices(devices);
         state.devices = [...state.devices, ...devices];
         HandlerData.setFilterParamsMultiple(state.filterParams, devices);
       }else{
         const device = HandlerData.getSingleDevice(data);
+        if(!HandlerFilter.isCorrectDevice(device)) return;
         state.devices = [...state.devices, device];
         HandlerData.setFilterParamsSingle(state.filterParams, device);
       };
