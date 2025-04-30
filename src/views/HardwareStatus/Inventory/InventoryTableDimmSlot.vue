@@ -226,10 +226,10 @@ export default {
     },
   },
   created() {
-    this.$store.dispatch('memory/getStartDimms').finally(() => {
+    // this.$store.dispatch('memory/getStartDimms').finally(() => {
       // Emit initial data fetch complete to parent component
       this.$root.$emit('hardware-status-dimm-slot-complete');
-    });
+    // });
   },
   methods: {
     sortCompare(a, b, key) {

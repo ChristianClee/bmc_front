@@ -36,6 +36,10 @@ const CashMixin = {
         .finally(() => {
           this.$root.$emit('sensors-page-status-complete');
         });
+      await this.$store.dispatch('chassis/getStartChassisInfo');
+      await this.$store.dispatch('memory/getStartDimms');
+      await this.$store.dispatch('powerSupply/getStartAllPowerSupplies');
+      await this.$store.dispatch('processors/getStartProcessorsInfo')
       await this.$store.dispatch('storageDisks/getFrontDisks');
       await this.$store.dispatch('storageDisks/getRearDisks');
       this.$store.dispatch('pci_v2/startDownloadPci')

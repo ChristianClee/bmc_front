@@ -5,9 +5,7 @@
       <div class="progressDownloading" v-if="!downloadParams.isDownload">
          {{this.$t('pageInventory.table.progressDownloading') }} {{ downloadParams.progressPercentDownload }}%
       </div>
-      <div class="progressDownloading">
-        {{this.$t('pageInventory.table.countDownloadedDevices') }}: {{ items.length }}
-      </div>
+      <table-cell-count :filteredItemsCount="items.length" :totalNumberOfCells="countAlldevices"/>
 
       <div class="filterDevice">
         <label for="manufacturerFilter">{{this.$t('pageInventory.table.manufacturer')}} {{this.$t('pageInventory.table.filter')}}:</label>
@@ -71,10 +69,11 @@ import TableRowExpandMixin, {
 import DataFormatterMixin from '@/components/Mixins/DataFormatterMixin';
 import LoadingBarMixin from '@/components/Mixins/LoadingBarMixin';
 import JumpLinkMixin from '@/components/Mixins/JumpLinkMixin';
+import TableCellCount from '@/components/Global/TableCellCount.vue';
 
 
 export default {
-  components: { IconChevron, PageSection },
+  components: { IconChevron, PageSection, TableCellCount },
   mixins: [
     TableRowExpandMixin,
     DataFormatterMixin,
@@ -120,6 +119,9 @@ export default {
   computed: {
     items() {
       return this.$store.getters['pci_v2/filteredDevices'];
+    },
+    countAlldevices(){
+      return this.$store.getters['pci_v2/countAlldevices'];
     },
     filteredParams(){
       return this.$store.getters['pci_v2/filteredParams'];

@@ -221,10 +221,10 @@ export default {
     },
   },
   created() {
-    this.$store.dispatch('processors/getStartProcessorsInfo').finally(() => {
-      // Emit initial data fetch complete to parent component
-      this.$root.$emit('hardware-status-processors-complete');
-    });
+    // this.$store.dispatch('processors/getStartProcessorsInfo').finally(() => {
+    // Emit initial data fetch complete to parent component
+    this.$root.$emit('hardware-status-processors-complete');
+    // });
   },
   methods: {
     onFiltered(filteredItems) {

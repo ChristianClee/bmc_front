@@ -199,7 +199,7 @@ const PciStore_v2 = {
     // filteredDevices: [/* device */],
   },
   getters: {
-    devices: (state) => state.devices,
+    countAlldevices: (state) => state.devices.length,
     downloadParams: (state) => state.downloadParams,
     filteredParams: (state) => state.filterParams,
     filteredDevices: (state) => {

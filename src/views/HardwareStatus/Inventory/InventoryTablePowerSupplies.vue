@@ -186,10 +186,10 @@ export default {
     },
   },
   created() {
-    this.$store.dispatch('powerSupply/getStartAllPowerSupplies').finally(() => {
-      // Emit initial data fetch complete to parent component
-      this.$root.$emit('hardware-status-power-supplies-complete');
-    });
+    // this.$store.dispatch('powerSupply/getStartAllPowerSupplies').finally(() => {
+    // Emit initial data fetch complete to parent component
+    this.$root.$emit('hardware-status-power-supplies-complete');
+    // });
   },
   methods: {
     sortCompare(a, b, key) {
