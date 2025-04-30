@@ -39,7 +39,6 @@ import StartRequestStore_4 from './modules/StartRequests/StartRequests_4';
 import StartRequestGlobal from './modules/StartRequests/startRequestGlobal';
 import PaginationRequests from './modules/StartRequests/PaginationRequests';
 import LazyLoading from './modules/StartRequests/LazyLoading';
-import PciStore from './modules/HardwareStatus/PciStore';
 import PciStore_v2 from './modules/HardwareStatus/PciStore.v2';
 import RaidControllerStore from './modules/Operations/RaidControllerStore';
 import StorageDisks from './modules/HardwareStatus/StorageDisks';
@@ -94,7 +93,6 @@ export default new Vuex.Store({
     requestStore_4: StartRequestStore_4,
     paginationRequests: PaginationRequests,
     startRequestGlobal: StartRequestGlobal,
-    pci: PciStore,
     pci_v2: PciStore_v2,
     lazyLoading: LazyLoading,
     raidController: RaidControllerStore,
