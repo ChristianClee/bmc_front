@@ -37,7 +37,7 @@
           @change="($event) => testClick({busSpeed: $event.target.value})"
         >
           <option value="all" > {{this.$t('pageInventory.table.showAll')}} </option>
-          <option v-for="(busSpeed) in filteredParams.busSpeed" :value="busSpeed" >{{ busSpeed }}</option>
+          <option v-for="(busSpeed) in filteredParams.busSpeed" :value="busSpeed">{{ busSpeed }}</option>
         </select>
       </div>
     </div>
@@ -54,7 +54,62 @@
       show-empty
       :empty-text="$t('global.table.emptyMessage')"
       :busy="isBusy"
+      :tbody-tr-class="rowClass"
     >
+    <!-- Expand chevron icon -->
+      <template #cell(expandRow)="row">
+        <b-button
+          variant="link"
+          data-test-id="hardwareStatus-button-expandSystem"
+          :title="expandRowLabel"
+          class="btn-icon-only"
+          @click="toggleRowDetails(row)"
+        >
+          <icon-chevron />
+          <span class="sr-only">{{ expandRowLabel }}</span>
+        </b-button>
+      </template>
+      
+      <template #row-details="{ item }">
+        <b-container fluid>
+          <b-row>
+            <b-col class="mt-1" sm="6">
+              <dl>    
+                <dt>{{$t('pageInventory.table.classCode')}}:</dt>
+                <dd>{{ dataFormatter(item.classCode) }}</dd>
+
+                <dt>{{$t('pageInventory.table.deviceId')}}:</dt>
+                <dd>{{ dataFormatter(item.deviceId) }}</dd>
+
+                <dt>{{$t('pageInventory.table.vendorId')}}:</dt>
+                <dd>{{ dataFormatter(item.vendorId) }}</dd>
+
+                <dt>{{$t('pageInventory.table.rootDevice')}}:</dt>
+                <br v-if="item.rootDevice != 'root'">
+                <dd>{{ dataFormatter(item.rootDevice) }}</dd>
+              </dl>
+            </b-col>
+            <b-col class="mt-1" sm="6">
+
+              <dl class="ml-4">
+                <dt>{{$t('pageInventory.table.BDF')}}:</dt>
+                <dd>{{ dataFormatter(item.BDF) }}</dd>
+
+                <dt>{{$t('pageInventory.table.revisionId')}}:</dt>
+                <dd>{{ dataFormatter(item.revisionId)}}</dd>
+
+                <dt>{{$t('pageInventory.table.subSystemId')}}:</dt>
+                <dd>{{ dataFormatter(item.subSustemId)}}</dd>
+
+                <dt>{{$t('pageInventory.table.subSystemId')}}:</dt>
+                <dd>{{ dataFormatter(item.subSystemVendorId) }}</dd>
+              </dl>
+
+            </b-col>
+          </b-row>
+        </b-container>
+      </template>
+
     </b-table>
   </page-section>
 </template>
@@ -84,6 +139,11 @@ export default {
     return {
       isBusy: true,
       fields: [
+        {
+          key: 'expandRow',
+          label: '',
+          tdClass: 'table-row-expand',
+        },
         {
           key: 'deviceName',
           label: this.$t('pageInventory.table.name'),
@@ -142,6 +202,10 @@ export default {
       this[prop] =  Object.values(filterOption)[0];
       this.$store.dispatch('pci_v2/setCurrentFilters',filterOption)
     },
+    rowClass(item, type) {
+        if (!item || type !== 'row') return
+        if (item.rootDevice === 'root') return 'table-success'
+      }
   }
 };
 </script>
@@ -157,7 +221,6 @@ export default {
 .downloading-info{
   padding: 1rem;
   & label{
-
   }
   & select{
     padding: .2rem 0.5rem;
@@ -173,4 +236,12 @@ export default {
     min-width: 18rem;
   }
 }
+// .table-successs{
+//   background-color: red;
+// }
+dl{
+
+}
+
+
 </style>
