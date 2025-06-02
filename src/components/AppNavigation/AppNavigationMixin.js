@@ -96,11 +96,11 @@ const AppNavigationMixin = {
               label: this.$t('appNavigation.serverPowerOperations'),
               route: '/operations/server-power-operations',
             },
-            {
-              id: 'virtual-media',
-              label: this.$t('appNavigation.virtualMedia'),
-              route: '/operations/virtual-media',
-            },
+            // {
+            //   id: 'virtual-media',
+            //   label: this.$t('appNavigation.virtualMedia'),
+            //   route: '/operations/virtual-media',
+            // },
             {
               id: 'raid-controller',
               label: this.$t('appNavigation.raidController'),

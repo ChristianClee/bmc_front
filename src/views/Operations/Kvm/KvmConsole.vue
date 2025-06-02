@@ -1,3 +1,4 @@
+<!--eslint-disable-->
 <template>
   <div :class="marginClass">
     <div ref="toolbar" class="kvm-toolbar">
@@ -54,11 +55,13 @@
         @ok="onModalOk"
       />
     </div>
+    <div>FPS: {{ speedFps }}</div>
     <div id="terminal-kvm" ref="panel" :class="terminalClass"></div>
   </div>
 </template>
 
 <script>
+/*eslint-disable*/
 import Axios from 'axios';
 import RFB from '@novnc/novnc/core/rfb';
 import StatusIcon from '@/components/Global/StatusIcon';
@@ -69,6 +72,8 @@ import IconStop from '@carbon/icons-vue/es/stop/20';
 import { throttle } from 'lodash';
 import ModalStartVideoRecording from './ModalStartVideoRecording';
 import BVToastMixin from '@/components/Mixins/BVToastMixin';
+import { isNumber } from 'lodash';
+
 
 const Connecting = 0;
 const Connected = 1;
@@ -100,12 +105,15 @@ export default {
       status: Connecting,
       convasRef: null,
       resizeKvmWindow: null,
+      counterFrameTimer: null,
       timer: '',
-      url: `https://${window.location.host}/kvm/download/video/`,
+      url: `https://${ process.env.NODE_ENV === 'production'? window.location.host : 'bmc.brb.lan'}/kvm/download/video/`,
       downloadVideoInProgress: false,
       isVideoRecordStarted: false,
       modalStartVideoRecording: null,
       autoDownload: true,
+      countFps: 0,
+      speedFps: 0,
     };
   },
   computed: {
@@ -139,6 +147,7 @@ export default {
     window.removeEventListener('resize', this.resizeKvmWindow);
     this.closeTerminal();
     this.cancelAutoUpdate();
+    this.closeCounterFrameTimer()
   },
   methods: {
     sendCtrlAltDel() {
@@ -150,9 +159,10 @@ export default {
     },
     openTerminal() {
       const token = this.$store.getters['authentication/token'];
+      const host = process.env.NODE_ENV === 'production'? window.location.host : 'bmc.brb.lan'
       this.rfb = new RFB(
         this.$refs.panel,
-        `wss://${window.location.host}/kvm/0`,
+        `wss://${host}/kvm/0`,
         { wsProtocols: [token] }
       );
 
@@ -160,6 +170,10 @@ export default {
       this.rfb.clipViewport = true;
       const that = this;
 
+      this.counterFps();
+      this.startCounterFrameTimer();
+      
+    
       this.resizeKvmWindow = throttle(() => {
         setTimeout(that.setWidthToolbar, 0);
       }, 1000);
@@ -194,6 +208,7 @@ export default {
       );
     },
     forceFileDownload(response, video_file) {
+      
       const url = window.URL.createObjectURL(new Blob([response.data]));
       const link = document.createElement('a');
       link.href = url;
@@ -247,23 +262,14 @@ export default {
       }
     },
     fetchVideoList() {
-      //console.log('fetchVideoList ' + this.downloadVideoInProgress);
       if (!this.downloadVideoInProgress) {
         this.downloadVideoInProgress = true;
 
         this.$store.dispatch('kvmConsole/getVideoFiles').finally(() => {
           const t = this.videoFiles;
-          //console.info(t);
-          //console.log('t.length=', t.length);
           if (t.length > 0) {
             const video_file = t[0]['file'];
-            //console.log(video_file);
-            //console.log('start download');
-
-            //this.downloadWithVueResource(video_file);
             this.downloadWithAxios(video_file);
-
-            //console.log('stop download');
           }
         });
 
@@ -299,7 +305,7 @@ export default {
     onModalOk({ colorQuality, timeOfPart, FPS, autoDownload }) {
       //console.log('colorQuality=', colorQuality);
       //console.log('timeOfPart=', timeOfPart);
-      //console.log('FPS=', FPS);
+      // console.log('FPS=', FPS);
       //console.log('autoDownload=', autoDownload);
 
       this.autoDownload = autoDownload;
@@ -319,6 +325,35 @@ export default {
           //console.log('start done');
         });
     },
+    startCounterFrameTimer(){
+      this.counterFrameTimer = setTimeout(()=>{
+        if(!this.counterFrameTimer && !this.rfb ) return;
+          this.speedFps = this.countFps
+          this.countFps = 0;
+          this.startCounterFrameTimer();
+        },1000)
+    },
+    counterFps(){
+      if(!this.rfb ) return;
+        const originalDrawImage = this.rfb._display.drawImage;
+        const componetThis = this
+        Object.defineProperty(this.rfb._display, 'drawImage', {
+          get(){
+            return (...args) => {
+              if(isNumber(componetThis.countFps)){
+                componetThis.countFps += 1
+              }
+              return originalDrawImage.apply(this, args);
+            }
+          }
+        });
+    },
+    
+    closeCounterFrameTimer(){
+      if(!this.counterFrameTimer) return;
+      clearTimeout(this.counterFrameTimer)
+    },
+
   },
 };
 </script>
