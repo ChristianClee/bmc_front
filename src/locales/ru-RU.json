@@ -396,6 +396,14 @@
       "sectionTitle": "Управление LED"
     },
     "table": {
+      "rootDevice": "Родительское устройство",
+      "classCode": "Класс устройства",
+      "deviceId": "Id устройства",
+      "vendorId": "Id поставщик",
+      "BDF": "BDF",
+      "revisionId": "Id ревизия",
+      "subSystemId": "Id подсистемы",
+      "subSystemVendorId": "Id подсистемы поставщика",
       "countDownloadedDevices": "Колличество элементов",
       "progressDownloading": "Загрузка",
       "showAll": "Показать всё",

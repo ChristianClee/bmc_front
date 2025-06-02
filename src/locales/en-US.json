@@ -397,6 +397,14 @@
       "sectionTitle": "LED light control"
     },
     "table": {
+      "rootDevice": "Root device",
+      "classCode": "Class code",
+      "deviceId": "Device Id",
+      "vendorId": "Vendor Id",
+      "BDF": "BDF",
+      "revisionId": "Revision Id",
+      "subSystemId": "Sub System Id",
+      "subSystemVendorId": "Sub System Vendor Id",
       "countDownloadedDevices": "Element's count",
       "progressDownloading": "progress downloading",
       "filter": "filter",

@@ -29,7 +29,7 @@ import SerialOverLan from '@/views/Operations/SerialOverLan';
 import SerialOverLanConsole from '@/views/Operations/SerialOverLan/SerialOverLanConsole';
 import ServerPowerOperations from '@/views/Operations/ServerPowerOperations';
 import Certificates from '@/views/SecurityAndAccess/Certificates';
-import VirtualMedia from '@/views/Operations/VirtualMedia';
+// import VirtualMedia from '@/views/Operations/VirtualMedia';
 import Power from '@/views/ResourceManagement/Power';
 import i18n from '@/i18n';
 import Preloading from '@/components/Global/Preloading.vue';
@@ -352,17 +352,17 @@ const routes = [
           },
         },
       },
-      {
-        path: '/operations/virtual-media',
-        name: 'virtual-media',
-        component: VirtualMedia,
-        meta: {
-          title: i18n.t('appPageTitle.virtualMedia'),
-          getTitle() {
-            return i18n.t('appPageTitle.virtualMedia');
-          },
-        },
-      },
+      // {
+      //   path: '/operations/virtual-media',
+      //   name: 'virtual-media',
+      //   component: VirtualMedia,
+      //   meta: {
+      //     title: i18n.t('appPageTitle.virtualMedia'),
+      //     getTitle() {
+      //       return i18n.t('appPageTitle.virtualMedia');
+      //     },
+      //   },
+      // },
       {
         path: '/operations/raid-controller',
         name: 'raid-controller',

@@ -58,7 +58,7 @@ const KvmConsoleStore = {
     },
     async stopVideoRecording({ dispatch }) {
       const loc = '/kvm/video/stop';
-      //console.log('loc=', loc);
+      // console.log('loc=', loc);
       return await api.post(loc).then(() => dispatch('getVideoFiles'));
     },
   },

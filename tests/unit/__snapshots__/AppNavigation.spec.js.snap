@@ -350,15 +350,6 @@ exports[`AppNavigation.vue should render correctly 1`] = `
                 </a>
                 <a
                   class="nav-link"
-                  data-test-id="nav-item-virtual-media"
-                  href="#/operations/virtual-media"
-                >
-                  
-                  appNavigation.virtualMedia
-                
-                </a>
-                <a
-                  class="nav-link"
                   data-test-id="nav-item-raid-controller"
                   href="#/operations/raid-controller"
                 >
@@ -1034,15 +1025,6 @@ exports[`AppNavigation.vue should render with nav-container open 1`] = `
                 >
                   
                   appNavigation.serverPowerOperations
-                
-                </a>
-                <a
-                  class="nav-link"
-                  data-test-id="nav-item-virtual-media"
-                  href="#/operations/virtual-media"
-                >
-                  
-                  appNavigation.virtualMedia
                 
                 </a>
                 <a

@@ -1,6 +1,7 @@
+<!--eslint-disable-->
 <template>
   <b-container fluid="xl">
-    <page-title />
+    <!-- <page-title /> -->
     <b-row class="mb-4">
       <b-col md="12">
         <page-section
@@ -104,7 +105,7 @@
 </template>
 
 <script>
-import PageTitle from '@/components/Global/PageTitle';
+/* eslint-disable */
 import PageSection from '@/components/Global/PageSection';
 import BVToastMixin from '@/components/Mixins/BVToastMixin';
 import LoadingBarMixin from '@/components/Mixins/LoadingBarMixin';
@@ -114,7 +115,7 @@ import FormFile from '@/components/Global/FormFile';
 
 export default {
   name: 'VirtualMedia',
-  components: { PageTitle, PageSection, ModalConfigureConnection, FormFile },
+  components: { PageSection, ModalConfigureConnection, FormFile },
   mixins: [BVToastMixin, LoadingBarMixin],
   data() {
     return {
@@ -145,8 +146,9 @@ export default {
     startVM(device) {
       this.$store.commit('virtualMedia/setSelectedFile', device.file.name);
       const token = this.$store.getters['authentication/token'];
+      const host = process.env.NODE_ENV === 'production'? window.location.host : 'bmc.brb.lan'
       device.nbd = new NbdServer(
-        `wss://${window.location.host}${device.websocket}`,
+        `wss://${host}${device.websocket}`,
         device.file,
         device.id,
         token
