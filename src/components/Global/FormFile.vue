@@ -8,6 +8,7 @@
         :state="state"
         plain
         @input="$emit('input', file)"
+        :accept="accept"
       >
       </b-form-file>
       <span
@@ -55,7 +56,11 @@ export default {
       type: Boolean,
       default: true,
     },
+    accept: {
+      type: String,
+      default: "*"
 
+    }
   },
   data() {
     return {

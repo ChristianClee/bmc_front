@@ -12,7 +12,7 @@
       </div>
       <div v-else class="loading">loading</div>
     </div>
-    <div class="column">
+    <!-- <div class="column">
       <div class="name">pagination requests</div>
       <div
         v-if="!timeFirstRequest || !timeSecondRequest || timePaginationReq"
@@ -21,7 +21,7 @@
         {{ timePaginationReq }}
       </div>
       <div v-else class="loading">loading</div>
-    </div>
+    </div> -->
     <!-- <div class="column">
       <div class="name">third requests</div>
       <div
@@ -65,15 +65,15 @@ export default{
     timeSecondRequest() {
       return this.$store.getters['startRequestGlobal/timePodRequest_2'];
     },
-    timeThirdRequest() {
-      return this.$store.getters['startRequestGlobal/timePodRequest_3'];
-    },
-    timeFourthRequest() {
-      return this.$store.getters['startRequestGlobal/timePodRequest_4'];
-    },
-    timePaginationReq() {
-      return this.$store.getters['startRequestGlobal/timePaginationReq'];
-    },
+    // timeThirdRequest() {
+    //   return this.$store.getters['startRequestGlobal/timePodRequest_3'];
+    // },
+    // timeFourthRequest() {
+    //   return this.$store.getters['startRequestGlobal/timePodRequest_4'];
+    // },
+    // timePaginationReq() {
+    //   return this.$store.getters['startRequestGlobal/timePaginationReq'];
+    // },
     timeAllReq() {
       return this.$store.getters['startRequestGlobal/allTime'];
     },

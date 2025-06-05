@@ -480,6 +480,8 @@
     "buttonCtrlAltDelete": "Послать Ctrl+Alt+Delete",
     "buttonVideoRecordStart": "Начать запись видео",
     "buttonVideoRecordStop": "Завершить запись видео",
+    "buttonClosePanel": "Закрыть панель",
+    "buttonOpenPanel": "Открыть панель",
     "modal": {
       "startVideoRecordingTitle": "Начать запись видео",
       "colorQuality": "Качество цветопередачи",

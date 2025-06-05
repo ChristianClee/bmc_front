@@ -3,8 +3,8 @@
   <b-container fluid="xl">
     <page-title />
     <div class="terminal-container">
-      <virtual-media />
-      <kvm-console :is-full-window="false" />
+      <virtual-media class="virtual-media"/>
+      <kvm-console :is-full-window="false" class="kvm-console" />
     </div>
   </b-container>
 </template>
@@ -24,5 +24,17 @@ export default {
 <style scoped>
 .terminal-container {
   width: 100%;
+  display: flex;
+}
+.virtual-media{
+  order: 2;
+}
+.kvm-console{
+  order: 1;
+}
+@media(max-width:1550px){
+  .terminal-container{
+    display: block;
+  }
 }
 </style>
