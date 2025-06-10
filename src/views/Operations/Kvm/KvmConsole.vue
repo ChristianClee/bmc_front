@@ -183,7 +183,7 @@ export default {
     sendCtrlAltDel() {
       this.rfb.sendCtrlAltDel();
     },
-    closeTerminal() {
+    disconnectTerminal() {
       this.rfb.disconnect();
       this.rfb = null;
     },
@@ -386,7 +386,7 @@ export default {
     closeTerminal(){
       if(!this.rfb) return
       window.removeEventListener('resize', this.resizeKvmWindow);
-      this.closeTerminal();
+      this.disconnectTerminal();
       this.cancelAutoUpdate();
       this.closeCounterFrameTimer();
     }

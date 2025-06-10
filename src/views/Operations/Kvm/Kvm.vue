@@ -30,11 +30,16 @@ export default {
   order: 2;
 }
 .kvm-console{
+  border: 2px solid black;
+  min-width: 820px;
   order: 1;
 }
 @media(max-width:1550px){
   .terminal-container{
     display: block;
+  }
+  .kvm-console{
+    min-width: auto;
   }
 }
 </style>
