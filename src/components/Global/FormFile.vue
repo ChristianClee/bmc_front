@@ -1,9 +1,9 @@
 <!--eslint-disable-->
 <template>
-  <div >
-    <label class="label">
+  <div class="form-container">
+    <label class="form-label">
       <b-form-file
-        v-model="file"
+        v-model="file" 
         :disabled="disabled"
         :state="state"
         plain
@@ -18,7 +18,7 @@
       </span>
       <slot name="invalid"></slot>
     </label>
-    <div v-if="file" class="clear-selected-file px-3 py-2 mt-2">
+    <div v-if="file" class="clear-selected-file px-3 ">
       {{ file ? file.name : '' }}
       <b-button
         variant="light"
@@ -44,9 +44,7 @@ export default {
   components: { BFormFile, IconClose },
   props: {
     title: {
-      // type: [undefined, String],
       default: undefined,
-      // default: 'hello hello',
     },
     disabled: {
       type: Boolean,
@@ -75,6 +73,9 @@ export default {
 </script>
 
 <style lang="scss" scoped>
+.form-container{
+  display: flex;
+}
 .form-control-file {
   opacity: 0;
   height: 0;
@@ -88,7 +89,6 @@ export default {
   position: relative;
   background: #3f3f3f;
   color: white;
-
   &-disabled {
     background: #cfcfcf;
     color: #646464
@@ -116,5 +116,8 @@ export default {
       box-shadow: inset 0 0 0 2px theme-color('primary');
     }
   }
+}
+.form-label{
+  margin-bottom: 0;
 }
 </style>

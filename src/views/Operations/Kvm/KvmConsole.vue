@@ -189,6 +189,7 @@ export default {
     },
     openTerminal() {
       if(this.rfb) return
+      document.getElementById('terminal-kvm').style = 'display:block' 
       const token = this.$store.getters['authentication/token'];
       const host = process.env.NODE_ENV === 'production'? window.location.host : 'bmc.brb.lan'
       this.rfb = new RFB(
@@ -389,6 +390,7 @@ export default {
       this.disconnectTerminal();
       this.cancelAutoUpdate();
       this.closeCounterFrameTimer();
+      document.getElementById('terminal-kvm').style = 'display:none'
     }
 
   },
