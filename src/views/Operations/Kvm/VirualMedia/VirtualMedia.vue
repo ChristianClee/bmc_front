@@ -1,56 +1,47 @@
 <!--eslint-disable-->
 <template>
-  <b-container fluid="xl">
-    <!-- <page-title /> -->
-    <b-row class="mb-4">
-      <b-col md="12">
-        <page-section
-          :section-title="$t('pageVirtualMedia.virtualMediaSubTitleFirst')"
+  <div>
+      <!-- <page-section -->
+       <h2 class="section-title">{{ $t('pageVirtualMedia.virtualMediaSubTitleFirst') }}</h2>
+        
+      <!-- > -->
+        <div v-for="(dev, $index) in proxyDevices" 
+          :key="$index"
         >
-          <b-row>
-            <b-col v-for="(dev, $index) in proxyDevices" :key="$index" md="6">
-              <b-form-group :label="dev.id" label-class="bold">
-                <form-file
-                  v-if="!dev.isActive"
-                  :id="concatId(dev.id)"
-                  v-model="dev.file"
-                  accept=".iso"
-                >
-                  <template #invalid>
-                    <b-form-invalid-feedback role="alert">
-                      {{ $t('global.form.required') }}
-                    </b-form-invalid-feedback>
-                  </template>
-                </form-file>
-              </b-form-group>
-              <b-button
-                  v-if="!dev.isActive"
-                  variant="primary"
-                  :disabled="!dev.file"
-                  @click="startVM(dev)"
-                >
-                  {{ $t('pageVirtualMedia.start') }}
-                </b-button>
-              <b-row>
-                <b-col>
-                  <b-button
-                    v-if="dev.isActive"
-                    variant="primary"
-                    :disabled="!dev.file"
-                    @click="stopVM(dev)"
-                  >
-                    {{ $t('pageVirtualMedia.stop') }}
-                  </b-button>
-                </b-col>
-                <b-col>
-                  {{ getSelectedFile() }}
-                </b-col>
-              </b-row>
-            </b-col>
-          </b-row>   
-        </page-section>
-      </b-col>
-    </b-row>
+          <div class="mb-2">{{ dev.id }}</div>
+          <div class="file_container">
+            <b-button
+              v-if="dev.isActive"
+              variant="primary"
+              :disabled="!dev.file"
+              @click="stopVM(dev)"
+            >
+              {{ $t('pageVirtualMedia.stop') }}
+            </b-button>
+            <b-button
+                v-if="!dev.isActive"
+                variant="primary"
+                :disabled="!dev.file"
+                @click="startVM(dev)"
+              >
+                {{ $t('pageVirtualMedia.start') }}
+            </b-button>
+            
+            <form-file
+              v-if="!dev.isActive"
+              :id="concatId(dev.id)"
+              v-model="dev.file"
+              accept=".iso"
+            >
+              <template #invalid>
+                <b-form-invalid-feedback role="alert">
+                  {{ $t('global.form.required') }}
+                </b-form-invalid-feedback>
+              </template>
+            </form-file>
+          </div>
+        </div>
+      <!-- </page-section> -->
     <b-row v-if="loadImageFromExternalServer" class="mb-4">
       <b-col md="12">
         <page-section
@@ -102,7 +93,7 @@
       :connection="modalConfigureConnection"
       @ok="saveConnection"
     />
-  </b-container>
+  </div>
 </template>
 
 <script>
@@ -235,3 +226,15 @@ export default {
   },
 };
 </script>
+<style>
+  .file_container{
+    display: flex;
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+  }
+  .section-title{
+    font-size: 1.8rem;
+    /* font-weight: normal; */
+    
+  }
+</style>
