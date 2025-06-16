@@ -483,6 +483,8 @@
     "buttonCtrlAltDelete": "Send Ctrl+Alt+Delete",
     "buttonVideoRecordStart": "Start video record",
     "buttonVideoRecordStop": "Stop video record",
+    "buttonClosePanel": "Close panel",
+    "buttonOpenPanel": "Open panel",
     "modal": {
       "startVideoRecordingTitle": "Start video record",
       "colorQuality": "Color quality",

@@ -14,6 +14,7 @@
                   v-if="!dev.isActive"
                   :id="concatId(dev.id)"
                   v-model="dev.file"
+                  accept=".iso"
                 >
                   <template #invalid>
                     <b-form-invalid-feedback role="alert">
@@ -23,13 +24,13 @@
                 </form-file>
               </b-form-group>
               <b-button
-                v-if="!dev.isActive"
-                variant="primary"
-                :disabled="!dev.file"
-                @click="startVM(dev)"
-              >
-                {{ $t('pageVirtualMedia.start') }}
-              </b-button>
+                  v-if="!dev.isActive"
+                  variant="primary"
+                  :disabled="!dev.file"
+                  @click="startVM(dev)"
+                >
+                  {{ $t('pageVirtualMedia.start') }}
+                </b-button>
               <b-row>
                 <b-col>
                   <b-button
@@ -46,7 +47,7 @@
                 </b-col>
               </b-row>
             </b-col>
-          </b-row>
+          </b-row>   
         </page-section>
       </b-col>
     </b-row>
@@ -112,6 +113,7 @@ import LoadingBarMixin from '@/components/Mixins/LoadingBarMixin';
 import ModalConfigureConnection from './ModalConfigureConnection';
 import NbdServer from '@/utilities/NBDServer';
 import FormFile from '@/components/Global/FormFile';
+
 
 export default {
   name: 'VirtualMedia',

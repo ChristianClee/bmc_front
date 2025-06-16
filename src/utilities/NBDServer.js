@@ -1,3 +1,5 @@
+/*eslint-disable*/
+
 /* handshake flags */
 const NBD_FLAG_FIXED_NEWSTYLE = 0x1;
 const NBD_FLAG_NO_ZEROES = 0x2;
@@ -29,6 +31,71 @@ const NBD_STATE_OPEN = 2;
 const NBD_STATE_WAIT_CFLAGS = 3;
 const NBD_STATE_WAIT_OPTION = 4;
 const NBD_STATE_TRANSMISSION = 5;
+
+
+
+
+class NBDServerCounter{
+  constructor(){
+    this.sendedBytesSpeed = null;
+    this.sendedChunkSpeed = null;
+    this._sendedBytes = 0;
+    this._sendedChunks = 0;
+    this._timeOutTimer = null;
+  }
+  
+  startCounter(){
+    this._timeOutTimer = setTimeout(()=>{
+      this._setSendedSpeed();
+      this._setSendedChunks();
+      this._setBytesAndChunksToZerro();
+
+      if(!this._timeOutTimer) return;
+      this.startCounter()
+    },1000)
+  }
+  _setSendedSpeed(){
+    const one_KByte = 1024;
+    const one_MByte = one_KByte * 1024;
+    let speedBytes
+    let bytesLabel
+    if(this._sendedBytes > one_MByte){
+      speedBytes = Math.round(this._sendedBytes / one_MByte);
+      bytesLabel = 'Mbytes/sec'
+    }else if(this._sendedBytes > one_KByte){
+      speedBytes = Math.round(this._sendedBytes / one_KByte);
+      bytesLabel = 'Kbytes/sec'
+    }else{
+      speedBytes = this._sendedBytes
+      bytesLabel = 'bytes/sec'
+    }
+
+    this.sendedBytesSpeed = {speedBytes, bytesLabel};
+  }
+  _setSendedChunks(){
+    const speedChunks = this._sendedChunks;
+    const chunksLabel = 'chunks/sec';
+    this.sendedChunkSpeed = {speedChunks, chunksLabel};
+  };
+  _setBytesAndChunksToZerro(){
+    this._sendedBytes = 0;
+    this._sendedChunks = 0;
+  };
+  stopCounter(){
+    if(!this._timeOutTimer) return
+    clearTimeout(this._timeOutTimer);
+    this._timeOutTimer = null;
+    
+    this._setBytesAndChunksToZerro();
+    this.sendedBytesSpeed = null;
+    this.sendedChunkSpeed = null;
+  };
+  setBytesAndChunks(bytes){
+    this._sendedBytes += bytes;
+    this._sendedChunks += 1;
+  };
+};
+export const instNBDServerCounter = new NBDServerCounter();
 
 export default class NBDServer {
   constructor(endpoint, file, id, token) {
@@ -67,6 +134,7 @@ export default class NBDServer {
       );
       console.log(JSON.stringify(ev));
       this.socketClosed(ev.code);
+      instNBDServerCounter.stopCounter();
     };
     /* websocket event handlers */
     this._on_ws_open = function () {
@@ -75,9 +143,10 @@ export default class NBDServer {
         flags: 0,
       };
       this._negotiate();
+      instNBDServerCounter.startCounter();
     };
     this._on_ws_message = function (ev) {
-      var data = ev.data;
+      var data = ev.data;      
       if (this.msgbuf == null) {
         this.msgbuf = data;
       } else {
@@ -266,6 +335,7 @@ export default class NBDServer {
         if (reader.readyState != FileReader.DONE) return;
         var resp = this._create_cmd_response(req, 0, reader.result);
         this.ws.send(resp);
+        instNBDServerCounter.setBytesAndChunks(resp.byteLength)
       }.bind(this);
 
       reader.onerror = function (ev) {

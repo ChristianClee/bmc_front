@@ -1,6 +1,37 @@
 <!--eslint-disable-->
 <template>
   <div :class="marginClass">
+    <div class="link-counter">
+      <b-button
+        v-if="speedFps"
+        size="sm"
+        @click="closeTerminal"
+        variant="light"
+      >
+        {{ $t('pageKvm.buttonClosePanel') }}
+      </b-button>
+      <b-button
+        v-else="speedFps"
+        size="sm"
+        @click="openTerminal"
+        variant="outline-primary"
+      >
+        {{ $t('pageKvm.buttonOpenPanel') }}
+      </b-button>
+      <div v-if="speedFps">FPS: <span>{{ speedFps }}</span></div>
+      <div v-if="countBytes.sendedBytesSpeed">
+        <span>
+          {{ countBytes.sendedBytesSpeed.speedBytes }}
+        </span>
+        {{ countBytes.sendedBytesSpeed.bytesLabel }}
+      </div>
+      <div v-if="countBytes.sendedChunkSpeed">
+        <span>
+          {{ countBytes.sendedChunkSpeed.speedChunks }}
+        </span>
+        {{ countBytes.sendedChunkSpeed.chunksLabel }}
+      </div>
+    </div>
     <div ref="toolbar" class="kvm-toolbar">
       <b-row class="d-flex">
         <b-col class="d-flex flex-column justify-content-end" cols="4">
@@ -55,7 +86,6 @@
         @ok="onModalOk"
       />
     </div>
-    <div>FPS: {{ speedFps }}</div>
     <div id="terminal-kvm" ref="panel" :class="terminalClass"></div>
   </div>
 </template>
@@ -73,6 +103,7 @@ import { throttle } from 'lodash';
 import ModalStartVideoRecording from './ModalStartVideoRecording';
 import BVToastMixin from '@/components/Mixins/BVToastMixin';
 import { isNumber } from 'lodash';
+import { instNBDServerCounter } from '@/utilities/NBDServer.js'
 
 
 const Connecting = 0;
@@ -113,7 +144,8 @@ export default {
       modalStartVideoRecording: null,
       autoDownload: true,
       countFps: 0,
-      speedFps: 0,
+      speedFps: null,
+      countBytes: instNBDServerCounter,
     };
   },
   computed: {
@@ -140,24 +172,23 @@ export default {
   created() {
     this.timer = setInterval(this.fetchVideoList, 10000);
   },
+
   mounted() {
     this.openTerminal();
   },
   beforeDestroy() {
-    window.removeEventListener('resize', this.resizeKvmWindow);
-    this.closeTerminal();
-    this.cancelAutoUpdate();
-    this.closeCounterFrameTimer()
+    this.closeTerminal()
   },
   methods: {
     sendCtrlAltDel() {
       this.rfb.sendCtrlAltDel();
     },
-    closeTerminal() {
+    disconnectTerminal() {
       this.rfb.disconnect();
       this.rfb = null;
     },
     openTerminal() {
+      if(this.rfb) return
       const token = this.$store.getters['authentication/token'];
       const host = process.env.NODE_ENV === 'production'? window.location.host : 'bmc.brb.lan'
       this.rfb = new RFB(
@@ -208,7 +239,6 @@ export default {
       );
     },
     forceFileDownload(response, video_file) {
-      
       const url = window.URL.createObjectURL(new Blob([response.data]));
       const link = document.createElement('a');
       link.href = url;
@@ -348,11 +378,18 @@ export default {
           }
         });
     },
-    
     closeCounterFrameTimer(){
       if(!this.counterFrameTimer) return;
       clearTimeout(this.counterFrameTimer)
+      this.speedFps = null
     },
+    closeTerminal(){
+      if(!this.rfb) return
+      window.removeEventListener('resize', this.resizeKvmWindow);
+      this.disconnectTerminal();
+      this.cancelAutoUpdate();
+      this.closeCounterFrameTimer();
+    }
 
   },
 };
@@ -371,5 +408,17 @@ export default {
 
 .margin-left-full-window {
   margin-left: 5px;
+}
+.link-counter{
+  display: flex;
+  gap: 0.5rem;
+
+  &>div{
+    min-width: 8rem;
+  }
+  & span{
+    color: green;
+    font-size: 1.3rem;
+  }
 }
 </style>
