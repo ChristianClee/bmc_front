@@ -359,7 +359,7 @@ export default {
     startCounterFrameTimer(){
       this.counterFrameTimer = setTimeout(()=>{
         if(!this.counterFrameTimer && !this.rfb ) return;
-          this.speedFps = this.countFps
+          this.speedFps = this.countFps.toString();
           this.countFps = 0;
           this.startCounterFrameTimer();
         },1000)
