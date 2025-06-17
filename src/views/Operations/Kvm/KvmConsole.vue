@@ -189,6 +189,7 @@ export default {
     },
     openTerminal() {
       if(this.rfb) return
+      document.getElementById('terminal-kvm').style = 'display:block' 
       const token = this.$store.getters['authentication/token'];
       const host = process.env.NODE_ENV === 'production'? window.location.host : 'bmc.brb.lan'
       this.rfb = new RFB(
@@ -358,7 +359,7 @@ export default {
     startCounterFrameTimer(){
       this.counterFrameTimer = setTimeout(()=>{
         if(!this.counterFrameTimer && !this.rfb ) return;
-          this.speedFps = this.countFps
+          this.speedFps = this.countFps.toString();
           this.countFps = 0;
           this.startCounterFrameTimer();
         },1000)
@@ -389,6 +390,7 @@ export default {
       this.disconnectTerminal();
       this.cancelAutoUpdate();
       this.closeCounterFrameTimer();
+      document.getElementById('terminal-kvm').style = 'display:none'
     }
 
   },

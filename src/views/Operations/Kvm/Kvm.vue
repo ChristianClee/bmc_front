@@ -2,8 +2,8 @@
 <template>
   <b-container fluid="xl">
     <page-title />
-    <virtual-media class="virtual-media"/>
     <kvm-console :is-full-window="false" class="kvm-console" />
+    <virtual-media class="virtual-media"/>
   </b-container>
 </template>
 
