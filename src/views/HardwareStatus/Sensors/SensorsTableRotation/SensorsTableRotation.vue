@@ -3,9 +3,7 @@
   <b-container fluid="xl">
     <!-- <h2>Table Rotation</h2> -->
     <page-section :section-title="$t('pageSensors.tables.tableRotation')">
-
-    <fans-controller :itemsFan="filteredSensors"/> 
-
+      <fans-controller :itemsFan="filteredSensors"/> 
       <b-row class="align-items-end">
         <b-col sm="6" md="5" xl="4">
           <search
@@ -229,7 +227,6 @@ export default {
     },
   },
   created() {
-    // this.$store.dispatch('sensors/getTestRotationSensors') // interactive/dinamic data
     const isDownloadedRotate = this.$store.getters['sensors/isDownloadedRotate'];
     if(isDownloadedRotate){
       this.$root.$emit('sensors-status-rotation-complete');

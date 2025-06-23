@@ -68,13 +68,23 @@ const SensorsStore = {
       commit('setRotationSensors', data);
       commit('setDownloadedRotate', true);
     },
-    async getTestRotationSensors({commit}){
+    async getTestRotationSensors({ commit, dispatch }){
       //  ! <fan's task> <testing function>, it takes fans's data immediately from backend server ( average time 3-5 sec)
-      const url = "/redfish/v1/Chassis/Zvezda_Pegas_2x24_Chassis/Thermal";
+      // const url = "/redfish/v1/Chassis/Zvezda_Pegas_2x24_Chassis/Thermal";
+      // const url = "/redfish/v1/Chassis/ICL_teamRAY_2122_2U_M_Chassis/Thermal";
+      const url = await dispatch('getInventoryPath');
+      
       const fans = (await api.get(url)).data.Fans
-        .map(fan => fanData(fan))
+        .map(fan => fanData(fan));
+
       commit('setRotationSensors', fans)
       commit('setDownloadedRotate', true);
+    },
+    async getInventoryPath({rootGetters}){
+      let inventoryPath = rootGetters['requestStore_1/chassis']
+      inventoryPath = inventoryPath?.Members.map(i=> i['@odata.id'])[1];
+      inventoryPath += '/Thermal'
+      return inventoryPath
     },
     async getManualStatus({commit, dispatch}){
       // todo, this function is needed for updating
@@ -181,7 +191,6 @@ const SensorsStore = {
         changedFans.push({url, value})
       })
 
-      
       try{
         commit('setManualStatus', null);
         await api.all(
@@ -247,6 +256,8 @@ function temperatureData(sensor) {
   };
 }
 function fanData(sensor) {
+  // console.log(sensor);
+  
   return {
     name: sensor.Name,
     status: getStatusFan(getStatus, sensor),
