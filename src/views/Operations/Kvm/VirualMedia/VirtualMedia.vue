@@ -113,10 +113,7 @@ export default {
   data() {
     return {
       modalConfigureConnection: null,
-      loadImageFromExternalServer:
-        process.env.VUE_APP_VIRTUAL_MEDIA_LIST_ENABLED === 'true'
-          ? true
-          : false,
+      loadImageFromExternalServer: true,
       fileName: this.$refs.formFile,
     };
   },
