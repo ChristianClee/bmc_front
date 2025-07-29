@@ -5,42 +5,46 @@
        <h2 class="section-title">{{ $t('pageVirtualMedia.virtualMediaSubTitleFirst') }}</h2>
         
       <!-- > -->
-        <div v-for="(dev, $index) in proxyDevices" 
-          :key="$index"
-        >
-          <div class="mb-2">{{ dev.id }}</div>
-          <div class="file_container">
-            <b-button
-              v-if="dev.isActive"
+      <div v-for="(dev, $index) in proxyDevices" 
+        :key="$index"
+      >
+        <div class="mb-2">{{ dev.id }}</div>
+        <div class="file_container">
+          <b-button
+            v-if="dev.isActive"
+            variant="primary"
+            :disabled="!dev.file"
+            @click="stopVM(dev)"
+          >
+            {{ $t('pageVirtualMedia.stop') }}
+          </b-button>
+          <b-button
+              v-if="!dev.isActive"
               variant="primary"
               :disabled="!dev.file"
-              @click="stopVM(dev)"
+              @click="startVM(dev)"
             >
-              {{ $t('pageVirtualMedia.stop') }}
-            </b-button>
-            <b-button
-                v-if="!dev.isActive"
-                variant="primary"
-                :disabled="!dev.file"
-                @click="startVM(dev)"
-              >
-                {{ $t('pageVirtualMedia.start') }}
-            </b-button>
-            
-            <form-file
-              v-if="!dev.isActive"
-              :id="concatId(dev.id)"
-              v-model="dev.file"
-              accept=".iso"
-            >
-              <template #invalid>
-                <b-form-invalid-feedback role="alert">
-                  {{ $t('global.form.required') }}
-                </b-form-invalid-feedback>
-              </template>
-            </form-file>
+              {{ $t('pageVirtualMedia.start') }}
+          </b-button>
+          
+          <form-file
+            v-if="!dev.isActive"
+            :id="concatId(dev.id)"
+            v-model="dev.file"
+            accept=".iso"
+          >
+            <template #invalid>
+              <b-form-invalid-feedback role="alert">
+                {{ $t('global.form.required') }}
+              </b-form-invalid-feedback>
+            </template>
+          </form-file>
+
+          <div v-if="dev.isActive" class="chosenFile">
+            {{ dev.file && 'name' in dev.file ? dev.file.name : '' }}
           </div>
         </div>
+      </div>
       <!-- </page-section> -->
     <b-row v-if="loadImageFromExternalServer" class="mb-4">
       <b-col md="12">
@@ -232,6 +236,9 @@ export default {
   .section-title{
     font-size: 1.8rem;
     /* font-weight: normal; */
-    
+  }
+  .chosenFile{
+    display: flex;
+    align-items: center;
   }
 </style>
