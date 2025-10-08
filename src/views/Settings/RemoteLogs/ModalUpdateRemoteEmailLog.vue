@@ -1,3 +1,4 @@
+<!--eslint-disable-->
 <template>
   <b-modal
     id="update-remote-email-log"
@@ -107,6 +108,27 @@
         </b-form-invalid-feedback>
       </b-form-group>
 
+      <!-- here -->
+       <b-form-group>
+          <b-form-checkbox
+            style="user-select: none;"
+            switch
+            size="lg"
+            v-model="authType"
+          > 
+            <span style="font-size: 14px;">
+              authentication
+            </span>
+            <span v-if="authType == 'login'">
+              on
+            </span>
+            <span v-else>
+              off
+            </span>
+
+          </b-form-checkbox>
+       </b-form-group>
+
       <b-form-group
         :label="$t('pageRemoteLogs.modal.userName')"
         label-for="userName"
@@ -116,7 +138,7 @@
           v-model="form.userName"
           type="text"
           :state="getValidationState($v.form.userName)"
-          @input="$v.form.userName.$touch()"
+          @input=" $v.form.userName.$touch()"
         />
         <b-form-invalid-feedback role="alert">
           <template v-if="!$v.form.userName.required">
@@ -197,10 +219,42 @@
 
 <script>
 //import { required, ipAddress, requiredIf } from 'vuelidate/lib/validators';
+/*eslint-disable*/
 import { required } from 'vuelidate/lib/validators';
 import VuelidateMixin from '@/components/Mixins/VuelidateMixin.js';
 import InputPasswordToggle from '@/components/Global/InputPasswordToggle';
-
+import { update } from 'lodash';
+const validForm = {
+  form:{
+    severity: {
+      required,
+    },
+    substr: {
+      required,
+    },
+    server: {
+      required,
+    },
+    serverPort: {
+      required,
+    },
+    connType: {
+      required,
+    },
+    userName: {
+      required,
+    },
+    userPass: {
+      required,
+    },
+    srcEmail: {
+      required,
+    },
+    destEmail: {
+      required,
+    },
+  }
+}
 export default {
   components: { InputPasswordToggle },
   mixins: [VuelidateMixin],
@@ -210,6 +264,16 @@ export default {
       default: null,
       validator: (prop) => {
         if (prop === null) return true;
+        // console.log('prop', prop)
+        // if(prop.authType === undefined){
+        //   const isUserName = Boolean(prop.userName);
+        //   const isUserPass = Boolean(prop.userPass);
+        //   if(isUserName && isUserPass){
+        //     this.authType = true
+        //   }else{
+        //     this.authType = false
+        //   }
+        // }
         return (
           Object.prototype.hasOwnProperty.call(prop, 'severity') &&
           Object.prototype.hasOwnProperty.call(prop, 'substr') &&
@@ -237,7 +301,29 @@ export default {
         srcEmail: null,
         destEmail: null,
       },
+      authType: true,
     };
+  },
+  watch:{
+    remoteEmailLog:{
+      handler(){
+        if(this.remoteEmailLog === null) return
+        console.log(this.remoteEmailLog.authType)
+        if(this.remoteEmailLog.authType === 'login'){
+          this.authType = true
+        }else if(this.remoteEmailLog.authType === 'off'){
+          this.authType = false
+        }else{
+          if(this.remoteEmailLog.userName && this.remoteEmailLog.userPass){
+            this.authType = true
+          }else{
+            this.authType = false
+          }
+        }
+        
+      },
+      immediate: true
+    }
   },
   computed: {
     severityOptions() {
@@ -252,37 +338,15 @@ export default {
     },
   },
   validations() {
-    return {
-      form: {
-        severity: {
-          required,
-        },
-        substr: {
-          required,
-        },
-        server: {
-          required,
-        },
-        serverPort: {
-          required,
-        },
-        connType: {
-          required,
-        },
-        userName: {
-          required,
-        },
-        userPass: {
-          required,
-        },
-        srcEmail: {
-          required,
-        },
-        destEmail: {
-          required,
-        },
-      },
-    };
+    if(this.authType){
+      return validForm
+    }else{
+      return {
+        form: {
+          ...validForm.form, userName: {}, userPass:{}
+        }
+      }
+    }
   },
   methods: {
     handleSubmit() {
@@ -306,6 +370,7 @@ export default {
         srcEmail: this.form.srcEmail,
         destEmail: this.form.destEmail,
         location: this.remoteEmailLog ? this.remoteEmailLog.location : null,
+        authType: this.authType? 'login' : 'off',
       });
       this.closeModal();
     },
