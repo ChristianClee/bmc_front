@@ -141,6 +141,7 @@
 </template>
 
 <script>
+/*eslint-disable*/
 import IconAdd from '@carbon/icons-vue/es/add--alt/20';
 import IconEdit from '@carbon/icons-vue/es/edit/20';
 import IconTrashcan from '@carbon/icons-vue/es/trash-can/20';
@@ -383,6 +384,10 @@ export default {
     this.$store
       .dispatch('remoteSNMPLogs/getRemoteSNMPLogs')
       .finally(() => this.endLoader());
+    this.endLoader()
+  },
+  mounted() {
+    this.$bvModal.show('update-remote-email-log'); // development
   },
   methods: {
     onTableRowAction(event, rowItem) {
@@ -521,101 +526,29 @@ export default {
         .catch(({ message }) => this.errorToast(message))
         .finally(() => this.endLoader());
     },
-    onEmailModalOk({
-      severity,
-      substr,
-      server,
-      serverPort,
-      connType,
-      userName,
-      userPass,
-      srcEmail,
-      destEmail,
-      location,
-    }) {
-      if (location) {
+    onEmailModalOk(args) {
+      if (args.location) {
         // Replace an existing remote log
-        this.updateRemoteEmailLog(
-          severity,
-          substr,
-          server,
-          serverPort,
-          connType,
-          userName,
-          userPass,
-          srcEmail,
-          destEmail,
-          location
-        );
+        this.updateRemoteEmailLog(args);
       } else {
         // Upload a new remote log
-        this.addNewRemoteEmailLog(
-          severity,
-          substr,
-          server,
-          serverPort,
-          connType,
-          userName,
-          userPass,
-          srcEmail,
-          destEmail
-        );
+        this.addNewRemoteEmailLog(args);
       }
     },
     addNewRemoteEmailLog(
-      severity,
-      substr,
-      server,
-      serverPort,
-      connType,
-      userName,
-      userPass,
-      srcEmail,
-      destEmail
+      adgs
     ) {
       this.startLoader();
       this.$store
-        .dispatch('remoteEmailLogs/addNewRemoteEmailLog', {
-          severity,
-          substr,
-          server,
-          serverPort,
-          connType,
-          userName,
-          userPass,
-          srcEmail,
-          destEmail,
-        })
+        .dispatch('remoteEmailLogs/addNewRemoteEmailLog', adgs)
         .then((success) => this.successToast(success))
         .catch(({ message }) => this.errorToast(message))
         .finally(() => this.endLoader());
     },
-    updateRemoteEmailLog(
-      severity,
-      substr,
-      server,
-      serverPort,
-      connType,
-      userName,
-      userPass,
-      srcEmail,
-      destEmail,
-      location
-    ) {
+    updateRemoteEmailLog(args) {
       this.startLoader();
       this.$store
-        .dispatch('remoteEmailLogs/updateRemoteEmailLog', {
-          severity,
-          substr,
-          server,
-          serverPort,
-          connType,
-          userName,
-          userPass,
-          srcEmail,
-          destEmail,
-          location,
-        })
+        .dispatch('remoteEmailLogs/updateRemoteEmailLog', args)
         .then((success) => this.successToast(success))
         .catch(({ message }) => this.errorToast(message))
         .finally(() => this.endLoader());

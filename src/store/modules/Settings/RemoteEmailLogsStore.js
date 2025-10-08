@@ -1,3 +1,4 @@
+/*eslint-disable*/
 import api from '@/store/api';
 import i18n from '@/i18n';
 
@@ -34,6 +35,7 @@ const RemoteEmailLogsStore = {
               UserPass,
               SrcEmail,
               DestEmail,
+              authType,
             } = data;
             return {
               id: Id,
@@ -48,6 +50,7 @@ const RemoteEmailLogsStore = {
               userPass: UserPass,
               srcEmail: SrcEmail,
               destEmail: DestEmail,
+              authType,
             };
           });
           commit('setRemoteEmailLogs', remoteEmailLogs);
@@ -68,8 +71,10 @@ const RemoteEmailLogsStore = {
         userPass,
         srcEmail,
         destEmail,
+        authType,
       }
     ) {
+      
       const data = {};
       data.Severity = severity;
       data.Substr = substr;
@@ -80,6 +85,7 @@ const RemoteEmailLogsStore = {
       data.UserPass = userPass;
       data.SrcEmail = srcEmail;
       data.DestEmail = destEmail;
+      data.authType = authType;
 
       return await api
         .patch(
@@ -113,8 +119,10 @@ const RemoteEmailLogsStore = {
         srcEmail,
         destEmail,
         location,
+        authType,
       }
     ) {
+      
       const data = {};
       data.Severity = severity;
       data.Substr = substr;
@@ -125,6 +133,7 @@ const RemoteEmailLogsStore = {
       data.UserPass = userPass;
       data.SrcEmail = srcEmail;
       data.DestEmail = destEmail;
+      data.authType = authType;
 
       return await api
         .patch(location, data)
