@@ -35,7 +35,7 @@ const RemoteEmailLogsStore = {
               UserPass,
               SrcEmail,
               DestEmail,
-              authType,
+              AuthType,
             } = data;
             return {
               id: Id,
@@ -50,7 +50,7 @@ const RemoteEmailLogsStore = {
               userPass: UserPass,
               srcEmail: SrcEmail,
               destEmail: DestEmail,
-              authType,
+              authType: AuthType,
             };
           });
           commit('setRemoteEmailLogs', remoteEmailLogs);
@@ -85,7 +85,7 @@ const RemoteEmailLogsStore = {
       data.UserPass = userPass;
       data.SrcEmail = srcEmail;
       data.DestEmail = destEmail;
-      data.authType = authType;
+      data.AuthType = authType;
 
       return await api
         .patch(
@@ -133,7 +133,7 @@ const RemoteEmailLogsStore = {
       data.UserPass = userPass;
       data.SrcEmail = srcEmail;
       data.DestEmail = destEmail;
-      data.authType = authType;
+      data.AuthType = authType;
 
       return await api
         .patch(location, data)
