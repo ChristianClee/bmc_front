@@ -387,7 +387,6 @@ export default {
     this.endLoader()
   },
   mounted() {
-    this.$bvModal.show('update-remote-email-log'); // development
   },
   methods: {
     onTableRowAction(event, rowItem) {
