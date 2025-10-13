@@ -117,13 +117,13 @@
             v-model="authType"
           > 
             <span style="font-size: 14px;">
-              authentication
+              {{$t('pageRemoteLogs.table.serverAuthProt')}}
             </span>
-            <span v-if="authType == 'login'">
-              on
+            <span v-if="authType">
+              {{$t('global.status.on')}}
             </span>
             <span v-else>
-              off
+              {{$t('global.status.off')}}
             </span>
 
           </b-form-checkbox>
@@ -264,16 +264,6 @@ export default {
       default: null,
       validator: (prop) => {
         if (prop === null) return true;
-        // console.log('prop', prop)
-        // if(prop.authType === undefined){
-        //   const isUserName = Boolean(prop.userName);
-        //   const isUserPass = Boolean(prop.userPass);
-        //   if(isUserName && isUserPass){
-        //     this.authType = true
-        //   }else{
-        //     this.authType = false
-        //   }
-        // }
         return (
           Object.prototype.hasOwnProperty.call(prop, 'severity') &&
           Object.prototype.hasOwnProperty.call(prop, 'substr') &&
