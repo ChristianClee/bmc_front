@@ -119,12 +119,12 @@
             <span style="font-size: 14px;">
               {{$t('pageRemoteLogs.table.serverAuthProt')}}
             </span>
-            <span v-if="authType">
+            <!-- <span v-if="authType">
               {{$t('global.status.on')}}
             </span>
             <span v-else>
               {{$t('global.status.off')}}
-            </span>
+            </span> -->
 
           </b-form-checkbox>
        </b-form-group>
