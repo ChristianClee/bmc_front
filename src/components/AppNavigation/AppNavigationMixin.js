@@ -101,11 +101,11 @@ const AppNavigationMixin = {
             //   label: this.$t('appNavigation.virtualMedia'),
             //   route: '/operations/virtual-media',
             // },
-            {
-              id: 'raid-controller',
-              label: this.$t('appNavigation.raidController'),
-              route: '/operations/raid-controller',
-            },
+            // {
+            //   id: 'raid-controller',
+            //   label: this.$t('appNavigation.raidController'),
+            //   route: '/operations/raid-controller',
+            // },
           ],
         },
         {
