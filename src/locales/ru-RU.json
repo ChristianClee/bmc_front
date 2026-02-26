@@ -390,6 +390,7 @@
     "rearStorage": "Задние диски",
     "frontStorage": "Фронтальные диски",
     "pci": "Устройства PCI Express",
+    "backlpaneConfig": "Настройка бэкплейна",
     "systemIndicator": {
       "powerStatus": "Состояние питания",
       "identifyLed": "Идентификационный LED системы",
@@ -473,6 +474,13 @@
     "toast": {
       "errorDisableIdentifyLed": "Ошибка выключения идентификационного LED.",
       "errorEnableIdentifyLed": "Ошибка включения идентификационного LED."
+    },
+    "modals": {
+      "backplane": {
+        "backplane": "Бэкплейн",
+        "MBconect": "подключен к материнской плате",
+        "RAIDconect": "подключен к RAID контроллеру"
+      }
     }
   },
   "pageKvm": {

@@ -348,15 +348,6 @@ exports[`AppNavigation.vue should render correctly 1`] = `
                   appNavigation.serverPowerOperations
                 
                 </a>
-                <a
-                  class="nav-link"
-                  data-test-id="nav-item-raid-controller"
-                  href="#/operations/raid-controller"
-                >
-                  
-                  appNavigation.raidController
-                
-                </a>
               </li>
             </ul>
           </transition-stub>
@@ -1025,15 +1016,6 @@ exports[`AppNavigation.vue should render with nav-container open 1`] = `
                 >
                   
                   appNavigation.serverPowerOperations
-                
-                </a>
-                <a
-                  class="nav-link"
-                  data-test-id="nav-item-raid-controller"
-                  href="#/operations/raid-controller"
-                >
-                  
-                  appNavigation.raidController
                 
                 </a>
               </li>

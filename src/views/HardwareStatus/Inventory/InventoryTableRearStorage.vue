@@ -1,18 +1,21 @@
 <!--eslint-disable-->
 <template>
   <page-section :section-title="$t('pageInventory.rearStorage')">
-    <b-row class="align-items-end">
+    <b-row class="align-items-end mb-2">
       <b-col sm="6" md="5" xl="4">
         <search
           @change-search="onChangeSearchInput"
           @clear-search="onClearSearchInput"
         />
       </b-col>
-      <b-col sm="6" md="3" xl="2">
+      <b-col  sm="6" md="3" xl="2">
         <table-cell-count
           :filtered-items-count="filteredRows"
           :total-number-of-cells="storageDisks.length"
         ></table-cell-count>
+      </b-col>
+      <b-col class="text-right">
+        <b-button squared variant="primary" @click="modalShow = !modalShow">{{ $t('pageInventory.backlpaneConfig') }}</b-button>
       </b-col>
     </b-row>
     <b-table
@@ -84,6 +87,19 @@
       </template>
 
     </b-table>
+
+    <b-modal 
+      v-model="modalShow"
+      :title="$t('pageInventory.modals.backplane.backplane')"
+      @ok="handleOk"
+      @hidden="resetModal"
+    >
+      <b-form-group   v-slot="{ ariaDescribedby }">
+        <b-form-radio v-model="backplaneConnect" :aria-describedby="ariaDescribedby" name="some-radios" :value="0">{{ $t('pageInventory.modals.backplane.MBconect') }}</b-form-radio>
+        <b-form-radio v-model="backplaneConnect" :aria-describedby="ariaDescribedby" name="some-radios" :value="2">{{ $t('pageInventory.modals.backplane.RAIDconect') }}</b-form-radio>
+      </b-form-group>
+
+    </b-modal>
   </page-section>
 
 </template>
@@ -99,12 +115,12 @@
   import IconChevron from '@carbon/icons-vue/es/chevron--down/20';
   import StatusIcon from '@/components/Global/StatusIcon';
   import TableSortMixin from '@/components/Mixins/TableSortMixin';
-  import BVToastMixin from '@/components/Mixins/BVToastMixin';
   import DataFormatterMixin from '@/components/Mixins/DataFormatterMixin';
   import TableRowExpandMixin, {
     expandRowLabel,
   } from '@/components/Mixins/TableRowExpandMixin';
   import LampElem from '@/views/HardwareStatus/Inventory/LampElem.vue';
+  import BVToastMixin from '@/components/Mixins/BVToastMixin';
   export default {
     name: 'TableFrontStorage',
     components: { IconChevron, PageSection, StatusIcon, TableCellCount, Search, LampElem},
@@ -124,16 +140,42 @@
       storageDisks() {
          return this.$store.getters['storageDisks/rearDisks'];
       },
+      backplaneConnectStored(){        
+        return this.$store.getters['storageDisks/backPlaneConnect']
+      }
     },
     methods:{
       onFiltered(filteredItems) {
         this.searchTotalFilteredRows = filteredItems.length;
       },
+      async handleOk(){
+        try{
+          await this.$store.dispatch('storageDisks/setBackPlaneConnect', this.backplaneConnect)
+        }
+        catch(e){
+          // this.errorToast(this.$t('global.toast.unAuthDescription'), {
+          //   title: this.$t('global.toast.unAuthTitle'),
+          // });
+        }
+        this.backplaneConnect = this.backplaneConnectStored
+      },
+      resetModal(){
+        this.backplaneConnect = this.backplaneConnectStored
+      }
     },
-    watch: {},
+    watch: {
+      backplaneConnectStored: {
+        handler(newVal) {
+          this.backplaneConnect = newVal
+        },
+      immediate: true
+    }
+    },
 
     data(){
       return{
+        modalShow:false,
+        backplaneConnect:null ,
         fields: [
           {
             key: 'expandRow',
@@ -172,11 +214,15 @@
       };
     },
     created(){
+      this.$store.dispatch('storageDisks/getBackPlaneConnect')
       // this.$store.dispatch('storageDisks/getRearDisks')
         // .finally(()=>{
           this.$root.$emit('hardware-status-rearStorageDisks-complete');
         // })
+        // console.log(this.backplaneConnect);
+        
     },
+
     beforeRouteLeave(to, from, next){},
   }
 </script>

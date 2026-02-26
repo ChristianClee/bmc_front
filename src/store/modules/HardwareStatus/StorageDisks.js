@@ -19,11 +19,13 @@ const RemoteDisksStore = {
       //   }
       // },
     ],
-    rearDisks: []
+    rearDisks: [],
+    backPlaneConnect: null,
   },
   getters: {
     frontDisks: (state) => state.frontDisks,
     rearDisks: (state) => state.rearDisks,
+    backPlaneConnect: (state) => state.backPlaneConnect,
   },
   mutations: {
     setDisks: (state, data) => {
@@ -41,6 +43,9 @@ const RemoteDisksStore = {
         });
       state[data.typeDisk] = result;
     },
+    setBackplaneConnect: (state, data) => {
+      state.backPlaneConnect = data
+    }
   },
   actions: {
     async getFrontDisks({commit}){
@@ -101,6 +106,27 @@ const RemoteDisksStore = {
         commit('setDisks', {data, typeDisk: 'rearDisks'});
       });
     },
+    async getBackPlaneConnect({commit}){
+      const path = "/xyz/openbmc_project/inventory/system/board/Rear_HDD_BP2/SGPIO_NUM_SHIFT"
+      try{
+        const result = await api.get(path)
+        commit('setBackplaneConnect', result.data );
+      }catch(e){
+        commit('setBackplaneConnect', null );
+        console.error(e)
+      }
+    },
+    async setBackPlaneConnect({ dispatch}, payload){
+      const path = "/xyz/openbmc_project/inventory/system/board/Rear_HDD_BP2/SGPIO_NUM_SHIFT"
+      try{
+        await api.put(path, { data: payload } )
+      }catch(e){
+        commit('setBackplaneConnect', null );
+        console.log(e)
+        throw e;
+      }   
+      await dispatch('getBackPlaneConnect')
+    }
     
   },
 };
