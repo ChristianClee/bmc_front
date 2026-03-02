@@ -959,6 +959,7 @@
     "subTitle": "SOL консоль перенаправляет вывод последовательного порта сервера в это окно."
   },
   "pageServerPowerOperations": {
+    "turnOnInfoServer": "Это действие запустит механизм включения сервера",
     "currentStatus": "Текущий статус",
     "serverBootSettings": "Настройки загрузки",
     "serverStatus": "Статус сервера",

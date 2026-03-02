@@ -20,9 +20,15 @@
         />
       </b-col>
     </b-row>
-    <sensors-table-voltage />
-    <sensors-table-temperature />
-    <sensors-table-rotation />
+    <b-card>
+      <sensors-table-voltage />
+    </b-card>
+    <b-card>
+      <sensors-table-temperature />
+    </b-card>
+    <b-card>
+      <sensors-table-rotation />
+    </b-card>
   </div>
 </template>
 <script>

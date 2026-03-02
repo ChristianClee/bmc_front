@@ -1,5 +1,6 @@
+<!-- eslint-disable -->
 <template>
-  <b-container fluid="xl">
+  <b-container >
     <page-title />
     <b-row>
       <b-col md="8" xl="6">
@@ -13,186 +14,190 @@
         </alert>
       </b-col>
     </b-row>
-    <page-section>
-      <b-row>
-        <b-col lg="3">
-          <dl>
-            <dt>{{ $t('pageDateTime.form.date') }}</dt>
-            <dd v-if="bmcTime">{{ bmcTime | formatDate }}</dd>
-            <dd v-else>--</dd>
-          </dl>
-        </b-col>
-        <b-col lg="3">
-          <dl>
-            <dt>{{ $t('pageDateTime.form.time.label') }}</dt>
-            <dd v-if="bmcTime">{{ bmcTime | formatTime }}</dd>
-            <dd v-else>--</dd>
-          </dl>
-        </b-col>
-      </b-row>
-    </page-section>
-    <page-section :section-title="$t('pageDateTime.configureSettings')">
-      <b-form novalidate @submit.prevent="submitForm">
-        <b-form-group
-          label="Configure date and time"
-          :disabled="loading"
-          label-sr-only
-        >
-          <b-form-radio
-            v-model="form.configurationSelected"
-            value="manual"
-            data-test-id="dateTime-radio-configureManual"
+
+      <b-card>
+        <b-row>
+          <b-col lg="3">
+            <dl>
+              <dt>{{ $t('pageDateTime.form.date') }}</dt>
+              <dd v-if="bmcTime">{{ bmcTime | formatDate }}</dd>
+              <dd v-else>--</dd>
+            </dl>
+          </b-col>
+          <b-col lg="3">
+            <dl>
+              <dt>{{ $t('pageDateTime.form.time.label') }}</dt>
+              <dd v-if="bmcTime">{{ bmcTime | formatTime }}</dd>
+              <dd v-else>--</dd>
+            </dl>
+          </b-col>
+        </b-row>
+      </b-card>
+
+      <page-section :section-title="$t('pageDateTime.configureSettings')">
+      </page-section>
+      <b-card>
+        <b-form novalidate @submit.prevent="submitForm">
+          <b-form-group
+            label="Configure date and time"
+            :disabled="loading"
+            label-sr-only
           >
-            {{ $t('pageDateTime.form.manual') }}
-          </b-form-radio>
-          <b-row class="mt-3 ml-3">
-            <b-col sm="6" lg="4" xl="3">
-              <b-form-group
-                :label="$t('pageDateTime.form.date')"
-                label-for="input-manual-date"
-              >
-                <b-form-text id="date-format-help">YYYY-MM-DD</b-form-text>
-                <b-input-group>
-                  <b-form-input
-                    id="input-manual-date"
-                    v-model="form.manual.date"
-                    :state="getValidationState($v.form.manual.date)"
-                    :disabled="ntpOptionSelected"
-                    data-test-id="dateTime-input-manualDate"
-                    class="form-control-with-button"
-                    @blur="$v.form.manual.date.$touch()"
-                  />
-                  <b-form-invalid-feedback role="alert">
-                    <div v-if="!$v.form.manual.date.pattern">
-                      {{ $t('global.form.invalidFormat') }}
-                    </div>
-                    <div v-if="!$v.form.manual.date.required">
-                      {{ $t('global.form.fieldRequired') }}
-                    </div>
-                  </b-form-invalid-feedback>
-                  <b-form-datepicker
-                    v-model="form.manual.date"
-                    class="btn-datepicker btn-icon-only"
-                    button-only
-                    right
-                    :hide-header="true"
-                    :locale="locale"
-                    :label-help="
-                      $t('global.calendar.useCursorKeysToNavigateCalendarDates')
-                    "
-                    :title="$t('global.calendar.selectDate')"
-                    :disabled="ntpOptionSelected"
-                    button-variant="link"
-                    aria-controls="input-manual-date"
-                  >
-                    <template #button-content>
-                      <icon-calendar />
-                      <span class="sr-only">
-                        {{ $t('global.calendar.selectDate') }}
-                      </span>
-                    </template>
-                  </b-form-datepicker>
-                </b-input-group>
-              </b-form-group>
-            </b-col>
-            <b-col sm="6" lg="4" xl="3">
-              <b-form-group
-                :label="$t('pageDateTime.form.time.timezone', { timezone })"
-                label-for="input-manual-time"
-              >
-                <b-form-text id="time-format-help">HH:MM</b-form-text>
-                <b-input-group>
-                  <b-form-input
-                    id="input-manual-time"
-                    v-model="form.manual.time"
-                    :state="getValidationState($v.form.manual.time)"
-                    :disabled="ntpOptionSelected"
-                    data-test-id="dateTime-input-manualTime"
-                    @blur="$v.form.manual.time.$touch()"
-                  />
-                  <b-form-invalid-feedback role="alert">
-                    <div v-if="!$v.form.manual.time.pattern">
-                      {{ $t('global.form.invalidFormat') }}
-                    </div>
-                    <div v-if="!$v.form.manual.time.required">
-                      {{ $t('global.form.fieldRequired') }}
-                    </div>
-                  </b-form-invalid-feedback>
-                </b-input-group>
-              </b-form-group>
-            </b-col>
-          </b-row>
-          <b-form-radio
-            v-model="form.configurationSelected"
-            value="ntp"
-            data-test-id="dateTime-radio-configureNTP"
-          >
-            NTP
-          </b-form-radio>
-          <b-row class="mt-3 ml-3">
-            <b-col sm="6" lg="4" xl="3">
-              <b-form-group
-                :label="$t('pageDateTime.form.ntpServers.server1')"
-                label-for="input-ntp-1"
-              >
-                <b-input-group>
-                  <b-form-input
-                    id="input-ntp-1"
-                    v-model="form.ntp.firstAddress"
-                    :state="getValidationState($v.form.ntp.firstAddress)"
-                    :disabled="manualOptionSelected"
-                    data-test-id="dateTime-input-ntpServer1"
-                    @blur="$v.form.ntp.firstAddress.$touch()"
-                  />
-                  <b-form-invalid-feedback role="alert">
-                    <div v-if="!$v.form.ntp.firstAddress.required">
-                      {{ $t('global.form.fieldRequired') }}
-                    </div>
-                  </b-form-invalid-feedback>
-                </b-input-group>
-              </b-form-group>
-            </b-col>
-            <b-col sm="6" lg="4" xl="3">
-              <b-form-group
-                :label="$t('pageDateTime.form.ntpServers.server2')"
-                label-for="input-ntp-2"
-              >
-                <b-input-group>
-                  <b-form-input
-                    id="input-ntp-2"
-                    v-model="form.ntp.secondAddress"
-                    :disabled="manualOptionSelected"
-                    data-test-id="dateTime-input-ntpServer2"
-                  />
-                </b-input-group>
-              </b-form-group>
-            </b-col>
-            <b-col sm="6" lg="4" xl="3">
-              <b-form-group
-                :label="$t('pageDateTime.form.ntpServers.server3')"
-                label-for="input-ntp-3"
-              >
-                <b-input-group>
-                  <b-form-input
-                    id="input-ntp-3"
-                    v-model="form.ntp.thirdAddress"
-                    :disabled="manualOptionSelected"
-                    data-test-id="dateTime-input-ntpServer3"
-                  />
-                </b-input-group>
-              </b-form-group>
-            </b-col>
-          </b-row>
-          <b-button
-            variant="primary"
-            type="submit"
-            data-test-id="dateTime-button-saveSettings"
-          >
-            {{ $t('global.action.saveSettings') }}
-          </b-button>
-        </b-form-group>
-      </b-form>
-    </page-section>
+            <b-form-radio
+              v-model="form.configurationSelected"
+              value="manual"
+              data-test-id="dateTime-radio-configureManual"
+            >
+              {{ $t('pageDateTime.form.manual') }}
+            </b-form-radio>
+            <b-row class="mt-3 ml-3">
+              <b-col sm="6" lg="4" xl="3">
+                <b-form-group
+                  :label="$t('pageDateTime.form.date')"
+                  label-for="input-manual-date"
+                >
+                  <b-form-text id="date-format-help">YYYY-MM-DD</b-form-text>
+                  <b-input-group>
+                    <b-form-input
+                      id="input-manual-date"
+                      v-model="form.manual.date"
+                      :state="getValidationState($v.form.manual.date)"
+                      :disabled="ntpOptionSelected"
+                      data-test-id="dateTime-input-manualDate"
+                      class="form-control-with-button"
+                      @blur="$v.form.manual.date.$touch()"
+                    />
+                    <b-form-invalid-feedback role="alert">
+                      <div v-if="!$v.form.manual.date.pattern">
+                        {{ $t('global.form.invalidFormat') }}
+                      </div>
+                      <div v-if="!$v.form.manual.date.required">
+                        {{ $t('global.form.fieldRequired') }}
+                      </div>
+                    </b-form-invalid-feedback>
+                    <b-form-datepicker
+                      v-model="form.manual.date"
+                      class="btn-datepicker btn-icon-only"
+                      button-only
+                      right
+                      :hide-header="true"
+                      :locale="locale"
+                      :label-help="
+                        $t('global.calendar.useCursorKeysToNavigateCalendarDates')
+                      "
+                      :title="$t('global.calendar.selectDate')"
+                      :disabled="ntpOptionSelected"
+                      button-variant="link"
+                      aria-controls="input-manual-date"
+                    >
+                      <template #button-content>
+                        <icon-calendar />
+                        <span class="sr-only">
+                          {{ $t('global.calendar.selectDate') }}
+                        </span>
+                      </template>
+                    </b-form-datepicker>
+                  </b-input-group>
+                </b-form-group>
+              </b-col>
+              <b-col sm="6" lg="4" xl="3">
+                <b-form-group
+                  :label="$t('pageDateTime.form.time.timezone', { timezone })"
+                  label-for="input-manual-time"
+                >
+                  <b-form-text id="time-format-help">HH:MM</b-form-text>
+                  <b-input-group>
+                    <b-form-input
+                      id="input-manual-time"
+                      v-model="form.manual.time"
+                      :state="getValidationState($v.form.manual.time)"
+                      :disabled="ntpOptionSelected"
+                      data-test-id="dateTime-input-manualTime"
+                      @blur="$v.form.manual.time.$touch()"
+                    />
+                    <b-form-invalid-feedback role="alert">
+                      <div v-if="!$v.form.manual.time.pattern">
+                        {{ $t('global.form.invalidFormat') }}
+                      </div>
+                      <div v-if="!$v.form.manual.time.required">
+                        {{ $t('global.form.fieldRequired') }}
+                      </div>
+                    </b-form-invalid-feedback>
+                  </b-input-group>
+                </b-form-group>
+              </b-col>
+            </b-row>
+            <b-form-radio
+              v-model="form.configurationSelected"
+              value="ntp"
+              data-test-id="dateTime-radio-configureNTP"
+            >
+              NTP
+            </b-form-radio>
+            <b-row class="mt-3 ml-3">
+              <b-col sm="6" lg="4" xl="3">
+                <b-form-group
+                  :label="$t('pageDateTime.form.ntpServers.server1')"
+                  label-for="input-ntp-1"
+                >
+                  <b-input-group>
+                    <b-form-input
+                      id="input-ntp-1"
+                      v-model="form.ntp.firstAddress"
+                      :state="getValidationState($v.form.ntp.firstAddress)"
+                      :disabled="manualOptionSelected"
+                      data-test-id="dateTime-input-ntpServer1"
+                      @blur="$v.form.ntp.firstAddress.$touch()"
+                    />
+                    <b-form-invalid-feedback role="alert">
+                      <div v-if="!$v.form.ntp.firstAddress.required">
+                        {{ $t('global.form.fieldRequired') }}
+                      </div>
+                    </b-form-invalid-feedback>
+                  </b-input-group>
+                </b-form-group>
+              </b-col>
+              <b-col sm="6" lg="4" xl="3">
+                <b-form-group
+                  :label="$t('pageDateTime.form.ntpServers.server2')"
+                  label-for="input-ntp-2"
+                >
+                  <b-input-group>
+                    <b-form-input
+                      id="input-ntp-2"
+                      v-model="form.ntp.secondAddress"
+                      :disabled="manualOptionSelected"
+                      data-test-id="dateTime-input-ntpServer2"
+                    />
+                  </b-input-group>
+                </b-form-group>
+              </b-col>
+              <b-col sm="6" lg="4" xl="3">
+                <b-form-group
+                  :label="$t('pageDateTime.form.ntpServers.server3')"
+                  label-for="input-ntp-3"
+                >
+                  <b-input-group>
+                    <b-form-input
+                      id="input-ntp-3"
+                      v-model="form.ntp.thirdAddress"
+                      :disabled="manualOptionSelected"
+                      data-test-id="dateTime-input-ntpServer3"
+                    />
+                  </b-input-group>
+                </b-form-group>
+              </b-col>
+            </b-row>
+            <b-button
+              variant="primary"
+              type="submit"
+              data-test-id="dateTime-button-saveSettings"
+            >
+              {{ $t('global.action.saveSettings') }}
+            </b-button>
+          </b-form-group>
+        </b-form>
+      </b-card>
   </b-container>
 </template>
 

@@ -2,7 +2,7 @@
   <b-container fluid="xl">
     <!-- <h2>Table Temperature</h2> -->
     <page-section :section-title="$t('pageSensors.tables.tableTemperature')">
-      <b-row class="align-items-end">
+      <b-row class="align-items-end mb-3">
         <b-col sm="6" md="5" xl="4">
           <search
             :placeholder="$t('pageSensors.searchForSensors')"

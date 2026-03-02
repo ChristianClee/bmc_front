@@ -1,10 +1,11 @@
 .alert {
     display: flex;
     padding: $spacer;
-    border-width: 0 0 0 3px;
+    border-width: 0 0 0 4px;
     color: gray("800");
     margin-bottom: $spacer;
-
+    box-shadow: 0 0 4px 4px rgb(117, 117, 117);
+    border-radius: 0.5rem;
     &.small {
       padding: $spacer / 2;
       font-size: 1rem;
@@ -45,8 +46,9 @@
     }
 
     &.alert-info {
-      border-left-color: theme-color("info");
-      background-color: theme-color-light("info");
+      border-left-color: var(--bgDetails);
+      background-color: rgb(231, 231, 231);
+      // background-color: red;
       fill: theme-color("info");
     }
 

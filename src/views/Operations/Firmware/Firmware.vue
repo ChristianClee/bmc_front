@@ -1,6 +1,6 @@
 <!--eslint-disable-->
 <template>
-  <b-container fluid="xl">
+  <b-container >
     <page-title />
     <alerts-server-power
       v-if="isServerPowerOffRequired"
@@ -8,30 +8,38 @@
     />
 
     <!-- Firmware cards -->
-    <b-row>
-      <b-col xl="10">
-        <!-- BMC Firmware -->
-        <bmc-cards :is-page-disabled="isPageDisabled" />
-
-        <!-- Host Firmware -->
-        <host-cards v-if="!isSingleFileUploadEnabled" />
-      </b-col>
-    </b-row>
-
-    <!-- Update firmware-->
-    <page-section
-      :section-title="$t('pageFirmware.sectionTitleUpdateFirmware')"
-    >
+    <!-- <b-card> -->
       <b-row>
-        <b-col sm="8" md="6" xl="4">
-          <!-- Update form -->
-          <form-update
-            :is-server-off="isServerOff"
-            :is-page-disabled="isPageDisabled"
-          />
+        <b-col xl="12"
+          class="mb-3"
+        >
+          <!-- BMC Firmware -->
+          <bmc-cards :is-page-disabled="isPageDisabled" />
+  
+          <!-- Host Firmware -->
+          <host-cards v-if="!isSingleFileUploadEnabled" />
         </b-col>
       </b-row>
-    </page-section>
+
+    <!-- </b-card> -->
+
+    <!-- Update firmware-->
+    <b-card>
+      <page-section
+        :section-title="$t('pageFirmware.sectionTitleUpdateFirmware')"
+      >
+        <b-row>
+          <b-col sm="8" md="6" xl="4">
+            <!-- Update form -->
+            <form-update
+              :is-server-off="isServerOff"
+              :is-page-disabled="isPageDisabled"
+            />
+          </b-col>
+        </b-row>
+      </page-section>
+    </b-card>
+
   </b-container>
 </template>
 

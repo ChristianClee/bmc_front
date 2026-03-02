@@ -36,3 +36,49 @@ $warning: $yellow;
 
 $loading-color: $primary;
 $navbar-color: $dark;
+
+.light-theme{
+  --bgBase: white;
+
+  --bgNav: #cccccc;
+  --colorNav: #3f3f3f;
+
+  --bgDetails: #618bee;
+
+  --bgLoadingBar:#2d60e5;
+
+  --bgCard: #f4f4f4;
+
+  --color_dt_legend_label: #3f3f3f;
+  --color_a: #2d60e5;
+  --color_a_hower: #224bb3;
+
+  --bgInvalidFeedback: rgb(255, 0, 0);
+
+  
+
+
+}
+
+.dark-theme{
+  --bgBase: rgb(141, 140, 140);
+
+  --bgNav: rgb(193, 130, 130);
+  --colorNav: #000000;
+
+  --bgDetails: rgb(238, 215, 83);
+
+  --bgLoadingBar:#804646;
+
+  --bgCard: #727070;
+
+  --color_dt_legend_label: rgb(218, 215, 215);
+  --color_a: rgb(141, 4, 4);
+  --color_a_hower: rgb(245, 241, 4);
+
+  --bgInvalidFeedback: rgb(100, 10, 10);
+
+ 
+
+  
+}

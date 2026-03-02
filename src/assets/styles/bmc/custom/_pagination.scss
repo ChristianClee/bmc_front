@@ -16,9 +16,26 @@
     justify-content: flex-end;
   }
   .page-item.active button {
-    color: theme-color("dark");
-    background-color: color("white");
+    color: black !important;
+    // background-color: color("white");
+    background-color: transparent;
     border-color: $border-color;
-    box-shadow: inset 0px -3px theme-color("primary");
+    box-shadow: inset 0px -3px var(--bgDetails);
+  }
+  & span{
+    color: black !important;
+    // &:hover{
+    //   background-color: red;
+    //   cursor: pointer;
+    // }
+  }
+  & li{
+    cursor: pointer;
+    &:hover{
+      background-color: var(--bgDetails);
+    }
+  }
+  & .page-link{
+    background-color: transparent !important;
   }
 }

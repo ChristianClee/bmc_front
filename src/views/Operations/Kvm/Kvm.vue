@@ -1,6 +1,6 @@
 <!--eslint-disable-->
 <template>
-  <b-container fluid="xl">
+  <b-container>
     <page-title />
     <kvm-console :is-full-window="false" class="kvm-console" />
     <virtual-media class="virtual-media"/>

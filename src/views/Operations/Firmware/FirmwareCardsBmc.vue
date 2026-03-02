@@ -1,3 +1,4 @@
+<!-- eslint-disable -->
 <template>
   <div>
     <page-section :section-title="sectionTitle">

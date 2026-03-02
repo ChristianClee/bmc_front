@@ -1,5 +1,6 @@
+<!-- eslint-disable -->
 <template>
-  <b-container fluid="xl">
+  <b-container >
     <page-title />
     <overview-quick-links class="mb-4" />
     <page-section
@@ -26,6 +27,7 @@
 </template>
 
 <script>
+/*eslint-disable*/ 
 import LoadingBarMixin from '@/components/Mixins/LoadingBarMixin';
 // import OverviewDumps from './OverviewDumps.vue';
 import OverviewEvents from './OverviewEvents.vue';
