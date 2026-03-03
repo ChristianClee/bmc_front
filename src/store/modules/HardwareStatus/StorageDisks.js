@@ -107,17 +107,22 @@ const RemoteDisksStore = {
       });
     },
     async getBackPlaneConnect({commit}){
-      const path = "/xyz/openbmc_project/inventory/system/board/Rear_HDD_BP2/SGPIO_NUM_SHIFT"
+      const path = "/xyz/openbmc_project/inventory/system/board/Rear_HDD_BP2/attr/SGPIO_NUM_SHIFT"
       try{
-        const result = await api.get(path)
-        commit('setBackplaneConnect', result.data );
+        const response = await api.get(path)
+        
+        if(response.status >= 200 && response.status < 400){
+          commit('setBackplaneConnect', response.data.data );
+        }else{
+          throw new Error(response.status)
+        }
       }catch(e){
         commit('setBackplaneConnect', null );
         console.error(e)
       }
     },
     async setBackPlaneConnect({ dispatch}, payload){
-      const path = "/xyz/openbmc_project/inventory/system/board/Rear_HDD_BP2/SGPIO_NUM_SHIFT"
+      const path = "/xyz/openbmc_project/inventory/system/board/Rear_HDD_BP2/attr/SGPIO_NUM_SHIFT"
       try{
         await api.put(path, { data: payload } )
       }catch(e){

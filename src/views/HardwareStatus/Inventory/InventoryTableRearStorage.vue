@@ -95,6 +95,7 @@
       @hidden="resetModal"
     >
       <b-form-group   v-slot="{ ariaDescribedby }">
+        <!-- Для изменения значений на бэке просто измени значение :value="???" -->
         <b-form-radio v-model="backplaneConnect" :aria-describedby="ariaDescribedby" name="some-radios" :value="0">{{ $t('pageInventory.modals.backplane.MBconect') }}</b-form-radio>
         <b-form-radio v-model="backplaneConnect" :aria-describedby="ariaDescribedby" name="some-radios" :value="2">{{ $t('pageInventory.modals.backplane.RAIDconect') }}</b-form-radio>
       </b-form-group>
