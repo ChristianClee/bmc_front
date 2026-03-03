@@ -152,11 +152,14 @@
       async handleOk(){
         try{
           await this.$store.dispatch('storageDisks/setBackPlaneConnect', this.backplaneConnect)
+          this.successToast(this.$t('pageInventory.toast.successChengeBackplane'), {
+            title: this.$t('pageInventory.toast.backplane'),
+          });
         }
         catch(e){
-          // this.errorToast(this.$t('global.toast.unAuthDescription'), {
-          //   title: this.$t('global.toast.unAuthTitle'),
-          // });
+          this.errorToast(this.$t('pageInventory.toast.errorChengeBackplane'), {
+            title: this.$t('pageInventory.toast.backplane'),
+          });
         }
         this.backplaneConnect = this.backplaneConnectStored
       },

@@ -476,7 +476,10 @@
     },
     "toast": {
       "errorDisableIdentifyLed": "Error disabling Identify LED.",
-      "errorEnableIdentifyLed": "Error enabling Identify LED."
+      "errorEnableIdentifyLed": "Error enabling Identify LED.",
+      "successChengeBackplane": "Backplane was changed successfully",
+      "errorChengeBackplane": "Backplane was not changed",
+      "backplane": "Backplane"
     },
     "modals": {
       "backplane": {
