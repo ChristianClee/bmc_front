@@ -474,8 +474,8 @@
     "toast": {
       "errorDisableIdentifyLed": "Ошибка выключения идентификационного LED.",
       "errorEnableIdentifyLed": "Ошибка включения идентификационного LED.",
-      "successChengeBackplane": "Бэкплайн был изменен успешно",
-      "errorChengeBackplane": "Бэкплайн не был изменен",
+      "successChengeBackplane": "Бэкплейн был изменен успешно",
+      "errorChengeBackplane": "Бэкплейн не был изменен",
       "backplane": "Бэкплейн"
     },
     "modals": {
