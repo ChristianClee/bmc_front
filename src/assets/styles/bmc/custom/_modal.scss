@@ -1,4 +1,11 @@
+.modal-content{
+  background-color: var(--bgNav);
+  border-radius: 0.5rem;
+  color: white;
+
+}
 .modal-header {
+  // text-align: center;
   .close {
     font-weight: normal;
     color: theme-color("dark");

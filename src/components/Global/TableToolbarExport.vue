@@ -1,7 +1,7 @@
 <template>
   <b-button
-    class="d-flex align-items-center"
-    variant="primary"
+    variant="link"
+    class="usual-btn link-btn"
     :download="download"
     :href="href"
   >

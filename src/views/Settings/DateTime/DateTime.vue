@@ -91,7 +91,7 @@
                       aria-controls="input-manual-date"
                     >
                       <template #button-content>
-                        <icon-calendar />
+                        <icon-calendar class="btn-icon" />
                         <span class="sr-only">
                           {{ $t('global.calendar.selectDate') }}
                         </span>

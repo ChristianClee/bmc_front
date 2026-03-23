@@ -21,6 +21,7 @@
               <b-form-checkbox
                 id="identifyLedSwitchService"
                 v-model="systems.locationIndicatorActive"
+                size="lg"
                 data-test-id="inventoryService-toggle-identifyLed"
                 switch
                 @change="toggleIdentifyLedSwitch"

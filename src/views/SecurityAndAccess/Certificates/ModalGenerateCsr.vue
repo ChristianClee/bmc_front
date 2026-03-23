@@ -334,7 +334,8 @@
         <b-button
           form="generate-csr-form"
           type="submit"
-          variant="primary"
+          variant="link"
+          class="usual-btn btn-link"
           data-test-id="modalGenerateCsr-button-ok"
           @click="ok()"
         >

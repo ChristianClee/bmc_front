@@ -1,7 +1,7 @@
 <template>
   <page-section :section-title="$t('pageInventory.processors')">
     <!-- Search -->
-    <b-row class="align-items-end">
+    <b-row class="align-items-end mb-3">
       <b-col sm="6" md="5" xl="4">
         <search
           @change-search="onChangeSearchInput"

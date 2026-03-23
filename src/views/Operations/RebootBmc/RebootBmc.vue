@@ -19,10 +19,14 @@
                 </dl>
               </b-col>
             </b-row>
-            {{ $t('pageRebootBmc.rebootInformation') }}
+            <b-row>
+              <b-col>
+                {{ $t('pageRebootBmc.rebootInformation') }}
+              </b-col>
+            </b-row>
             <b-button
-              variant="primary"
-              class="d-block mt-5"
+              variant="link"
+              class="usual-btn btn-link mt-4"
               data-test-id="rebootBmc-button-reboot"
               @click="onClick"
             >

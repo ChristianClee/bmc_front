@@ -1,3 +1,4 @@
+<!-- eslint-disable -->
 <template>
   <transition name="slide">
     <div v-if="isToolbarActive" class="toolbar-container">
@@ -11,8 +12,7 @@
             v-for="(action, index) in actions"
             :key="index"
             :data-test-id="`table-button-${action.value}Selected`"
-            variant="primary"
-            class="d-block"
+            class="delete-btn btn-link"
             @click="$emit('batch-action', action.value)"
           >
             {{ action.label }}
@@ -31,6 +31,7 @@
 </template>
 
 <script>
+/* eslint-disable */ 
 export default {
   name: 'TableToolbar',
   props: {
@@ -74,17 +75,20 @@ $toolbar-height: 46px;
 .toolbar-container {
   width: 100%;
   position: relative;
-  z-index: $zindex-dropdown + 1;
+  z-index: $zindex-dropdown + 2;
 }
 
 .toolbar-content {
-  height: $toolbar-height;
-  background-color: theme-color('primary');
+  // height: calc(#{$toolbar-height} + 1.4rem);
+  background-color: var(--bgNav);
+  border: 2px solid var(--bgDetails);
+  border-radius: 0.5rem;
   color: $white;
   position: absolute;
+  padding: 0.7rem;
   left: 0;
   right: 0;
-  top: -$toolbar-height;
+  top: calc(#{-$toolbar-height} - 2.2rem);
   display: flex;
   flex-direction: row;
   justify-content: space-between;
@@ -98,6 +102,9 @@ $toolbar-height: 46px;
 
 // Using v-deep to style export slot child-element
 // depricated and vue-js 3
+.toolbar-actions{
+  gap: 0.5rem;
+}
 .toolbar-actions ::v-deep .btn {
   position: relative;
   &:after {

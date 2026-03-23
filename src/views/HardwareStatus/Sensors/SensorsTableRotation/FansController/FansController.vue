@@ -19,10 +19,10 @@
             loading
           </span>
       </div>
-      
     </div>
     <b-button
-      variant="outline-primary"
+      variant="link"
+      class="usual-btn btn-link"
       v-b-modal.modal-prevent-closing
     >
       {{$t('pageSensors.modal.fansControllerTitle')}}
@@ -262,7 +262,7 @@ export default {
   .controlTools{
     font-size: 1.3rem;
     letter-spacing: 1px;
-    color: green;
+    color: var(--bgDetails);
   }
   .controlToolsLoad{
      font-size: 1.3rem;

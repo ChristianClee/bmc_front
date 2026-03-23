@@ -1,9 +1,10 @@
+<!-- eslint-disable -->
 <template>
   <page-section :section-title="$t('pageNetwork.staticDns')">
     <b-row>
-      <b-col lg="6">
+      <b-col>
         <div class="text-right">
-          <b-button variant="primary" @click="initDnsModal()">
+          <b-button variant="link"class='btn btn-link usual-btn' @click="initDnsModal()">
             <icon-add />
             {{ $t('pageNetwork.table.addDnsAddress') }}
           </b-button>
@@ -14,7 +15,7 @@
           :fields="dnsTableFields"
           :items="form.dnsStaticTableItems"
           :empty-text="$t('global.table.emptyMessage')"
-          class="mb-0"
+          class="mt-2"
           show-empty
         >
           <template #cell(actions)="{ item, index }">
@@ -27,8 +28,8 @@
               @click-table-action="onDnsTableAction(action, $event, index)"
             >
               <template #icon>
-                <icon-edit v-if="action.value === 'edit'" />
-                <icon-trashcan v-if="action.value === 'delete'" />
+                <icon-edit class="btn-icon-save" v-if="action.value === 'edit'" />
+                <icon-trashcan class="btn-icon-delete" v-if="action.value === 'delete'" />
               </template>
             </table-row-action>
           </template>
@@ -39,6 +40,7 @@
 </template>
 
 <script>
+/*eslint-disable*/ 
 import BVToastMixin from '@/components/Mixins/BVToastMixin';
 import IconAdd from '@carbon/icons-vue/es/add--alt/20';
 import IconEdit from '@carbon/icons-vue/es/edit/20';

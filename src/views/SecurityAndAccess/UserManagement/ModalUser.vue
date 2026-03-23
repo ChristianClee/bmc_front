@@ -243,6 +243,7 @@
                 v-model="twoFa_authentication_status"
                 name="check-button"
                 switch
+                size="lg"
                 @change="changeTwoFa_authentication_status"
               >
                 {{ $t('pageUserManagement.modal.TwoFactorAuthentication') }}

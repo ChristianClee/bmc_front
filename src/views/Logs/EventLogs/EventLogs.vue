@@ -25,16 +25,18 @@
       </b-row>
       <b-row class="mb-3">
         <b-col class="text-right">
-          <table-filter :filters="tableFilters" @filter-change="onFilterChange" />
+          <table-filter class="mr-2" :filters="tableFilters" @filter-change="onFilterChange" />
           <b-button
             variant="link"
             :disabled="allLogs.length === 0"
             @click="deleteAllLogs"
+            class="delete-btn btn-link mr-2"
           >
             <icon-delete /> {{ $t('global.action.deleteAll') }}
           </b-button>
           <b-button
-            variant="primary"
+            variant="link"
+            class="usual-btn btn-link"
             :class="{ disabled: allLogs.length === 0 }"
             :download="exportFileNameByDate()"
             :href="href"
@@ -53,10 +55,10 @@
             @batch-action="onBatchAction"
           >
             <template #toolbar-buttons>
-              <b-button variant="primary" @click="resolveLogs">
+              <b-button variant="link" class="usual-btn link-btn" @click="resolveLogs">
                 {{ $t('pageEventLogs.resolve') }}
               </b-button>
-              <b-button variant="primary" @click="unresolveLogs">
+              <b-button variant="link" class="usual-btn link-btn" @click="unresolveLogs">
                 {{ $t('pageEventLogs.unresolve') }}
               </b-button>
               <table-toolbar-export
@@ -108,9 +110,9 @@
                 <span class="sr-only">{{ $t('global.table.selectItem') }}</span>
               </b-form-checkbox>
             </template>
-  
+            
             <!-- Expand chevron icon -->
-            <template #cell(expandRow)="row">
+            <!-- <template #cell(expandRow)="row">
               <b-button
                 variant="link"
                 :aria-label="expandRowLabel"
@@ -120,7 +122,7 @@
               >
                 <icon-chevron />
               </b-button>
-            </template>
+            </template> -->
   
             <template #row-details="{ item }">
               <b-container fluid>
@@ -179,6 +181,7 @@
             <template #cell(status)="row">
               <b-form-checkbox
                 v-model="row.item.status"
+                size="lg"
                 name="switch"
                 switch
                 @change="changelogStatus(row.item)"
@@ -206,8 +209,8 @@
                 @click-table-action="onTableRowAction($event, row.item)"
               >
                 <template #icon>
-                  <icon-export v-if="action.value === 'export'" />
-                  <icon-trashcan v-if="action.value === 'delete'" />
+                  <icon-export class="btn-icon-save" v-if="action.value === 'export'" />
+                  <icon-trashcan class="btn-icon-delete" v-if="action.value === 'delete'" />
                 </template>
               </table-row-action>
             </template>

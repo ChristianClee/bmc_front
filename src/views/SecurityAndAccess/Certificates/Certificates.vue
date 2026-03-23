@@ -1,96 +1,101 @@
+<!-- eslint-disable -->
 <template>
-  <b-container fluid="xl">
+  <b-container >
     <page-title />
-    <b-row>
-      <b-col xl="11">
-        <!-- Expired certificates banner -->
-        <alert :show="expiredCertificateTypes.length > 0" variant="danger">
-          <template v-if="expiredCertificateTypes.length > 1">
-            {{ $t('pageCertificates.alert.certificatesExpiredMessage') }}
-          </template>
-          <template v-else>
-            {{
-              $t('pageCertificates.alert.certificateExpiredMessage', {
-                certificate: expiredCertificateTypes[0],
-              })
-            }}
-          </template>
-        </alert>
-        <!-- Expiring certificates banner -->
-        <alert :show="expiringCertificateTypes.length > 0" variant="warning">
-          <template v-if="expiringCertificateTypes.length > 1">
-            {{ $t('pageCertificates.alert.certificatesExpiringMessage') }}
-          </template>
-          <template v-else>
-            {{
-              $t('pageCertificates.alert.certificateExpiringMessage', {
-                certificate: expiringCertificateTypes[0],
-              })
-            }}
-          </template>
-        </alert>
-      </b-col>
-    </b-row>
-    <b-row>
-      <b-col xl="11" class="text-right">
-        <b-button
-          v-b-modal.generate-csr
-          data-test-id="certificates-button-generateCsr"
-          variant="link"
-        >
-          <icon-add />
-          {{ $t('pageCertificates.generateCsr') }}
-        </b-button>
-        <b-button
-          variant="primary"
-          :disabled="certificatesForUpload.length === 0"
-          @click="initModalUploadCertificate(null)"
-        >
-          <icon-add />
-          {{ $t('pageCertificates.addNewCertificate') }}
-        </b-button>
-      </b-col>
-    </b-row>
-    <b-row>
-      <b-col xl="11">
-        <b-table
-          responsive="md"
-          show-empty
-          hover
-          :fields="fields"
-          :items="tableItems"
-          :empty-text="$t('global.table.emptyMessage')"
-        >
-          <template #cell(validFrom)="{ value }">
-            {{ value | formatDate }}
-          </template>
-
-          <template #cell(validUntil)="{ value }">
-            <status-icon
-              v-if="getDaysUntilExpired(value) < 31"
-              :status="getIconStatus(value)"
-            />
-            {{ value | formatDate }}
-          </template>
-
-          <template #cell(actions)="{ value, item }">
-            <table-row-action
-              v-for="(action, index) in value"
-              :key="index"
-              :value="action.value"
-              :title="action.title"
-              :enabled="action.enabled"
-              @click-table-action="onTableRowAction($event, item)"
-            >
-              <template #icon>
-                <icon-replace v-if="action.value === 'replace'" />
-                <icon-trashcan v-if="action.value === 'delete'" />
-              </template>
-            </table-row-action>
-          </template>
-        </b-table>
-      </b-col>
-    </b-row>
+    <b-card>
+      <b-row>
+        <b-col>
+          <!-- Expired certificates banner -->
+          <alert :show="expiredCertificateTypes.length > 0" variant="danger">
+            <template v-if="expiredCertificateTypes.length > 1">
+              {{ $t('pageCertificates.alert.certificatesExpiredMessage') }}
+            </template>
+            <template v-else>
+              {{
+                $t('pageCertificates.alert.certificateExpiredMessage', {
+                  certificate: expiredCertificateTypes[0],
+                })
+              }}
+            </template>
+          </alert>
+          <!-- Expiring certificates banner -->
+          <alert :show="expiringCertificateTypes.length > 0" variant="warning">
+            <template v-if="expiringCertificateTypes.length > 1">
+              {{ $t('pageCertificates.alert.certificatesExpiringMessage') }}
+            </template>
+            <template v-else>
+              {{
+                $t('pageCertificates.alert.certificateExpiringMessage', {
+                  certificate: expiringCertificateTypes[0],
+                })
+              }}
+            </template>
+          </alert>
+        </b-col>
+      </b-row>
+      <b-row>
+        <b-col class="text-right mb-3">
+          <b-button
+            v-b-modal.generate-csr
+            data-test-id="certificates-button-generateCsr"
+            variant="link"
+            class="usual-btn btn-link"
+          >
+            <icon-add />
+            {{ $t('pageCertificates.generateCsr') }}
+          </b-button>
+          <b-button
+            variant="link"
+            class="usual-btn btn-link ml-2"
+            :disabled="certificatesForUpload.length === 0"
+            @click="initModalUploadCertificate(null)"
+          >
+            <icon-add />
+            {{ $t('pageCertificates.addNewCertificate') }}
+          </b-button>
+        </b-col>
+      </b-row>
+      <b-row>
+        <b-col>
+          <b-table
+            responsive="md"
+            show-empty
+            hover
+            :fields="fields"
+            :items="tableItems"
+            :empty-text="$t('global.table.emptyMessage')"
+          >
+            <template #cell(validFrom)="{ value }">
+              {{ value | formatDate }}
+            </template>
+  
+            <template #cell(validUntil)="{ value }">
+              <status-icon
+                v-if="getDaysUntilExpired(value) < 31"
+                :status="getIconStatus(value)"
+              />
+              {{ value | formatDate }}
+            </template>
+  
+            <template #cell(actions)="{ value, item }">
+              <table-row-action
+                v-for="(action, index) in value"
+                :key="index"
+                :value="action.value"
+                :title="action.title"
+                :enabled="action.enabled"
+                @click-table-action="onTableRowAction($event, item)"
+              >
+                <template #icon>
+                  <icon-replace v-if="action.value === 'replace'" />
+                  <icon-trashcan v-if="action.value === 'delete'"  />
+                </template>
+              </table-row-action>
+            </template>
+          </b-table>
+        </b-col>
+      </b-row>
+    </b-card>
 
     <!-- Modals -->
     <modal-upload-certificate :certificate="modalCertificate" @ok="onModalOk" />
@@ -99,6 +104,7 @@
 </template>
 
 <script>
+/*eslint-disable*/ 
 import IconAdd from '@carbon/icons-vue/es/add--alt/20';
 import IconReplace from '@carbon/icons-vue/es/renew/20';
 import IconTrashcan from '@carbon/icons-vue/es/trash-can/20';

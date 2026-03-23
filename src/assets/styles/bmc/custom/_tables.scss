@@ -1,10 +1,12 @@
 .table {
   position: relative;
   z-index: $zindex-dropdown;
-
   td {
+    color: var(--colorNav);
     border-top: 2px solid black;
     border-bottom: 2px solid black;
+    background: var(--bgTable);
+    // background-color: red;
     &:first-of-type {
       border-left: 2px solid black;
     }
@@ -26,7 +28,8 @@
 
   // thead-light added for specificity
   .thead-light th {
-    background-color: transparent;
+    color: var(--colorNav);
+    background-color: var(--bgNav);
     vertical-align: middle;
     border-top: 2px solid black;
     border-bottom: 2px solid black;
@@ -36,7 +39,6 @@
     &:last-of-type {
       border-right: 2px solid black;
     }
-    color: theme-color("dark");
     &:focus {
       outline: none;
     }
@@ -96,6 +98,7 @@
       background-color: var(--bgDetails);
     }
   }
+
 }
 
 .b-table-sticky-header td {

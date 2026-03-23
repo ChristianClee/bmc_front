@@ -24,7 +24,8 @@
       <b-row class="mb-3">
         <b-col xl="12" class="text-right">
           <b-button
-            variant="primary"
+            variant="link"
+            class="usual-btn btn-link"
             :disabled="allLogs.length === 0"
             :download="exportFileNameByDate()"
             :href="href"
@@ -89,12 +90,13 @@
                 <span class="sr-only">{{ $t('global.table.selectItem') }}</span>
               </b-form-checkbox>
             </template>
+        
             <!-- Date column -->
             <template #cell(date)="{ value }">
               <p class="mb-0">{{ value | formatDate }}</p>
               <p class="mb-0">{{ value | formatTime }}</p>
             </template>
-  
+            
             <!-- Actions column -->
             <template #cell(actions)="row">
               <table-row-action
@@ -110,8 +112,8 @@
                 :show-button="false"
               >
                 <template #icon>
-                  <icon-export v-if="action.value === 'export'" />
-                  <icon-download v-if="action.value === 'download'" />
+                  <icon-export class="btn-icon-save" v-if="action.value === 'export'" />
+                  <icon-download class="btn-icon-delete" v-if="action.value === 'download'" />
                 </template>
               </table-row-action>
             </template>
@@ -212,6 +214,11 @@ export default {
   data() {
     return {
       fields: [
+        {
+          key: 'expandRow',
+          label: '',
+          tdClass: 'table-row-expand',
+        },
         {
           key: 'checkbox',
           sortable: false,
