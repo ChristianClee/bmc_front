@@ -6,7 +6,8 @@
         v-if="speedFps"
         size="sm"
         @click="closeTerminal"
-        variant="light"
+        variant="link"
+        class="usual-btn btn-link"
       >
         {{ $t('pageKvm.buttonClosePanel') }}
       </b-button>
@@ -14,7 +15,8 @@
         v-else="speedFps"
         size="sm"
         @click="openTerminal"
-        variant="outline-primary"
+        variant="link"
+        class="usual-btn btn-link"
       >
         {{ $t('pageKvm.buttonOpenPanel') }}
       </b-button>

@@ -1,3 +1,4 @@
+<!-- eslint-disable -->
 <template>
   <div class="table-filter d-inline-block">
     <p class="d-inline-block mb-0">
@@ -31,6 +32,7 @@
           <b-form-checkbox-group v-model="tags">
             <b-form-checkbox
               v-for="value in filter.values"
+              size="lg"
               :key="value"
               :value="value"
               :data-test-id="`tableFilter-checkbox-${value}`"
@@ -54,6 +56,7 @@
 </template>
 
 <script>
+/* eslint-disable */ 
 import IconFilter from '@carbon/icons-vue/es/settings--adjust/20';
 
 export default {

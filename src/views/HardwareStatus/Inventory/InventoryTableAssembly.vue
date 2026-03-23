@@ -30,6 +30,7 @@
           v-if="hasIdentifyLed(row.item.identifyLed)"
           v-model="row.item.identifyLed"
           name="switch"
+          size="lg"
           switch
           @change="toggleIdentifyLedValue(row.item)"
         >

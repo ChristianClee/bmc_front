@@ -12,7 +12,8 @@
       >
       </b-form-file>
       <span
-        :class="disabled? 'add-file-btn-disabled btn' : 'add-file-btn btn'"
+        :class="disabled? 'add-file-btn-disabled btn usual-btn btn-link' : 'btn usual-btn btn-link'"
+        style="whiteSpace: nowrap"
       >
         {{ !this.title ? this.$t('global.fileUpload.browseText'): this.title}}
       </span>

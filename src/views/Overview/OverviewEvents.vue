@@ -1,3 +1,4 @@
+<!-- eslint-disable -->
 <template>
   <overview-card
     :data="eventLogData"
@@ -11,7 +12,7 @@
       <b-col sm="6">
         <dl>
           <dt>{{ $t('pageOverview.criticalEvents') }}</dt>
-          <dd class="h3">
+          <dd class="h3 event-date">
             {{ dataFormatter(criticalEvents.length) }}
             <status-icon status="danger" />
           </dd>
@@ -20,9 +21,10 @@
       <b-col sm="6">
         <dl>
           <dt>{{ $t('pageOverview.warningEvents') }}</dt>
-          <dd class="h3">
+          <dd class="h3 event-date">
             {{ dataFormatter(warningEvents.length) }}
-            <status-icon status="warning" />
+            
+            <status-icon status="warning"/>
           </dd>
         </dl>
       </b-col>
@@ -77,5 +79,10 @@ export default {
 <style lang="scss" scoped>
 .status-icon {
   vertical-align: text-top;
+}
+.event-date{
+  display: flex;
+  align-items: center;
+  gap: 0.5rem
 }
 </style>

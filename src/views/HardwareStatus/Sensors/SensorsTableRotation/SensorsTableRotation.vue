@@ -1,6 +1,6 @@
 <template>
   <!-- eslint-disable -->
-  <b-container fluid="xl">
+  <b-container>
     <!-- <h2>Table Rotation</h2> -->
     <page-section :section-title="$t('pageSensors.tables.tableRotation')">
       <fans-controller :itemsFan="filteredSensors"/> 
@@ -62,6 +62,7 @@
             <!-- Checkbox column -->
             <template #head(checkbox)>
               <b-form-checkbox
+                size="lg"
                 v-model="tableHeaderCheckboxModel"
                 :indeterminate="tableHeaderCheckboxIndeterminate"
                 @change="onChangeHeaderCheckbox($refs.table)"

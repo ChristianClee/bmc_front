@@ -4,7 +4,7 @@
     border-width: 0 0 0 4px;
     color: gray("800");
     margin-bottom: $spacer;
-    box-shadow: 0 0 4px 4px rgb(117, 117, 117);
+    // box-shadow: 0 0 4px 4px rgb(216, 210, 210);
     border-radius: 0.5rem;
     &.small {
       padding: $spacer / 2;
@@ -47,7 +47,8 @@
 
     &.alert-info {
       border-left-color: var(--bgDetails);
-      background-color: rgb(231, 231, 231);
+      // background-color: rgb(231, 231, 231);
+      background-color: var(--bgInfoMessage);
       // background-color: red;
       fill: theme-color("info");
     }

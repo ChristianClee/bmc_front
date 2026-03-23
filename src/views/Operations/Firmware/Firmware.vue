@@ -24,10 +24,11 @@
     <!-- </b-card> -->
 
     <!-- Update firmware-->
+    <page-section
+      :section-title="$t('pageFirmware.sectionTitleUpdateFirmware')"
+    >
+    </page-section>
     <b-card>
-      <page-section
-        :section-title="$t('pageFirmware.sectionTitleUpdateFirmware')"
-      >
         <b-row>
           <b-col sm="8" md="6" xl="4">
             <!-- Update form -->
@@ -37,7 +38,6 @@
             />
           </b-col>
         </b-row>
-      </page-section>
     </b-card>
 
   </b-container>

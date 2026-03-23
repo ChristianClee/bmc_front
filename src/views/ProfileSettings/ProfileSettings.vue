@@ -4,17 +4,15 @@
     <page-title />
     <b-card>
       <b-row>
-
         <b-col>
           <page-section
             :section-title="$t('pageProfileSettings.profileInfoTitle')"
           >
-              <dt>{{ $t('pageProfileSettings.username') }}</dt>
-              <h3>{{ username }}</h3>
+            <dt>{{ $t('pageProfileSettings.username') }}</dt>
+            <h3>{{ username }}</h3>
           </page-section>
         </b-col>
       </b-row>
-
     </b-card>
     <!-- <b-card-group > -->
     <b-card class="mb-4">
@@ -125,7 +123,8 @@
 
 
         <b-button
-          variant="primary"
+          variant="link"
+          class="usual-btn btn-link"
           type="submit"
           data-test-id="profileSettings-button-saveSettings"
         >
@@ -266,4 +265,5 @@ export default {
 };
 </script>
 <style lang="css" scoped>
+
 </style>

@@ -56,8 +56,8 @@
                 v-if="isDownload"
                 to="/logs/event-logs"
                 data-test-id="appHeader-container-health"
-              >
-                <status-icon :status="healthStatusIcon" />
+              > 
+                  <status-icon :status="healthStatusIcon" />
                 {{ $t('appHeader.health') }}
               </b-nav-item>
               <b-nav-item
@@ -257,13 +257,16 @@ export default {
 @mixin focus-box-shadow($padding-color: $navbar-color, $outline-color: $white) {
   box-shadow: inset 0 0 0 3px $padding-color, inset 0 0 0 5px $outline-color;
 }
-header{
+#page-header{
   height: $height-header;
   background: var(--bgBase);
   transition: background 0.5s;
   display: flex;
   justify-content: center;
   align-items: center;
+}
+.img-wrapper{
+  border: 1px solid black;
 }
 .header-content{
   flex-grow: 1;
@@ -281,6 +284,7 @@ header{
   align-items: center;
 }
 .nav-tags{
+  color: var(--colorNav);
   @media (max-width:1000px){
     display: none;
   }
@@ -292,6 +296,7 @@ header{
 }
 .loadingBarContainer{
   height: $height-loading-bar;
+  // border: 1px solid red;
   margin: 0 1rem;
   // width: 100%;
 }
@@ -311,34 +316,39 @@ header{
   .navbar-text,
   .nav-link,
   .btn-link {
-    color: color('white') !important;
-    fill: currentColor;
+    color: var(--colorNav) !important;
+    // fill: red !important;
     padding: 0.68rem 1rem !important;
-
-    &:hover {
-      background-color: theme-color-level(light, 10);
+    // background-color: var(--bgCard);
+    border: 2px solid var(--colorNav);
+    border-radius: 0.5rem;
+    margin-left: 0.5rem;
+    &:hover { 
+      border-color: var(--bgDetails);
+      // outline: 2px solid var(--bgDetails);
+      
     }
     &:active {
-      background-color: theme-color-level(light, 9);
+      background-color: var(--bgCard);
     }
-    &:focus {
-      @include focus-box-shadow;
-      outline: 0;
-    }
+    // &:focus {
+    //   @include focus-box-shadow;
+    //   outline: 0;
+    // }
   }
 
   .nav-item {
-    fill: theme-color('light');
+    color: red !important
   }
 
   .navbar {
     padding: 0;
-    
     // @include media-breakpoint-up($responsive-layout-bp) {
     //   // height: $height-header;
     // }
 
     .helper-menu {
+      
       @include media-breakpoint-down(sm) {
         width: 100%;
         justify-content: flex-end;
@@ -359,13 +369,19 @@ header{
           @include sr-only;
         }
       }
+      & > * span {
+        // fill: red !important;
+        // color: red;
+      }
     }
   }
 
 
   .nav-trigger {
-    fill: theme-color('light');
-    width: $height-header;
+    // background-color: red;
+    // color: red !important;
+    // fill: theme-color('light');
+    // width: $height-header;
     // height: $height-header;
     transition: none;
     display: inline-flex;
@@ -378,7 +394,7 @@ header{
 
     &:hover {
       fill: theme-color('light');
-      background-color: theme-color-level(light, 10);
+      // background-color: theme-color-level(light, 10);
     }
 
     &.open {

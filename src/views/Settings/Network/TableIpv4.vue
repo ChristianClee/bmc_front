@@ -1,3 +1,4 @@
+<!-- eslint-disable -->
 <template>
   <page-section :section-title="$t('pageNetwork.ipv4')">
     <b-row>
@@ -7,7 +8,7 @@
         </h3>
       </b-col>
       <b-col class="text-right">
-        <b-button variant="primary" @click="initAddIpv4Address()">
+        <b-button variant="link" class="btn btn-link usual-btn" @click="initAddIpv4Address()">
           <icon-add />
           {{ $t('pageNetwork.table.addIpv4Address') }}
         </b-button>
@@ -19,7 +20,7 @@
       :fields="ipv4TableFields"
       :items="form.ipv4TableItems"
       :empty-text="$t('global.table.emptyMessage')"
-      class="mb-0"
+      class="mt-2"
       show-empty
     >
       <template #cell(actions)="{ item, index }">
@@ -32,8 +33,8 @@
           @click-table-action="onIpv4TableAction(action, $event, index)"
         >
           <template #icon>
-            <icon-edit v-if="action.value === 'edit'" />
-            <icon-trashcan v-if="action.value === 'delete'" />
+            <icon-edit class="btn-icon-save" v-if="action.value === 'edit'" />
+            <icon-trashcan class="btn-icon-delete" v-if="action.value === 'delete'" />
           </template>
         </table-row-action>
       </template>
@@ -42,6 +43,7 @@
 </template>
 
 <script>
+/*eslint-disable*/ 
 import BVToastMixin from '@/components/Mixins/BVToastMixin';
 import IconAdd from '@carbon/icons-vue/es/add--alt/20';
 import IconEdit from '@carbon/icons-vue/es/edit/20';

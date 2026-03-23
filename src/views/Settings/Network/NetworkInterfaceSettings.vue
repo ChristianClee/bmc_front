@@ -42,6 +42,7 @@
                 @click="initMacAddressModal()"
               >
                 <icon-edit
+                  class="btn-icon-save"
                   :title="$t('pageNetwork.modal.editMacAddressTitle')"
                 />
               </b-button>

@@ -1,10 +1,11 @@
+<!-- eslint-disable -->
 <template>
-  <b-container fluid="xl">
+  <b-container>
     <page-title class="mb-4" :description="$t('pageSerialOverLan.subTitle')" />
 
     <page-section class="mb-0">
-      <serial-over-lan-console :is-full-window="false" />
     </page-section>
+    <serial-over-lan-console :is-full-window="false" />
   </b-container>
 </template>
 

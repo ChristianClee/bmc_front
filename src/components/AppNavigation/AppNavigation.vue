@@ -19,7 +19,7 @@
               </b-nav-item>
   
               <!-- Navigation items with children -->
-              <li v-else :key="navItem" class="nav-item">
+              <li v-else :key="String(navItem.route) + index" class="nav-item">
                 <b-button
                   v-b-toggle="`${navItem.id}`"
                   variant="link"
@@ -119,6 +119,7 @@ svg {
 
   .nav-item {
     outline: none;
+    // background-color: red;
   }
 
   .nav-link {
@@ -160,13 +161,15 @@ svg {
   border-radius: 0.5rem;
 
   &:hover {
-    background-color: theme-color-level(dark, -10.5);
+    // background-color: theme-color-level(dark, -10.5);
+    background-color: var(--bgNavHover);
     color: theme-color('dark');
   }
 
   &:focus {
     background-color: theme-color-level(light, 0);
-    box-shadow: inset 0 0 0 2px theme-color('primary');
+    // background-color: var(--colorNav);
+    box-shadow: inset 0 0 0 2px var(--bgDetails),inset 0 0 0 3px var(--bgNav) ;
     color: theme-color('dark');
     outline: 0;
   }

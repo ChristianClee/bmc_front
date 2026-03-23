@@ -54,14 +54,16 @@
             </b-form-invalid-feedback>
           </b-form-group>
         </template>
-        <b-btn
+        <b-button
+          v-if="file!=null"
+          variant="link"
+          class="usual-btn btn-link"
           data-test-id="firmware-button-startUpdate"
           type="submit"
-          variant="primary"
           :disabled="isPageDisabled"
         >
           {{ $t('pageFirmware.form.updateFirmware.startUpdate') }}
-        </b-btn>
+        </b-button>
         <alert
           v-if="isServerPowerOffRequired && !isServerOff"
           variant="warning"

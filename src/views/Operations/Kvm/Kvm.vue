@@ -2,8 +2,12 @@
 <template>
   <b-container>
     <page-title />
-    <kvm-console :is-full-window="false" class="kvm-console" />
-    <virtual-media class="virtual-media"/>
+    <!-- <div class="block"> -->
+      <kvm-console :is-full-window="false"  />
+    <!-- </div> -->
+    <!-- <div class="block"> -->
+      <virtual-media class="virtual-media"/>
+    <!-- </div> -->
   </b-container>
 </template>
 
@@ -20,6 +24,10 @@ export default {
 </script>
 
 <style scoped lang="scss">
-
+  .block{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
 
 </style>
