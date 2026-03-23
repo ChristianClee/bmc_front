@@ -1,131 +1,126 @@
+<!-- eslint-disable -->
 <template>
-  <b-container fluid="xl">
+  <b-container >
     <page-title />
-    <b-row>
-      <b-col xl="11" class="text-right">
-        <b-button variant="primary" @click="initModalUpdateRemoteLog(null)">
-          <icon-add />
-          {{ $t('pageRemoteLogs.addNewRemoteLog') }}
-        </b-button>
-      </b-col>
-    </b-row>
-    <b-row>
-      <b-col xl="11">
-        <b-table
-          responsive="md"
-          show-empty
-          hover
-          :fields="fields"
-          :items="tableItems"
-          :empty-text="$t('global.table.emptyMessage')"
-        >
-          <template #cell(validFrom)="{ value }">
-            {{ value | formatDate }}
-          </template>
-
-          <template #cell(actions)="{ value, item }">
-            <table-row-action
-              v-for="(action, index) in value"
-              :key="index"
-              :value="action.value"
-              :title="action.title"
-              :enabled="action.enabled"
-              @click-table-action="onTableRowAction($event, item)"
-            >
-              <template #icon>
-                <icon-edit v-if="action.value === 'edit'" />
-                <icon-trashcan v-if="action.value === 'delete'" />
-              </template>
-            </table-row-action>
-          </template>
-        </b-table>
-      </b-col>
-    </b-row>
+    <b-card>
+      <b-row>
+        <b-col>
+          <b-button  variant="link" class="usual-btn btn-link mb-3" @click="initModalUpdateRemoteLog(null)">
+            <icon-add />
+            {{ $t('pageRemoteLogs.addNewRemoteLog') }}
+          </b-button>
+          <b-table
+            responsive="md"
+            show-empty
+            hover
+            :fields="fields"
+            :items="tableItems"
+            :empty-text="$t('global.table.emptyMessage')"
+          >
+            <template #cell(validFrom)="{ value }">
+              {{ value | formatDate }}
+            </template>
+  
+            <template #cell(actions)="{ value, item }">
+              <table-row-action
+                v-for="(action, index) in value"
+                :key="index"
+                :value="action.value"
+                :title="action.title"
+                :enabled="action.enabled"
+                @click-table-action="onTableRowAction($event, item)"
+              >
+                <template #icon>
+                  <icon-edit class="btn-icon" v-if="action.value === 'edit'" />
+                  <icon-trashcan class="btn-icon-delete" v-if="action.value === 'delete'" />
+                </template>
+              </table-row-action>
+            </template>
+          </b-table>
+        </b-col>
+      </b-row>
+    </b-card>
+    <b-card>
+      <b-row>
+        <b-col>
+          <b-button
+            variant="link" class="usual-btn btn-link mb-3"
+            @click="initModalUpdateRemoteEmailLog(null)"
+          >
+            <icon-add />
+            {{ $t('pageRemoteLogs.addNewRemoteEmailLog') }}
+          </b-button>
+          <b-table
+            responsive="md"
+            show-empty
+            hover
+            :fields="emailFields"
+            :items="tableEmailItems"
+            :empty-text="$t('global.table.emptyMessage')"
+          >
+            <template #cell(validFrom)="{ value }">
+              {{ value | formatDate }}
+            </template>
+  
+            <template #cell(actions)="{ value, item }">
+              <table-row-action
+                v-for="(action, index) in value"
+                :key="index"
+                :value="action.value"
+                :title="action.title"
+                :enabled="action.enabled"
+                @click-table-action="onEmailTableRowAction($event, item)"
+              >
+                <template #icon>
+                  <icon-edit class="btn-icon" v-if="action.value === 'edit'" />
+                  <icon-trashcan class="btn-icon-delete" v-if="action.value === 'delete'" />
+                </template>
+              </table-row-action>
+            </template>
+          </b-table>
+        </b-col>
+      </b-row>
+    </b-card>
     <!-- Remote Email Log -->
-    <b-row>
-      <b-col xl="11" class="text-right">
-        <b-button
-          variant="primary"
-          @click="initModalUpdateRemoteEmailLog(null)"
-        >
-          <icon-add />
-          {{ $t('pageRemoteLogs.addNewRemoteEmailLog') }}
-        </b-button>
-      </b-col>
-    </b-row>
-    <b-row>
-      <b-col xl="11">
-        <b-table
-          responsive="md"
-          show-empty
-          hover
-          :fields="emailFields"
-          :items="tableEmailItems"
-          :empty-text="$t('global.table.emptyMessage')"
-        >
-          <template #cell(validFrom)="{ value }">
-            {{ value | formatDate }}
-          </template>
-
-          <template #cell(actions)="{ value, item }">
-            <table-row-action
-              v-for="(action, index) in value"
-              :key="index"
-              :value="action.value"
-              :title="action.title"
-              :enabled="action.enabled"
-              @click-table-action="onEmailTableRowAction($event, item)"
-            >
-              <template #icon>
-                <icon-edit v-if="action.value === 'edit'" />
-                <icon-trashcan v-if="action.value === 'delete'" />
-              </template>
-            </table-row-action>
-          </template>
-        </b-table>
-      </b-col>
-    </b-row>
+     <b-card>
+       <b-row>
+         <b-col>
+           <b-button variant="link" class="usual-btn btn-link mb-3" @click="initModalUpdateRemoteSNMPLog(null)">
+             <icon-add />
+             {{ $t('pageRemoteLogs.addNewRemoteSNMPLog') }}
+           </b-button>
+           <b-table
+             responsive="md"
+             show-empty
+             hover
+             :fields="snmpFields"
+             :items="tableSNMPItems"
+             :empty-text="$t('global.table.emptyMessage')"
+           >
+             <template #cell(validFrom)="{ value }">
+               {{ value | formatDate }}
+             </template>
+   
+             <template #cell(actions)="{ value, item }">
+               <table-row-action
+                 v-for="(action, index) in value"
+                 :key="index"
+                 :value="action.value"
+                 :title="action.title"
+                 :enabled="action.enabled"
+                 @click-table-action="onSNMPTableRowAction($event, item)"
+               >
+                 <template #icon>
+                   <icon-edit class="btn-icon" v-if="action.value === 'edit'" />
+                   <icon-trashcan class="btn-icon-delete" v-if="action.value === 'delete'" />
+                 </template>
+               </table-row-action>
+             </template>
+           </b-table>
+         </b-col>
+       </b-row>
+     </b-card>
     <!-- Remote SNMP Log -->
-    <b-row>
-      <b-col xl="11" class="text-right">
-        <b-button variant="primary" @click="initModalUpdateRemoteSNMPLog(null)">
-          <icon-add />
-          {{ $t('pageRemoteLogs.addNewRemoteSNMPLog') }}
-        </b-button>
-      </b-col>
-    </b-row>
-    <b-row>
-      <b-col xl="11">
-        <b-table
-          responsive="md"
-          show-empty
-          hover
-          :fields="snmpFields"
-          :items="tableSNMPItems"
-          :empty-text="$t('global.table.emptyMessage')"
-        >
-          <template #cell(validFrom)="{ value }">
-            {{ value | formatDate }}
-          </template>
-
-          <template #cell(actions)="{ value, item }">
-            <table-row-action
-              v-for="(action, index) in value"
-              :key="index"
-              :value="action.value"
-              :title="action.title"
-              :enabled="action.enabled"
-              @click-table-action="onSNMPTableRowAction($event, item)"
-            >
-              <template #icon>
-                <icon-edit v-if="action.value === 'edit'" />
-                <icon-trashcan v-if="action.value === 'delete'" />
-              </template>
-            </table-row-action>
-          </template>
-        </b-table>
-      </b-col>
-    </b-row>
     <modal-update-remote-log :remote-log="modalRemoteLog" @ok="onModalOk" />
     <modal-update-remote-email-log
       :remote-email-log="modalRemoteEmailLog"

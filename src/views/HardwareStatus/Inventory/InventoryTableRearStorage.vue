@@ -15,7 +15,7 @@
         ></table-cell-count>
       </b-col>
       <b-col class="text-right">
-        <b-button squared variant="primary" @click="modalShow = !modalShow">{{ $t('pageInventory.backlpaneConfig') }}</b-button>
+        <b-button  variant="link" class="usual-btn" @click="modalShow = !modalShow">{{ $t('pageInventory.backlpaneConfig') }}</b-button>
       </b-col>
     </b-row>
     <b-table

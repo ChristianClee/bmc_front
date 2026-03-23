@@ -1,133 +1,156 @@
+<!-- eslint-disable -->
 <template>
-  <b-container fluid="xl">
+  <b-container >
     <page-title />
-
-    <b-row>
-      <b-col md="8" lg="8" xl="6">
-        <page-section
-          :section-title="$t('pageProfileSettings.profileInfoTitle')"
-        >
-          <dl>
-            <dt>{{ $t('pageProfileSettings.username') }}</dt>
-            <dd>
-              {{ username }}
-            </dd>
-          </dl>
-        </page-section>
-      </b-col>
-    </b-row>
-
-    <b-form @submit.prevent="submitForm">
+    <b-card>
       <b-row>
-        <b-col sm="8" md="6" xl="3">
+        <b-col>
           <page-section
-            :section-title="$t('pageProfileSettings.changePassword')"
+            :section-title="$t('pageProfileSettings.profileInfoTitle')"
           >
-            <b-form-group
-              id="input-group-1"
-              :label="$t('pageProfileSettings.newPassword')"
-              label-for="input-1"
-            >
-              <b-form-text id="password-help-block">
-                {{
-                  $t('pageUserManagement.modal.passwordMustBeBetween', {
-                    min: passwordRequirements.minLength,
-                    max: passwordRequirements.maxLength,
-                  })
-                }}
-              </b-form-text>
-              <input-password-toggle>
-                <b-form-input
-                  id="password"
-                  v-model="form.newPassword"
-                  type="password"
-                  aria-describedby="password-help-block"
-                  :state="getValidationState($v.form.newPassword)"
-                  data-test-id="profileSettings-input-newPassword"
-                  class="form-control-with-button"
-                  @input="$v.form.newPassword.$touch()"
-                />
-                <b-form-invalid-feedback role="alert">
-                  <template
-                    v-if="
-                      !$v.form.newPassword.minLength ||
-                      !$v.form.newPassword.maxLength
-                    "
-                  >
-                    {{
-                      $t('pageProfileSettings.newPassLabelTextInfo', {
-                        min: passwordRequirements.minLength,
-                        max: passwordRequirements.maxLength,
-                      })
-                    }}
-                  </template>
-                </b-form-invalid-feedback>
-              </input-password-toggle>
-            </b-form-group>
-            <b-form-group
-              id="input-group-2"
-              :label="$t('pageProfileSettings.confirmPassword')"
-              label-for="input-2"
-            >
-              <input-password-toggle>
-                <b-form-input
-                  id="password-confirmation"
-                  v-model="form.confirmPassword"
-                  type="password"
-                  :state="getValidationState($v.form.confirmPassword)"
-                  data-test-id="profileSettings-input-confirmPassword"
-                  class="form-control-with-button"
-                  @input="$v.form.confirmPassword.$touch()"
-                />
-                <b-form-invalid-feedback role="alert">
-                  <template v-if="!$v.form.confirmPassword.sameAsPassword">
-                    {{ $t('pageProfileSettings.passwordsDoNotMatch') }}
-                  </template>
-                </b-form-invalid-feedback>
-              </input-password-toggle>
-            </b-form-group>
+            <dt>{{ $t('pageProfileSettings.username') }}</dt>
+            <h3>{{ username }}</h3>
           </page-section>
         </b-col>
       </b-row>
-      <page-section :section-title="$t('pageProfileSettings.timezoneDisplay')">
-        <p>{{ $t('pageProfileSettings.timezoneDisplayDesc') }}</p>
+    </b-card>
+    <!-- <b-card-group > -->
+    <b-card class="mb-4">
+      <b-form @submit.prevent="submitForm">
         <b-row>
-          <b-col md="9" lg="8" xl="9">
-            <b-form-group :label="$t('pageProfileSettings.timezone')">
-              <b-form-radio
-                v-model="form.isUtcDisplay"
-                :value="true"
-                data-test-id="profileSettings-radio-defaultUTC"
+          <b-col>
+            <page-section
+              :section-title="$t('pageProfileSettings.changePassword')"
+            >
+              <b-form-group
+                id="input-group-1"
+                :label="$t('pageProfileSettings.newPassword')"
+                label-for="input-1"
               >
-                {{ $t('pageProfileSettings.defaultUTC') }}
-              </b-form-radio>
-              <b-form-radio
-                v-model="form.isUtcDisplay"
-                :value="false"
-                data-test-id="profileSettings-radio-browserOffset"
+                <b-form-text id="password-help-block">
+                  {{
+                    $t('pageUserManagement.modal.passwordMustBeBetween', {
+                      min: passwordRequirements.minLength,
+                      max: passwordRequirements.maxLength,
+                    })
+                  }}
+                </b-form-text>
+                <input-password-toggle>
+                  <b-form-input
+                    id="password"
+                    v-model="form.newPassword"
+                    type="password"
+                    aria-describedby="password-help-block"
+                    :state="getValidationState($v.form.newPassword)"
+                    data-test-id="profileSettings-input-newPassword"
+                    class="form-control-with-button"
+                    @input="$v.form.newPassword.$touch()"
+                  />
+                  <b-form-invalid-feedback role="alert">
+                    <template
+                      v-if="
+                        !$v.form.newPassword.minLength ||
+                        !$v.form.newPassword.maxLength
+                      "
+                    >
+                      {{
+                        $t('pageProfileSettings.newPassLabelTextInfo', {
+                          min: passwordRequirements.minLength,
+                          max: passwordRequirements.maxLength,
+                        })
+                      }}
+                    </template>
+                  </b-form-invalid-feedback>
+                </input-password-toggle>
+              </b-form-group>
+              <b-form-group
+                id="input-group-2"
+                :label="$t('pageProfileSettings.confirmPassword')"
+                label-for="input-2"
               >
-                {{
-                  $t('pageProfileSettings.browserOffset', {
-                    timezone,
-                  })
-                }}
-              </b-form-radio>
-            </b-form-group>
+                <input-password-toggle>
+                  <b-form-input
+                    id="password-confirmation"
+                    v-model="form.confirmPassword"
+                    type="password"
+                    :state="getValidationState($v.form.confirmPassword)"
+                    data-test-id="profileSettings-input-confirmPassword"
+                    class="form-control-with-button"
+                    @input="$v.form.confirmPassword.$touch()"
+                  />
+                  <b-form-invalid-feedback role="alert">
+                    <template v-if="!$v.form.confirmPassword.sameAsPassword">
+                      {{ $t('pageProfileSettings.passwordsDoNotMatch') }}
+                    </template>
+                  </b-form-invalid-feedback>
+                </input-password-toggle>
+              </b-form-group>
+            </page-section>
+          </b-col>
+          <b-col>
+            <page-section :section-title="$t('pageProfileSettings.timezoneDisplay')">
+              <p>{{ `${$t('pageProfileSettings.timezoneDisplayDesc')}, ${$t('pageProfileSettings.timezone').toLowerCase()}` }}</p>
+              <!-- <b-row> -->
+                <!-- <b-col md="9" lg="8" xl="9"> -->
+                  <b-form-group style="margin-top: 2rem;">
+                    <b-form-radio
+                      v-model="form.isUtcDisplay"
+                      :value="true"
+                      data-test-id="profileSettings-radio-defaultUTC"
+                      size="lg"
+                    >
+                      {{ $t('pageProfileSettings.defaultUTC') }}
+                    </b-form-radio>
+                    <b-form-radio
+                      v-model="form.isUtcDisplay"
+                      :value="false"
+                      data-test-id="profileSettings-radio-browserOffset"
+                      style="margin-top: 4.5rem;"
+                      size="lg"
+                    >
+                      {{
+                        $t('pageProfileSettings.browserOffset', {
+                          timezone,
+                        })
+                      }}
+                    </b-form-radio>
+                  </b-form-group>
+                <!-- </b-col> -->
+              <!-- </b-row> -->
+            </page-section>
           </b-col>
         </b-row>
+
+
+        <b-button
+          variant="link"
+          class="usual-btn btn-link"
+          type="submit"
+          data-test-id="profileSettings-button-saveSettings"
+        >
+          {{ $t('global.action.saveSettings') }}
+        </b-button>
+      </b-form>
+    </b-card>
+
+    <b-card class="mb-4">
+      <page-section :section-title="'Опциональные настройки'">
       </page-section>
-      <b-button
-        variant="primary"
-        type="submit"
-        data-test-id="profileSettings-button-saveSettings"
+      <b-form-group 
+        label="Цветовая тема"
+        v-slot="{ ariaDescribedby }"
       >
-        {{ $t('global.action.saveSettings') }}
-      </b-button>
-    </b-form>
+        <b-form-checkbox :aria-describedby="ariaDescribedby" size="lg" @change="chengeColorTheme" v-model="isColorThemeLight" name="check-button" switch>
+          {{ isColorThemeLight? "Светлая" : "Тёмная" }} 
+        </b-form-checkbox>
+      </b-form-group>
+    </b-card>
+
   </b-container>
 </template>
 
 <script>
+/*eslint-disable*/
 import BVToastMixin from '@/components/Mixins/BVToastMixin';
 import InputPasswordToggle from '@/components/Global/InputPasswordToggle';
 import { maxLength, minLength, sameAs } from 'vuelidate/lib/validators';
@@ -153,6 +176,7 @@ export default {
         confirmPassword: '',
         isUtcDisplay: this.$store.getters['global/isUtcDisplay'],
       },
+      isColorThemeLight: true
     };
   },
   computed: {
@@ -167,6 +191,7 @@ export default {
     },
   },
   created() {
+    this.setColorThemeLight()
     this.startLoader();
     this.$store
       .dispatch('userManagement/getAccountSettings')
@@ -217,6 +242,28 @@ export default {
       }
       this.saveTimeZonePrefrenceData();
     },
+    setColorThemeLight(){
+      const colorTheme = localStorage.getItem('colorTheme')
+      if(colorTheme == 'light-theme'){
+        this.isColorThemeLight = true
+      }else{
+        this.isColorThemeLight = false
+      }
+    },
+    chengeColorTheme(){
+      const colorTheme = localStorage.getItem('colorTheme')
+      
+      if(colorTheme == 'light-theme'){
+        document.body.className = 'dark-theme'
+        localStorage.setItem('colorTheme', 'dark-theme')
+      }else{
+        document.body.className = 'light-theme'
+        localStorage.setItem('colorTheme', 'light-theme')
+      }
+    }
   },
 };
 </script>
+<style lang="css" scoped>
+
+</style>

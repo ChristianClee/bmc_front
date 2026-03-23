@@ -1,0 +1,14 @@
+.scrol-style{
+  &::-webkit-scrollbar {
+    width: 12px;
+  }
+  &::-webkit-scrollbar-thumb {
+    background: var(--bgNav);
+    border-radius: 10px;
+    border: 2px solid black;
+    box-shadow: inset 0 0 4px 1px rgb(109, 109, 109);
+  }
+  &::-webkit-scrollbar-thumb:hover {
+    background: #494949;
+  }
+}

@@ -1,16 +1,18 @@
+<!-- eslint-disable -->
 <template>
   <div>
     <b-row>
-      <b-col md="9">
+      <b-col>
         <alert :show="isServiceEnabled === false" variant="info">
           {{ $t('pageLdap.tableRoleGroups.alertContent') }}
         </alert>
       </b-col>
     </b-row>
     <b-row>
-      <b-col class="text-right" md="9">
+      <b-col class="text-right" >
         <b-btn
-          variant="primary"
+          variant="link"
+          class="usual-btn btn-link mb-3"
           :disabled="!isServiceEnabled"
           @click="initRoleGroupModal(null)"
         >
@@ -20,7 +22,7 @@
       </b-col>
     </b-row>
     <b-row>
-      <b-col md="9">
+      <b-col>
         <table-toolbar
           ref="toolbar"
           :selected-items-count="selectedRows.length"

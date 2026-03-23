@@ -1,8 +1,8 @@
 <template>
-  <b-container fluid="xl">
+  <b-container>
     <!-- <h2>Table Temperature</h2> -->
     <page-section :section-title="$t('pageSensors.tables.tableTemperature')">
-      <b-row class="align-items-end">
+      <b-row class="align-items-end mb-3">
         <b-col sm="6" md="5" xl="4">
           <search
             :placeholder="$t('pageSensors.searchForSensors')"
@@ -64,6 +64,7 @@
             <template #head(checkbox)>
               <b-form-checkbox
                 v-model="tableHeaderCheckboxModel"
+                size="lg"
                 :indeterminate="tableHeaderCheckboxIndeterminate"
                 @change="onChangeHeaderCheckbox($refs.table)"
               >
@@ -73,6 +74,7 @@
             <template #cell(checkbox)="row">
               <b-form-checkbox
                 v-model="row.rowSelected"
+                size="lg"
                 @change="toggleSelectRow($refs.table, row.index)"
               >
                 <span class="sr-only">{{ $t('global.table.selectItem') }}</span>

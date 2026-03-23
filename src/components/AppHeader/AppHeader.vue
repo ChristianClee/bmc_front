@@ -1,34 +1,16 @@
+<!-- eslint-disable -->
 <template>
   <div>
     <header id="page-header">
-      <a
+      <!-- <a
         class="link-skip-nav btn btn-light"
         href="#main-content"
         @click="setFocus"
       >
         {{ $t('appHeader.skipToContent') }}
-      </a>
-      <b-navbar type="dark" :aria-label="$t('appHeader.applicationHeader')">
-        <!-- Left aligned nav items -->
-        <b-button
-          id="app-header-trigger"
-          class="nav-trigger"
-          aria-hidden="true"
-          type="button"
-          variant="link"
-          :class="{ open: isNavigationOpen }"
-          @click="toggleNavigation"
-        >
-          <icon-close
-            v-if="isNavigationOpen"
-            :title="$t('appHeader.titleHideNavigation')"
-          />
-          <icon-menu
-            v-if="!isNavigationOpen"
-            :title="$t('appHeader.titleShowNavigation')"
-          />
-        </b-button>
-        <b-navbar-nav>
+      </a> -->
+      <div class="header-content">
+        <div class="brand">
           <b-navbar-brand
             class="mr-0"
             to="/"
@@ -40,71 +22,96 @@
               :alt="altLogo"
             />
           </b-navbar-brand>
-          <div v-if="isNavTagPresent" :key="routerKey" class="pl-2 nav-tags">
-            <span>|</span>
+          <div v-if="isNavTagPresent" :key="routerKey" class="nav-tags">
             <span class="pl-3 asset-tag">{{ assetTag }}</span>
             <span class="pl-3">{{ modelType }}</span>
             <span class="pl-3">{{ serialNumber }}</span>
           </div>
-        </b-navbar-nav>
-        <!-- Right aligned nav items -->
-        <b-navbar-nav class="ml-auto helper-menu">
-          <b-nav-item
-            v-if="isDownload"
-            to="/logs/event-logs"
-            data-test-id="appHeader-container-health"
-          >
-            <status-icon :status="healthStatusIcon" />
-            {{ $t('appHeader.health') }}
-          </b-nav-item>
-          <b-nav-item
-            to="/operations/server-power-operations"
-            data-test-id="appHeader-container-power"
-          >
-            <status-icon :status="serverStatusIcon" />
-            {{ $t('appHeader.power') }}
-          </b-nav-item>
-          <!-- Using LI elements instead of b-nav-item to support semantic button elements -->
-          <li class="nav-item">
+        </div>
+        <div class="header-body">
+          <b-navbar class="navbar" type="dark" :aria-label="$t('appHeader.applicationHeader')">
+            <!-- Left aligned nav items -->
             <b-button
-              id="app-header-refresh"
+              id="app-header-trigger"
+              class="nav-trigger"
+              aria-hidden="true"
+              type="button"
               variant="link"
-              data-test-id="appHeader-button-refresh"
-              :disabled="isRefreshDisabled"
-              @click="refresh"
+              :class="{ open: isNavigationOpen }"
+              @click="toggleNavigation"
             >
-              <icon-renew :title="$t('appHeader.titleRefresh')" />
-              <span class="responsive-text">{{ $t('appHeader.refresh') }}</span>
+              <icon-close
+                v-if="isNavigationOpen"
+                :title="$t('appHeader.titleHideNavigation')"
+              />
+              <icon-menu
+                v-if="!isNavigationOpen"
+                :title="$t('appHeader.titleShowNavigation')"
+              />
             </b-button>
-          </li>
-          <li class="nav-item">
-            <b-dropdown
-              id="app-header-user"
-              variant="link"
-              right
-              data-test-id="appHeader-container-user"
-            >
-              <template #button-content>
-                <icon-avatar :title="$t('appHeader.titleProfile')" />
-                <span class="responsive-text">{{ username }}</span>
-              </template>
-              <b-dropdown-item
-                to="/profile-settings"
-                data-test-id="appHeader-link-profile"
-                >{{ $t('appHeader.profileSettings') }}
-              </b-dropdown-item>
-              <b-dropdown-item
-                data-test-id="appHeader-link-logout"
-                @click="logout"
+    
+            <!-- Right aligned nav items -->
+            <b-navbar-nav class="ml-auto helper-menu">
+              <b-nav-item
+                v-if="isDownload"
+                to="/logs/event-logs"
+                data-test-id="appHeader-container-health"
+              > 
+                  <status-icon :status="healthStatusIcon" />
+                {{ $t('appHeader.health') }}
+              </b-nav-item>
+              <b-nav-item
+                to="/operations/server-power-operations"
+                data-test-id="appHeader-container-power"
               >
-                {{ $t('appHeader.logOut') }}
-              </b-dropdown-item>
-            </b-dropdown>
-          </li>
-        </b-navbar-nav>
-      </b-navbar>
+                <status-icon :status="serverStatusIcon" />
+                {{ $t('appHeader.power') }}
+              </b-nav-item>
+              <!-- Using LI elements instead of b-nav-item to support semantic button elements -->
+              <li class="nav-item">
+                <b-button
+                  id="app-header-refresh"
+                  variant="link"
+                  data-test-id="appHeader-button-refresh"
+                  :disabled="isRefreshDisabled"
+                  @click="refresh"
+                >
+                  <icon-renew :title="$t('appHeader.titleRefresh')" />
+                  <span class="responsive-text">{{ $t('appHeader.refresh') }}</span>
+                </b-button>
+              </li>
+              <li class="nav-item">
+                <b-dropdown
+                  id="app-header-user"
+                  variant="link"
+                  right
+                  data-test-id="appHeader-container-user"
+                >
+                  <template #button-content>
+                    <icon-avatar :title="$t('appHeader.titleProfile')" />
+                    <span class="responsive-text">{{ username }}</span>
+                  </template>
+                  <b-dropdown-item
+                    to="/profile-settings"
+                    data-test-id="appHeader-link-profile"
+                    >{{ $t('appHeader.profileSettings') }}
+                  </b-dropdown-item>
+                  <b-dropdown-item
+                    data-test-id="appHeader-link-logout"
+                    @click="logout"
+                  >
+                    {{ $t('appHeader.logOut') }}
+                  </b-dropdown-item>
+                </b-dropdown>
+              </li>
+            </b-navbar-nav>
+          </b-navbar>
+          <div class="loadingBarContainer">
+            <loading-bar />
+          </div>
+        </div>
+      </div>
     </header>
-    <loading-bar />
   </div>
 </template>
 
@@ -119,6 +126,7 @@ import StatusIcon from '@/components/Global/StatusIcon';
 import LoadingBar from '@/components/Global/LoadingBar';
 import CashMixin from '@/components/Mixins/CashMixin.js';
 import LoadingBarMixin from '@/components/Mixins/LoadingBarMixin.js';
+import { divide } from 'lodash';
 
 export default {
   name: 'AppHeader',
@@ -249,7 +257,51 @@ export default {
 @mixin focus-box-shadow($padding-color: $navbar-color, $outline-color: $white) {
   box-shadow: inset 0 0 0 3px $padding-color, inset 0 0 0 5px $outline-color;
 }
+#page-header{
+  height: $height-header;
+  background: var(--bgBase);
+  transition: background 0.5s;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.img-wrapper{
+  border: 1px solid black;
+}
+.header-content{
+  flex-grow: 1;
+  margin: 0 0.5rem;
+  background-color: var( --bgNav);
+  border-radius: 0.5rem;
+  border: 2px solid black;
+  box-shadow: 0 0 7px 2px rgb(75, 75, 75);
+  display: flex;
+  padding: 0.5rem;
+}
+.brand{
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.nav-tags{
+  color: var(--colorNav);
+  @media (max-width:1000px){
+    display: none;
+  }
+}
+.header-body{
+  flex-grow: 1;
+}
+.navbar{
+}
+.loadingBarContainer{
+  height: $height-loading-bar;
+  // border: 1px solid red;
+  margin: 0 1rem;
+  // width: 100%;
+}
 .app-header {
+  flex-grow: 1;
   .link-skip-nav {
     position: absolute;
     top: -60px;
@@ -264,36 +316,40 @@ export default {
   .navbar-text,
   .nav-link,
   .btn-link {
-    color: color('white') !important;
-    fill: currentColor;
+    color: var(--colorNav) !important;
+    // fill: red !important;
     padding: 0.68rem 1rem !important;
-
-    &:hover {
-      background-color: theme-color-level(light, 10);
+    // background-color: var(--bgCard);
+    border: 2px solid var(--colorNav);
+    border-radius: 0.5rem;
+    margin-left: 0.5rem;
+    &:hover { 
+      border-color: var(--bgDetails);
+      // outline: 2px solid var(--bgDetails);
+      
     }
     &:active {
-      background-color: theme-color-level(light, 9);
+      background-color: var(--bgCard);
     }
-    &:focus {
-      @include focus-box-shadow;
-      outline: 0;
-    }
+    // &:focus {
+    //   @include focus-box-shadow;
+    //   outline: 0;
+    // }
   }
 
   .nav-item {
-    fill: theme-color('light');
+    color: red !important
   }
 
   .navbar {
     padding: 0;
-    background-color: $navbar-color;
-    @include media-breakpoint-up($responsive-layout-bp) {
-      height: $header-height;
-    }
+    // @include media-breakpoint-up($responsive-layout-bp) {
+    //   // height: $height-header;
+    // }
 
     .helper-menu {
+      
       @include media-breakpoint-down(sm) {
-        background-color: gray('800');
         width: 100%;
         justify-content: flex-end;
 
@@ -313,36 +369,20 @@ export default {
           @include sr-only;
         }
       }
-    }
-  }
-
-  .navbar-nav {
-    @include media-breakpoint-up($responsive-layout-bp) {
-      padding: 0 $spacer;
-    }
-    align-items: center;
-
-    .navbar-brand,
-    .nav-link {
-      transition: $focus-transition;
-    }
-    .nav-tags {
-      color: theme-color-level(light, 3);
-      @include media-breakpoint-down(xs) {
-        @include sr-only;
-      }
-      .asset-tag {
-        @include media-breakpoint-down($responsive-layout-bp) {
-          @include sr-only;
-        }
+      & > * span {
+        // fill: red !important;
+        // color: red;
       }
     }
   }
+
 
   .nav-trigger {
-    fill: theme-color('light');
-    width: $header-height;
-    height: $header-height;
+    // background-color: red;
+    // color: red !important;
+    // fill: theme-color('light');
+    // width: $height-header;
+    // height: $height-header;
     transition: none;
     display: inline-flex;
     flex: 0 0 20px;
@@ -354,7 +394,7 @@ export default {
 
     &:hover {
       fill: theme-color('light');
-      background-color: theme-color-level(light, 10);
+      // background-color: theme-color-level(light, 10);
     }
 
     &.open {
@@ -375,19 +415,8 @@ export default {
   }
 
   .navbar-expand {
-    @include media-breakpoint-down(sm) {
-      flex-flow: wrap;
-    }
   }
 }
 
-.navbar-brand {
-  padding: $spacer/2;
-  height: $header-height;
-  line-height: 1;
-  &:focus {
-    box-shadow: inset 0 0 0 3px $navbar-color, inset 0 0 0 5px color('white');
-    outline: 0;
-  }
-}
+
 </style>

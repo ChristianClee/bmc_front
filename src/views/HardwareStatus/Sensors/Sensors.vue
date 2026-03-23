@@ -1,29 +1,44 @@
+<!-- eslint-disable -->
 <template>
-  <div>
-    <page-title />
-    <b-row v-if="this.isDownLoad()">
-      <b-col>
-        <b-form-checkbox
-          v-model="autoUpdate"
-          size="lg"
-          switch
-          @change="tuggleUpdateSensors"
-        >
-          {{ $t('pageSensors.updateSensors') }}
-        </b-form-checkbox>
-      </b-col>
-      <b-col>
-        <input
-          type="number"
-          :value="getTimeUpdate()"
-          @input="chengeAutoUpdateTime"
-        />
-      </b-col>
-    </b-row>
-    <sensors-table-voltage />
-    <sensors-table-temperature />
-    <sensors-table-rotation />
-  </div>
+  <b-container>
+    <div>
+      <page-title />
+      <b-card>
+        <b-row v-if="this.isDownLoad()">
+          <b-col>
+            <b-form-checkbox
+              v-model="autoUpdate"
+              size="lg"
+              switch
+              @change="tuggleUpdateSensors"
+            >
+              {{ $t('pageSensors.updateSensors') }}
+            </b-form-checkbox>
+          </b-col>
+          <b-col>
+            <b-row style="gap:1rem; align-items: center;">
+              <b-input
+                class="sensor-input"
+                type="number"
+                :value="getTimeUpdate()"
+                @input="chengeAutoUpdateTime"
+              />
+              <div>sec</div>
+            </b-row>
+          </b-col>
+        </b-row>
+      </b-card>
+      <b-card>
+        <sensors-table-voltage />
+      </b-card>
+      <b-card>
+        <sensors-table-temperature />
+      </b-card>
+      <b-card>
+        <sensors-table-rotation />
+      </b-card>
+    </div>
+  </b-container>
 </template>
 <script>
 /* eslint-disable */
@@ -141,3 +156,9 @@ export default {
 
 };
 </script>
+<style lang="scss" scoped >
+  .sensor-input{
+    width: 5rem;
+    text-align: center;
+  }
+</style>

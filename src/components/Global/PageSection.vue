@@ -19,7 +19,7 @@ export default {
 
 <style lang="scss" scoped>
 .page-section {
-  margin-bottom: $spacer * 4;
+  // margin-bottom: $spacer * 4;
 }
 
 h2 {

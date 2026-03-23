@@ -1,278 +1,289 @@
 <!--eslint-disable-->
 <template>
-  <b-container fluid="xl">
+  <b-container>
     <page-title :description="$t('pageSnmp.description')" />
-    <b-row>
-      <b-col md="8">
-        <b-form-group class="mb-3" :label="$t('pageSnmp.enableV1')">
-          <b-form-checkbox
-            v-model="currentEnableV1"
-            data-test-id="snmp-checkbox-enableV1"
-          >
-            {{ $t('global.action.enable') }}
-          </b-form-checkbox>
-        </b-form-group>
-      </b-col>
-    </b-row>
-    <b-row>
-      <b-col md="8">
-        <b-form-group class="mb-3" :label="$t('pageSnmp.enableV2C')">
-          <b-form-checkbox
-            v-model="currentEnableV2C"
-            data-test-id="snmp-checkbox-enableV2C"
-          >
-            {{ $t('global.action.enable') }}
-          </b-form-checkbox>
-        </b-form-group>
-      </b-col>
-    </b-row>
-    <b-row>
-      <b-col md="8">
-        <b-form-group class="mb-3" :label="$t('pageSnmp.enableV3')">
-          <b-form-checkbox
-            v-model="currentEnableV3"
-            data-test-id="snmp-checkbox-enableV3"
-          >
-            {{ $t('global.action.enable') }}
-          </b-form-checkbox>
-        </b-form-group>
-      </b-col>
-    </b-row>
-    <b-row>
-      <b-col>
-        <b-form-group :label="$t('pageSnmp.community')" label-for="community">
-          <b-form-input
-            id="community"
-            v-model="currentCommunity"
-            type="text"
-            :disabled="enableV1 == false && enableV2C == false"
-          />
-        </b-form-group>
-      </b-col>
-    </b-row>
-    <b-row>
-      <b-col>
-        <b-form-group :label="$t('pageSnmp.user')" label-for="user">
-          <b-form-input
-            id="user"
-            v-model="currentUser"
-            type="text"
-            :disabled="enableV3 == false"
-          />
-        </b-form-group>
-      </b-col>
-    </b-row>
-    <b-row>
-      <b-col>
-        <b-form-group
-          :label="$t('pageSnmp.authProt')"
-          label-for="snmp-authProt"
-        >
-          <b-form-select
-            id="snmp-authProt"
-            v-model="currentAuthProt"
-            :options="authProtList"
-            data-test-id="snmp-select-authProt"
-            :value="$t('pageSnmp.withoutAuth')"
-            :disabled="enableV3 == false"
-          >
-          </b-form-select>
-        </b-form-group>
-      </b-col>
-    </b-row>
-    <b-row>
-      <b-col>
-        <b-form-group :label="$t('pageSnmp.authPass')" label-for="authPass">
-          <input-password-toggle>
+    <b-card>
+      <b-row>
+        <b-col md="8">
+          <b-form-group class="mb-3" :label="$t('pageSnmp.enableV1')">
+            <b-form-checkbox
+              v-model="currentEnableV1"
+              data-test-id="snmp-checkbox-enableV1"
+            >
+              {{ $t('global.action.enable') }}
+            </b-form-checkbox>
+          </b-form-group>
+        </b-col>
+      </b-row>
+      <b-row>
+        <b-col md="8">
+          <b-form-group class="mb-3" :label="$t('pageSnmp.enableV2C')">
+            <b-form-checkbox
+              v-model="currentEnableV2C"
+              data-test-id="snmp-checkbox-enableV2C"
+            >
+              {{ $t('global.action.enable') }}
+            </b-form-checkbox>
+          </b-form-group>
+        </b-col>
+      </b-row>
+      <b-row>
+        <b-col md="8">
+          <b-form-group class="mb-3" :label="$t('pageSnmp.enableV3')">
+            <b-form-checkbox
+              v-model="currentEnableV3"
+              data-test-id="snmp-checkbox-enableV3"
+            >
+              {{ $t('global.action.enable') }}
+            </b-form-checkbox>
+          </b-form-group>
+        </b-col>
+      </b-row>
+    </b-card>
+    <b-card>
+      <b-row>
+        <b-col>
+          <b-form-group :label="$t('pageSnmp.community')" label-for="community">
             <b-form-input
-              id="authPass"
-              v-model="currentAuthPass"
-              type="password"
+              id="community"
+              v-model="currentCommunity"
+              type="text"
+              :disabled="enableV1 == false && enableV2C == false"
+            />
+          </b-form-group>
+        </b-col>
+      </b-row>
+      <b-row>
+        <b-col>
+          <b-form-group :label="$t('pageSnmp.user')" label-for="user">
+            <b-form-input
+              id="user"
+              v-model="currentUser"
+              type="text"
+              :disabled="enableV3 == false"
+            />
+          </b-form-group>
+        </b-col>
+      </b-row>
+    </b-card>
+    <b-card>
+
+      <b-row>
+        <b-col>
+          <b-form-group
+            :label="$t('pageSnmp.authProt')"
+            label-for="snmp-authProt"
+          >
+            <b-form-select
+              id="snmp-authProt"
+              v-model="currentAuthProt"
+              :options="authProtList"
+              data-test-id="snmp-select-authProt"
+              :value="$t('pageSnmp.withoutAuth')"
+              :disabled="enableV3 == false"
+            >
+            </b-form-select>
+          </b-form-group>
+        </b-col>
+      </b-row>
+      <b-row>
+        <b-col>
+          <b-form-group :label="$t('pageSnmp.authPass')" label-for="authPass">
+            <input-password-toggle>
+              <b-form-input
+                id="authPass"
+                v-model="currentAuthPass"
+                type="password"
+                :disabled="enableV3 == false || authProt == 'NO_USE'"
+                class="form-control-with-button"
+                :state="!this.passwords.auth.isInvalid"
+                @input="() => this.validateTest(this.passwords.auth, this.authPass)"
+              />
+              <b-form-invalid-feedback role="alert">
+                <template v-if="this.passwords.auth.isEmpty">
+                  {{ $t('global.form.fieldRequired') }}
+                </template>
+                <template v-else-if="this.passwords.auth.isWrongCountLength">
+                  {{
+                    $t('pageUserManagement.modal.passwordMustBeBetween', {
+                      min: passwords.minLength,
+                      max: passwords.maxLength,
+                    }) + '.'
+                  }}
+                </template>
+                <template v-else-if="this.passwords.auth.isIncorrectLetters">
+                  {{
+                    $t(
+                      'pageUserManagement.modal.passwordMustNotIncludeSpecSymbol', {
+                        symbol: this.passwords.incorrectLetters.join(' ')
+                      }
+                    ) + '.'
+                  }}
+                </template>
+              </b-form-invalid-feedback>
+            </input-password-toggle>
+          </b-form-group>
+        </b-col>
+        <b-col>
+          <b-form-group
+            :label="$t('pageSnmp.authPassRep')"
+            label-for="authPassRep"
+          >
+            <input-password-toggle>
+              <b-form-input
+                id="authPassRep"
+                v-model="authPassRep"
+                type="password"
+                :state="!this.passwords.confirmAuth.isInvalid"
+                :disabled="enableV3 == false || authProt == 'NO_USE'"
+                class="form-control-with-button"
+                @input="() => this.validateTest(this.passwords.confirmAuth, this.authPassRep)"
+              />
+              <b-form-invalid-feedback role="alert">
+                <template v-if="this.passwords.confirmAuth.isEmpty">
+                  {{ $t('global.form.fieldRequired') }}
+                </template>
+                <template v-else-if="this.passwords.confirmAuth.isWrongCountLength">
+                  {{
+                    $t('pageUserManagement.modal.passwordMustBeBetween', {
+                      min: passwords.minLength,
+                      max: passwords.maxLength,
+                    }) + '.'
+                  }}
+                </template>
+                <template v-else-if="this.passwords.confirmAuth.isIncorrectLetters">
+                  {{
+                    $t(
+                      'pageUserManagement.modal.passwordMustNotIncludeSpecSymbol', {
+                        symbol: this.passwords.incorrectLetters.join(' ')
+                      }
+                    ) + '.'
+                  }}
+                </template>
+              </b-form-invalid-feedback>
+            </input-password-toggle>
+          </b-form-group>
+        </b-col>
+      </b-row>  
+    </b-card>
+    <b-card>
+      <b-row>
+        <b-col>
+          <b-form-group
+            :label="$t('pageSnmp.privProt')"
+            label-for="snmp-privProt"
+          >
+            <b-form-select
+              id="snmp-privProt"
+              v-model="currentPrivProt"
+              :options="privProtList"
+              data-test-id="snmp-select-privProt"
+              :value="$t('pageSnmp.withoutPriv')"
               :disabled="enableV3 == false || authProt == 'NO_USE'"
-              class="form-control-with-button"
-              :state="!this.passwords.auth.isInvalid"
-              @input="() => this.validateTest(this.passwords.auth, this.authPass)"
-            />
-            <b-form-invalid-feedback role="alert">
-              <template v-if="this.passwords.auth.isEmpty">
-                {{ $t('global.form.fieldRequired') }}
-              </template>
-              <template v-else-if="this.passwords.auth.isWrongCountLength">
-                {{
-                  $t('pageUserManagement.modal.passwordMustBeBetween', {
-                    min: passwords.minLength,
-                    max: passwords.maxLength,
-                  }) + '.'
-                }}
-              </template>
-              <template v-else-if="this.passwords.auth.isIncorrectLetters">
-                {{
-                  $t(
-                    'pageUserManagement.modal.passwordMustNotIncludeSpecSymbol', {
-                      symbol: this.passwords.incorrectLetters.join(' ')
-                    }
-                  ) + '.'
-                }}
-              </template>
-            </b-form-invalid-feedback>
-          </input-password-toggle>
-        </b-form-group>
-      </b-col>
-      <b-col>
-        <b-form-group
-          :label="$t('pageSnmp.authPassRep')"
-          label-for="authPassRep"
-        >
-          <input-password-toggle>
-            <b-form-input
-              id="authPassRep"
-              v-model="authPassRep"
-              type="password"
-              :state="!this.passwords.confirmAuth.isInvalid"
-              :disabled="enableV3 == false || authProt == 'NO_USE'"
-              class="form-control-with-button"
-              @input="() => this.validateTest(this.passwords.confirmAuth, this.authPassRep)"
-            />
-            <b-form-invalid-feedback role="alert">
-              <template v-if="this.passwords.confirmAuth.isEmpty">
-                {{ $t('global.form.fieldRequired') }}
-              </template>
-              <template v-else-if="this.passwords.confirmAuth.isWrongCountLength">
-                {{
-                  $t('pageUserManagement.modal.passwordMustBeBetween', {
-                    min: passwords.minLength,
-                    max: passwords.maxLength,
-                  }) + '.'
-                }}
-              </template>
-              <template v-else-if="this.passwords.confirmAuth.isIncorrectLetters">
-                {{
-                  $t(
-                    'pageUserManagement.modal.passwordMustNotIncludeSpecSymbol', {
-                      symbol: this.passwords.incorrectLetters.join(' ')
-                    }
-                  ) + '.'
-                }}
-              </template>
-            </b-form-invalid-feedback>
-          </input-password-toggle>
-        </b-form-group>
-      </b-col>
-    </b-row>
-    <b-row>
-      <b-col>
-        <b-form-group
-          :label="$t('pageSnmp.privProt')"
-          label-for="snmp-privProt"
-        >
-          <b-form-select
-            id="snmp-privProt"
-            v-model="currentPrivProt"
-            :options="privProtList"
-            data-test-id="snmp-select-privProt"
-            :value="$t('pageSnmp.withoutPriv')"
-            :disabled="enableV3 == false || authProt == 'NO_USE'"
+            >
+            </b-form-select>
+          </b-form-group>
+        </b-col>
+      </b-row>
+      <b-row>
+        <b-col>
+          <b-form-group :label="$t('pageSnmp.privPass')" label-for="privPass">
+            <input-password-toggle>
+              <b-form-input
+                id="privPass"
+                v-model="currentPrivPass"
+                type="password"
+                :state="!this.passwords.transfer.isInvalid"
+                :disabled="
+                  enableV3 == false ||
+                  authProt == 'NO_USE' ||
+                  privProt == 'NO_USE'
+                "
+                class="form-control-with-button"
+                @input="() => this.validateTest(this.passwords.transfer, this.privPass)"
+              />
+              <b-form-invalid-feedback role="alert">
+                <template v-if="this.passwords.transfer.isEmpty">
+                  {{ $t('global.form.fieldRequired') }}
+                </template>
+                <template v-else-if="this.passwords.transfer.isWrongCountLength">
+                  {{
+                    $t('pageUserManagement.modal.passwordMustBeBetween', {
+                      min: passwords.minLength,
+                      max: passwords.maxLength,
+                    }) + '.'
+                  }}
+                </template>
+                <template v-else-if="this.passwords.transfer.isIncorrectLetters">
+                  {{
+                    $t(
+                      'pageUserManagement.modal.passwordMustNotIncludeSpecSymbol', {
+                        symbol: this.passwords.incorrectLetters.join(' ')
+                      }
+                    ) + '.'
+                  }}
+                </template>
+              </b-form-invalid-feedback>
+            </input-password-toggle>
+          </b-form-group>
+        </b-col>
+        <b-col>
+          <b-form-group
+            :label="$t('pageSnmp.privPassRep')"
+            label-for="privPassRep"
           >
-          </b-form-select>
-        </b-form-group>
-      </b-col>
-    </b-row>
+            <input-password-toggle>
+              <b-form-input
+                id="privPassRep"
+                v-model="privPassRep"
+                type="password"
+                :disabled="
+                  enableV3 == false ||
+                  authProt == 'NO_USE' ||
+                  privProt == 'NO_USE'
+                "
+                :state="!this.passwords.confirmTransfer.isInvalid"
+                class="form-control-with-button"
+                @input="() => this.validateTest(this.passwords.confirmTransfer, this.privPassRep)"
+              />
+              <b-form-invalid-feedback role="alert">
+                <template v-if="this.passwords.confirmTransfer.isEmpty">
+                  {{ $t('global.form.fieldRequired') }}
+                </template>
+                <template v-else-if="this.passwords.confirmTransfer.isWrongCountLength">
+                  {{
+                    $t('pageUserManagement.modal.passwordMustBeBetween', {
+                      min: passwords.minLength,
+                      max: passwords.maxLength,
+                    }) + '.'
+                  }}
+                </template>
+                <template v-else-if="this.passwords.confirmTransfer.isIncorrectLetters">
+                  {{
+                    $t(
+                      'pageUserManagement.modal.passwordMustNotIncludeSpecSymbol', {
+                        symbol: this.passwords.incorrectLetters.join(' ')
+                      }
+                    ) + '.'
+                  }}
+                </template>
+              </b-form-invalid-feedback>
+            </input-password-toggle>
+          </b-form-group>
+        </b-col>
+      </b-row>
+    </b-card>
+    
     <b-row>
-      <b-col>
-        <b-form-group :label="$t('pageSnmp.privPass')" label-for="privPass">
-          <input-password-toggle>
-            <b-form-input
-              id="privPass"
-              v-model="currentPrivPass"
-              type="password"
-              :state="!this.passwords.transfer.isInvalid"
-              :disabled="
-                enableV3 == false ||
-                authProt == 'NO_USE' ||
-                privProt == 'NO_USE'
-              "
-              class="form-control-with-button"
-              @input="() => this.validateTest(this.passwords.transfer, this.privPass)"
-            />
-            <b-form-invalid-feedback role="alert">
-              <template v-if="this.passwords.transfer.isEmpty">
-                {{ $t('global.form.fieldRequired') }}
-              </template>
-              <template v-else-if="this.passwords.transfer.isWrongCountLength">
-                {{
-                  $t('pageUserManagement.modal.passwordMustBeBetween', {
-                    min: passwords.minLength,
-                    max: passwords.maxLength,
-                  }) + '.'
-                }}
-              </template>
-              <template v-else-if="this.passwords.transfer.isIncorrectLetters">
-                {{
-                  $t(
-                    'pageUserManagement.modal.passwordMustNotIncludeSpecSymbol', {
-                      symbol: this.passwords.incorrectLetters.join(' ')
-                    }
-                  ) + '.'
-                }}
-              </template>
-            </b-form-invalid-feedback>
-          </input-password-toggle>
-        </b-form-group>
-      </b-col>
-      <b-col>
-        <b-form-group
-          :label="$t('pageSnmp.privPassRep')"
-          label-for="privPassRep"
-        >
-          <input-password-toggle>
-            <b-form-input
-              id="privPassRep"
-              v-model="privPassRep"
-              type="password"
-              :disabled="
-                enableV3 == false ||
-                authProt == 'NO_USE' ||
-                privProt == 'NO_USE'
-              "
-              :state="!this.passwords.confirmTransfer.isInvalid"
-              class="form-control-with-button"
-              @input="() => this.validateTest(this.passwords.confirmTransfer, this.privPassRep)"
-            />
-            <b-form-invalid-feedback role="alert">
-              <template v-if="this.passwords.confirmTransfer.isEmpty">
-                {{ $t('global.form.fieldRequired') }}
-              </template>
-              <template v-else-if="this.passwords.confirmTransfer.isWrongCountLength">
-                {{
-                  $t('pageUserManagement.modal.passwordMustBeBetween', {
-                    min: passwords.minLength,
-                    max: passwords.maxLength,
-                  }) + '.'
-                }}
-              </template>
-              <template v-else-if="this.passwords.confirmTransfer.isIncorrectLetters">
-                {{
-                  $t(
-                    'pageUserManagement.modal.passwordMustNotIncludeSpecSymbol', {
-                      symbol: this.passwords.incorrectLetters.join(' ')
-                    }
-                  ) + '.'
-                }}
-              </template>
-            </b-form-invalid-feedback>
-          </input-password-toggle>
-        </b-form-group>
-      </b-col>
-    </b-row>
-    <b-row>
-      <b-col>
+      <b-col cols="3">
         <b-form-group :label="$t('pageSnmp.engineId')" label-for="engineId">
           <b-form-input id="engineId" v-model="currentEngineId" type="text" />
         </b-form-group>
       </b-col>
     </b-row>
     <b-button 
-      variant="primary"
+      variant="link"
+      class="btn-link usual-btn "
       type="submit"
       @click="submitForm"
       :disabled="this.passwords.auth.isInvalid 

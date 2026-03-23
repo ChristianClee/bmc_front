@@ -73,13 +73,14 @@ export default {
 
 <style lang="scss" scoped>
 .progress {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: -0.4rem;
+  width: 100%;
+  background-color: var(--bgBase);
+  border-radius: 0.3rem;
+  box-shadow: inset 0 0 4px 1px rgb(139, 139, 139);
+  // background-color: r;
   opacity: 1;
   transition: opacity $duration--moderate-01 $standard-easing--productive;
-  height: 0.4rem;
+  height: $height-loading-bar;
 
   &.fade-enter, // Remove this vue2 based only class when switching to vue3
   &.fade-enter-from, // This is vue3 based only class modified from 'fade-enter'
@@ -88,6 +89,6 @@ export default {
   }
 }
 .progress-bar {
-  background-color: $loading-color;
+  background-color: var(--bgLoadingBar);
 }
 </style>
