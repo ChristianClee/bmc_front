@@ -3,7 +3,7 @@
   <b-container>
     <page-title />
     <b-card>
-      <b-row class="align-items-end">
+      <b-row class="align-items-end mb-3 px-3">
         <b-col sm="6" md="5" xl="4">
           <search
             :placeholder="$t('pageSessions.table.searchSessions')"

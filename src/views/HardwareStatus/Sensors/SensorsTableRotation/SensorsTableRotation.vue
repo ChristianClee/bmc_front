@@ -4,7 +4,7 @@
     <!-- <h2>Table Rotation</h2> -->
     <page-section :section-title="$t('pageSensors.tables.tableRotation')">
       <fans-controller :itemsFan="filteredSensors"/> 
-      <b-row class="align-items-end mb-3">
+      <b-row class="align-items-end mb-3 px-3" >
         <b-col sm="6" md="5" xl="4">
           <search
             :placeholder="$t('pageSensors.searchForSensors')"

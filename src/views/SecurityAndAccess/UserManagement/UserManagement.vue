@@ -20,7 +20,7 @@
         </b-col>
       </b-row>
       <b-row>
-        <b-col class="text-right mb-3">
+        <b-col class="text-right mb-3 px-3">
           <b-button
             variant="link"
             class="usual-btn btn-link"

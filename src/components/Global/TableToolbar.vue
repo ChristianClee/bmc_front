@@ -79,7 +79,7 @@ $toolbar-height: 46px;
 }
 
 .toolbar-content {
-  height: calc($toolbar-height + 2rem);
+  // height: calc(#{$toolbar-height} + 1.4rem);
   background-color: var(--bgNav);
   border: 2px solid var(--bgDetails);
   border-radius: 0.5rem;
