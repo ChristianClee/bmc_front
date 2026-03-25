@@ -1,7 +1,7 @@
 <!-- eslint-disable -->
 <template>
   <b-form class="login-form" novalidate @submit.prevent="login">
-    <alert class="login-error mb-4" :show="authError" variant="danger">
+    <alert class="login-error login-error-position  mb-4" :show="authError" variant="danger">
       <p id="login-error-alert">
         {{ $t('pageLogin.alert.message') }}
       </p>
@@ -59,7 +59,7 @@
     <b-button
       type="submit"
       variant="link"
-      class="btn-link usual-btn mt-3"
+      class="btn-link btn usual-btn mt-3"
       data-test-id="login-button-submit"
       :disabled="disableSubmitButton"
       >{{ $t('pageLogin.logIn') }}</b-button
@@ -136,13 +136,11 @@ export default {
       const password = this.userInfo.password;
       this.$store
         .dispatch('authentication/login', { username, password })
-        .then(async()=>{          
-          const imgName = 'imgBackgroundCurtain'
-          const imgBackground = document.getElementById(imgName);
-          imgBackground.style.background = 'rgba(58, 58, 58, 0.1)'
+        .then(async() => {
+          this.$root.$emit('success-login');
           await new Promise(resolve => setTimeout(()=>{ 
             resolve()
-          }, 500))
+          }, 1500))
         })
         .then(() => {
           localStorage.setItem('storedUsername', username);
@@ -152,7 +150,6 @@ export default {
             'authentication/checkPasswordChangeRequired',
             username
           );
-
         })
         .then((passwordChangeRequired) => {
           if (passwordChangeRequired) {
@@ -161,7 +158,11 @@ export default {
             this.$router.push('/login/preloading');
           }
         })
-        .catch((error) => console.log(error))
+        .catch((error) => {
+          this.$root.$emit('fail-login');
+          console.log(error)
+        }
+        )
         .finally(() => (this.disableSubmitButton = false));
     },
   },
@@ -171,4 +172,10 @@ export default {
   .input-text{
     color: var(--colorNav) !important;
   }
+  .login-error-position{
+    position: fixed;
+    top: 2rem;
+    right: 2rem
+  }
+
 </style>
