@@ -88,14 +88,15 @@
 
 // Icon only buttons
 .btn-icon-only{
-  // border: 1px solid blasck;
   border-radius: 0.5rem;
   &:hover {
+    
+    outline: 2px solid var(--bgDetails);
     background-color: var(--bgNav);
   }
 }
 .btn-icon-only svg {
-  
+  margin: 0 auto;
 }
 
 // Datepicker, clear search and Password toggle buttons
@@ -142,7 +143,7 @@
   background-color: var(--bgDetails);
   color: black;
   &:focus{
-    // outline: 2px solid var(--bgDetails);
+    outline: 2px solid var(--bgDetails);
     border: 2px solid black;
   }
   &:hover{

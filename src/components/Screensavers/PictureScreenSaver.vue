@@ -47,21 +47,26 @@ export default {
     picture.cleanPicture()
     animation()
   }
-
-    this.$refs['myCanvas'].style.background = 'rgba(17, 34, 51, 1)'
   }
 }
 </script>
 
 <style >
     .canvas{
-    position: fixed;
-    top: 0;
-    left: 0;
-    transition-property: background;
-    transition-duration: 3000ms;
-    width: 100%;
-    height: 100%;
-    z-index: 1;
+      position: fixed;
+      top: 0;
+      left: 0;
+      animation: animationBackgroundCanvas 500ms linear forwards;
+      width: 100%;
+      height: 100%;
+      z-index: 100;
+  }
+  @keyframes animationBackgroundCanvas {
+    0%{
+      background: rgba(255, 255, 255, 0);
+    }
+    100%{
+      background: var(--bgNav);
+    }
   }
 </style>
