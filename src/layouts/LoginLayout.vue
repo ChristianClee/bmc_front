@@ -21,19 +21,14 @@
             <MovingPictures :imagesPath="imagesPath"/>
           </div>
         </div>
-
       </div>
       <div class="screenSeverContainer">
         <IconWorldScreenSever :callbackContainer="callbackContainer" />
       </div>
-      <div class="imgBackground">
-        <div id="imgBackgroundCurtain"></div>
-        <img  :src="imgBackground" alt="ss">  
-      </div>
+
     </div>
 
-    <div class="startBackground" ref="startBackground">
-    </div>
+
 
     
   </main>
@@ -45,14 +40,13 @@ import IconWorldScreenSever from '@/components/Screensavers/IconWorldScreenSever
 import MovingPictures from '@/components/Screensavers/MovingPictures';
 import img1 from '@/assets/images/server-back.png';
 import img2 from '@/assets/images/server-front.png';
-import imgBackground from '@/assets/images/login-background.png'
+// import imgBackground from '@/assets/images/login-background.png'
 // import img3 from '@/assets/images/login-company-logo.svg';
 export default {
   name: 'LoginLayout',
   components: { IconWorldScreenSever, MovingPictures },
   data() {
     return {
-      imgBackground,
       altLogo: process.env.VUE_APP_COMPANY_NAME || 'OpenBMC',
       customizableGuiName: process.env.VUE_APP_GUI_NAME || '',
       imagesPath: [img1, img2],
@@ -78,7 +72,7 @@ export default {
       }
   },
   mounted() {
-    this.loadEventListener()
+    // this.loadEventListener()
   },
   destroyed() {
   },
@@ -113,7 +107,8 @@ export default {
 }
 .register-body{
   // border: 1px solid red;
-
+  // padding: 1rem 4rem;
+  // border-radius: 0.5rem;
   display: flex;
   align-items: center;
   gap: 2rem;
@@ -124,26 +119,26 @@ export default {
   // }
 }
 
-.imgBackground{
-  position: absolute;
-  width: 100%;
-  height: 100%;
-  z-index: 1;
-  & > img {
-    position: absolute;
-    width: 100%;
-    height: 100%;
-    z-index: 1;
-  }
-  & > div{
-     position: absolute;
-      width: 100%;
-      height: 100%;
-      z-index: 2;
-      background: rgba(58, 58, 58, 0.911);
-      transition: 500ms;
-  }
-}
+// .imgBackground{
+//   position: absolute;
+//   width: 100%;
+//   height: 100%;
+//   z-index: 1;
+//   & > img {
+//     position: absolute;
+//     width: 100%;
+//     height: 100%;
+//     z-index: 1;
+//   }
+//   & > div{
+//      position: absolute;
+//       width: 100%;
+//       height: 100%;
+//       z-index: 2;
+//       background: rgba(58, 58, 58, 0.911);
+//       transition: 500ms;
+//   }
+// }
 
 .login-aside__logo-brand:not(:empty) {
   &::after {
@@ -161,14 +156,14 @@ export default {
   position: relative;
   z-index: 3;
 }
-.startBackground{
-  position: fixed;
-  transition: 0.5s;
-  background-color: white;
-  z-index: 100;
-  top: 0;
-  left: 0;
-  width: 100vw;
-  height: 100vh;
-}
+// .startBackground{
+//   position: fixed;
+//   transition: 0.5s;
+//   background-color: rgb(184, 139, 139);
+//   z-index: 100;
+//   top: 0;
+//   left: 0;
+//   width: 100vw;
+//   height: 100vh;
+// }
 </style>
