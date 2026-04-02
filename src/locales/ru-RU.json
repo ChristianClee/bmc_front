@@ -133,7 +133,8 @@
     "certificates": "@:appPageTitle.certificates",
     "virtualMedia": "@:appPageTitle.virtualMedia",
     "power": "@:appPageTitle.power",
-    "raidController": "@:appPageTitle.raidController"
+    "raidController": "@:appPageTitle.raidController",
+    "temperatureMap": "@:appPageTitle.temperatureMap"
   },
   "appPageTitle": {
     "changePassword": "Изменить пароль",
@@ -166,7 +167,8 @@
     "serverPowerOperations": "Управление питанием сервера",
     "certificates": "Сертификаты",
     "virtualMedia": "Виртуальные носители",
-    "raidController": "RAID контроллеры"
+    "raidController": "RAID контроллеры",
+    "temperatureMap": "Термальная карта"
   },
   "pageChangePassword": {
     "changePassword": "Изменить пароль",

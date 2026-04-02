@@ -133,8 +133,9 @@
     "certificates": "@:appPageTitle.certificates",
     "virtualMedia": "@:appPageTitle.virtualMedia",
     "power": "@:appPageTitle.power",
-    "raidController": "@:appPageTitle.raidController"
-
+    "raidController": "@:appPageTitle.raidController",
+    "temperatureMap": "@:appPageTitle.temperatureMap"
+    
   },
   "appPageTitle": {
     "changePassword": "Change password",
@@ -167,7 +168,8 @@
     "serverPowerOperations": "Server power operations",
     "certificates": "Certificates",
     "virtualMedia": "Virtual media",
-    "raidController": "RAID controllers"
+    "raidController": "RAID controllers",
+    "temperatureMap": "Thermal map"
   },
   "pageChangePassword": {
     "changePassword": "Change password",

@@ -59,6 +59,11 @@ const AppNavigationMixin = {
               label: this.$t('appNavigation.sensors'),
               route: '/hardware-status/sensors',
             },
+            {
+              id: 'temperatureMap',
+              label: this.$t('appNavigation.temperatureMap'),
+              route: '/hardware-status/temperatureMap',
+            },
           ],
         },
         {

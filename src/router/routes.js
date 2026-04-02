@@ -25,6 +25,7 @@ import RebootBmc from '@/views/Operations/RebootBmc';
 import RaidController from '@/views/Operations/RaidController';
 import Policies from '@/views/SecurityAndAccess/Policies';
 import Sensors from '@/views/HardwareStatus/Sensors';
+import TemperatureMap from '@/views/HardwareStatus/TemperatureMap'; // !!!!
 import SerialOverLan from '@/views/Operations/SerialOverLan';
 import SerialOverLanConsole from '@/views/Operations/SerialOverLan/SerialOverLanConsole';
 import ServerPowerOperations from '@/views/Operations/ServerPowerOperations';
@@ -165,6 +166,18 @@ const routes = [
           },
         },
       },
+      {
+        path: '/hardware-status/temperatureMap',
+        name: 'sensors',
+        component: TemperatureMap,
+        meta: {
+          title: i18n.t('appPageTitle.temperatureMap'),
+          getTitle() {
+            return i18n.t('appPageTitle.temperatureMap');
+          },
+        },
+      },
+
       {
         path: '/security-and-access/sessions',
         name: 'sessions',

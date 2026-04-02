@@ -57,6 +57,7 @@ const SensorsStore = {
       if(!sensors) return
       const field = 'Temperatures';
       const data = getSensors_1(sensors, field, temperatureData);
+        // console.log(data)
       commit('setTemperatureSensors', data);
       commit('setDownloadedTemper', true);
     },
