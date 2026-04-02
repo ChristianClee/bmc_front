@@ -231,6 +231,15 @@ exports[`AppNavigation.vue should render correctly 1`] = `
                     appNavigation.sensors
                   
                   </a>
+                  <a
+                    class="nav-link"
+                    data-test-id="nav-item-temperatureMap"
+                    href="#/hardware-status/temperatureMap"
+                  >
+                    
+                    appNavigation.temperatureMap
+                  
+                  </a>
                 </li>
               </ul>
             </transition-stub>
@@ -903,6 +912,15 @@ exports[`AppNavigation.vue should render with nav-container open 1`] = `
                   >
                     
                     appNavigation.sensors
+                  
+                  </a>
+                  <a
+                    class="nav-link"
+                    data-test-id="nav-item-temperatureMap"
+                    href="#/hardware-status/temperatureMap"
+                  >
+                    
+                    appNavigation.temperatureMap
                   
                   </a>
                 </li>

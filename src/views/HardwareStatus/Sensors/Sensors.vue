@@ -17,12 +17,12 @@
           </b-col>
           <b-col>
             <b-row style="gap:1rem; align-items: center;">
-              <b-input
+              <!-- <b-input
                 class="sensor-input"
                 type="number"
                 :value="getTimeUpdate()"
                 @input="chengeAutoUpdateTime"
-              />
+              /> -->
               <div>sec</div>
             </b-row>
           </b-col>
@@ -60,7 +60,7 @@ export default {
   data(){
     return {
       stopIter: null,
-      autoUpdate: this.$store.getters['sensors/autoUpdate'],
+      // autoUpdate: this.$store.getters['sensors/autoUpdate'],
       autoUpdateTime: this.$store.getters['sensors/autoUpdateTime'],
     }
   },
@@ -88,14 +88,14 @@ export default {
   },
 
   methods: {
-    tuggleUpdateSensors(){
-      const status = this.$store.getters['sensors/autoUpdate'];
-      if(status){
-        this.stopUpdateSensors()
-      }else{
-        this.startUpdateSensors()
-      }
-    },
+    // tuggleUpdateSensors(){
+    //   const status = this.$store.getters['sensors/autoUpdate'];
+    //   if(status){
+    //     this.stopUpdateSensors()
+    //   }else{
+    //     this.startUpdateSensors()
+    //   }
+    // },
     startUpdateSensors(){
       this.$store.commit('sensors/setAutoUpdate', true)
       this.autoUpdateSensors()
@@ -134,13 +134,13 @@ export default {
         }
       }, this.$store.getters['sensors/autoUpdateTime'])
     },
-    chengeAutoUpdateTime(e){
-      const value = Number(e.target.value);
-      this.clearSetTimeout();
-      if(!value || !this.autoUpdate) return;
-      this.$store.commit('sensors/setAutoUpdateTime', value);
-      this.autoUpdateSensors()
-    },
+    // chengeAutoUpdateTime(e){
+    //   const value = Number(e.target.value);
+    //   this.clearSetTimeout();
+    //   if(!value || !this.autoUpdate) return;
+    //   this.$store.commit('sensors/setAutoUpdateTime', value);
+    //   this.autoUpdateSensors()
+    // },
     getTimeUpdate(){
       return Number(Math.round(this.$store.getters['sensors/autoUpdateTime'] / 1000))
     },
