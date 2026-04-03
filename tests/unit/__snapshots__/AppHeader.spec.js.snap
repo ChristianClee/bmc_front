@@ -66,6 +66,17 @@ exports[`AppHeader.vue should render correctly 1`] = `
           <b-navbar-nav
             class="ml-auto helper-menu"
           >
+            <b-button
+              class=""
+              variant="link"
+            >
+              <span
+                class="responsive-text"
+              >
+                appHeader.refreshSensors
+              </span>
+            </b-button>
+             
             <!---->
              
             <b-nav-item
