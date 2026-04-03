@@ -97,7 +97,8 @@
     "titleHideNavigation": "Hide navigation",
     "titleShowNavigation": "Show navigation",
     "titleProfile": "Show profile menu",
-    "titleRefresh": "Refresh application data"
+    "titleRefresh": "Refresh application data",
+    "refreshSensors": "Sensors refresh"
   },
   "appNavigation": {
     "resourceManagement": "Resource management",

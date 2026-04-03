@@ -14,6 +14,18 @@
   import { thermalMap } from './engine/index'
   import PageSection from '@/components/Global/PageSection.vue';
   import PageTitle from '@/components/Global/PageTitle';
+  const termalItems = {
+    items: {
+      cpu:[],
+      dimm:[],
+      vrm:[],
+      pch: null,
+    },
+    temperatureLimits:{
+      min: 15,
+      max: 100,
+    },
+  };
   export default {
     name:'',
     mixins: [],
@@ -33,7 +45,6 @@
           this.temperatureItemsHandled = this.getHandleTemperature(newVal);
           this.setTermalItemsFor3D();
         },
-        deep: true,
       },
       isDownloadedItems:{
         handler(newVal, oldVal){
@@ -41,7 +52,7 @@
             this.$refs.curtainRef.remove()
             this.temperatureItemsHandled = this.getHandleTemperature(this.temperatureItems);
             this.setTermalItemsFor3D();
-            thermalMap(this.$refs.canvasRef, this.termalItems);
+            thermalMap(this.$refs.canvasRef, termalItems);
             thermalMap.stopRender = false;
           }
         }
@@ -64,8 +75,17 @@
       _getTextVal(value, sign){
         return value == undefined ? `-- ${sign}` : `${Math.round(value)} ${sign}`
       },
+      _nullTermalItems(){
+        for(let key in termalItems.items){
+          if(Array.isArray(termalItems.items[key])){
+            termalItems.items[key] = [];
+          }
+        }        
+      },
       setTermalItemsFor3D(){
         if(!this.temperatureItemsHandled.length) return;
+        this._nullTermalItems()        
+        
         this.temperatureItemsHandled
           .forEach((i) => {
             const isCPU = i.name.includes('DTS') && i.name.includes('CPU');
@@ -75,41 +95,41 @@
 
             let item = {name: i.name, tempThermal: parseInt(i.currentValue) }
             if(isCPU){
-              this.termalItems.items.cpu.push(item)
+              termalItems.items.cpu.push(item)
             }
             else if(isDIMM){
-              this.termalItems.items.dimm.push(item);
+              termalItems.items.dimm.push(item);
             }
             else if(isVRM){
-              this.termalItems.items.vrm.push(item)
+              termalItems.items.vrm.push(item)
             }
             else if(isPCH){
-              this.termalItems.items.pch = item;
+              termalItems.items.pch = item;
             }
         }
         );
         this.sorttermalItems()
       },
       sorttermalItems(){
-        this.termalItems.items.dimm.sort((two, one) => {
+        termalItems.items.dimm.sort((two, one) => {
           const second = two.name.split(' ')[1][0];
           const first = one.name.split(' ')[1][0];
           if(second >= first) return 1;
           else return -1;
         })
-        this.termalItems.items.dimm.sort((two, one) => {
+        termalItems.items.dimm.sort((two, one) => {
           const second = parseInt(two.name.split(' ')[2][3])
           const first = parseInt(one.name.split(' ')[2][3]) 
           if(second >= first) return 1
           else return -1
         })
-        this.termalItems.items.cpu.sort((two, one) => {
+        termalItems.items.cpu.sort((two, one) => {
           const second = parseInt(two.name.split(' ')[1][3]);
           const first = parseInt(one.name.split(' ')[1][3]);
           if(second > first) return 1;
           else return -1;
         })
-        this.termalItems.items.vrm.sort((two, one) => {
+        termalItems.items.vrm.sort((two, one) => {
           const second = parseInt(two.name.split(' ')[0][3]);
           const first = parseInt(one.name.split(' ')[0][3]);
           if(second > first) return 1;
@@ -120,19 +140,6 @@
     data(){
       return {
         temperatureItemsHandled: [],
-        termalItems: {
-          items: {
-            cpu:[],
-            dimm:[],
-            vrm:[],
-            pch: null,
-          },
-          temperatureLimits:{
-            min: 0,
-            max: 100,
-          },
-        }
-
       };
     },
     created(){},
@@ -141,7 +148,7 @@
         this.$refs.curtainRef.remove()
         this.temperatureItemsHandled = this.getHandleTemperature(this.temperatureItems);
         this.setTermalItemsFor3D();
-        thermalMap(this.$refs.canvasRef, this.termalItems);
+        thermalMap(this.$refs.canvasRef, termalItems);
         thermalMap.stopRender = false;
       }
     },

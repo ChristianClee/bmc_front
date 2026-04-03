@@ -52,6 +52,14 @@
     
             <!-- Right aligned nav items -->
             <b-navbar-nav class="ml-auto helper-menu">
+              <!-- <div>ddd</div> -->
+              <b-button
+                  variant="link"
+                  @click="()=> isUpdateSensors = !isUpdateSensors"
+                  :class="{'activeBtn': isUpdateSensors}"
+              >
+              <span class="responsive-text">{{ $t('appHeader.refreshSensors') }}</span>
+              </b-button>
               <b-nav-item
                 v-if="isDownload"
                 to="/logs/event-logs"
@@ -126,8 +134,6 @@ import StatusIcon from '@/components/Global/StatusIcon';
 import LoadingBar from '@/components/Global/LoadingBar';
 import CashMixin from '@/components/Mixins/CashMixin.js';
 import LoadingBarMixin from '@/components/Mixins/LoadingBarMixin.js';
-import { divide } from 'lodash';
-
 export default {
   name: 'AppHeader',
   components: {
@@ -150,6 +156,9 @@ export default {
       isNavigationOpen: true,
       isRefreshDisabled: false,
       altLogo: process.env.VUE_APP_COMPANY_NAME || 'Built on OpenBMC',
+      isUpdateSensors: false,
+      timeUpdate: 7000,
+      stopUpdate: null
     };
   },
   computed: {
@@ -214,6 +223,14 @@ export default {
         });
       }
     },
+    isUpdateSensors(value){
+      if(value){
+        this.startUpdateSensorHandle();
+      }else{
+        clearInterval(this.stopUpdate);
+      }
+      
+    }
   },
   created() {
     // Reset auth state to check if user is authenticated based
@@ -248,6 +265,16 @@ export default {
     setFocus(event) {
       event.preventDefault();
       this.$root.$emit('skip-navigation');
+    },
+    async startUpdateSensorHandle(){
+      this.startLoader()
+      await this.startUpdateSensors();
+      this.endLoader()
+
+      this.stopUpdate = setTimeout(() => {
+        if(!this.isUpdateSensors) return;
+        this.startUpdateSensorHandle();
+      }, this.timeUpdate )
     },
   },
 };
@@ -417,6 +444,16 @@ export default {
   .navbar-expand {
   }
 }
-
+.activeBtn{
+  animation: blink 2s alternate infinite;
+}
+  @keyframes blink{
+    0%{
+      background: transparent;
+    }
+    100%{
+      background: var(--bgDetails);
+    }
+  }
 
 </style>

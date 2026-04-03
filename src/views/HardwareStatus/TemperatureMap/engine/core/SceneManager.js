@@ -149,9 +149,9 @@ class SceneManager {
   addMotherBoard(isTransparent) {
     let motherBoard_3d;
     if (isTransparent) {
-      motherBoard_3d = new MotherBoard('motherBoard').getLineSegmentsMesh({ color: 0xffffff });
+      motherBoard_3d = new MotherBoard('motherBoard').getLineSegmentsMesh({ color: 0xeeeeee });
     } else {
-      motherBoard_3d = new MotherBoard('motherBoard').getPhongMaterialMesh({ color: 0xffffff });
+      motherBoard_3d = new MotherBoard('motherBoard').getPhongMaterialMesh({ color: 0xeeeeee });
     }
     this.notThermalElements.push(motherBoard_3d);
     this.scene.add(motherBoard_3d);
@@ -300,7 +300,7 @@ class SceneManager {
       let slot_3d;
       
       if (isTransparent) {
-        slot_3d = new Parallelepiped(slotSizes, `dimmSlot_${i}`).getLineSegmentsMesh({ color: 0xffffff });
+        slot_3d = new Parallelepiped(slotSizes, `dimmSlot_${i}`).getLineSegmentsMesh({ color: 0xeeeeee });
       } else {
         const matirialOption = { color: this.saticColor };
         slot_3d = new Parallelepiped(slotSizes, `dimmSlot_${i}`).getPhongMaterialMesh(matirialOption);
@@ -496,7 +496,12 @@ class SceneManager {
   }
 
   getColor(temp, minTemp, maxTemp) {
-    const normalizedTemp = Math.max(0, Math.min(1, (temp - minTemp) / (maxTemp - minTemp)));
+    if(temp > maxTemp) maxTemp = temp;
+    if(temp < minTemp) minTemp = temp;
+    console.log({temp, minTemp, maxTemp});
+    
+    let normalizedTemp = Math.max(0, Math.min(1, (temp - minTemp) / (maxTemp - minTemp)));
+    normalizedTemp = Math.round(normalizedTemp * 1000)/1000
     let r, g, b;
     console.log(normalizedTemp);
     
@@ -504,16 +509,16 @@ class SceneManager {
       const t = normalizedTemp / 0.333;
       r = 0;
       g = Math.round(255 * t);
-      b = Math.round(255 * (1 - t));
+      b = Math.round(255 * Math.abs(1 - t));
     } else if (normalizedTemp <= 0.666) {
       const t = (normalizedTemp - 0.333) / 0.333;
-      r = Math.round(255 * t);
+      r = Math.round(255 * Math.abs(t));
       g = 255;
       b = 0;
     } else {
-      const t = (normalizedTemp - 0.666) / 0.334;
+      const t = (normalizedTemp - 0.666) / 0.333;
       r = 255;
-      g = Math.round(255 * (1 - t));
+      g = Math.round(255 * Math.abs(1 - t));
       b = 0;
     }
     

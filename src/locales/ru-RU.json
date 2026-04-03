@@ -97,7 +97,8 @@
     "titleHideNavigation": "Спрятать навигацию",
     "titleShowNavigation": "Показать навигацию",
     "titleProfile": "Показать меню профиля",
-    "titleRefresh": "Обновить данные веб-приложения"
+    "titleRefresh": "Обновить данные веб-приложения",
+    "refreshSensors": "Обновить сенсоры"
   },
   "appNavigation": {
     "resourceManagement": "Управление ресурсами",

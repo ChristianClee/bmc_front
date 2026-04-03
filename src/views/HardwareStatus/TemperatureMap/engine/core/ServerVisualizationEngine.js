@@ -16,7 +16,7 @@ class ServerVisualizationEngine {
   static raycaster;
   static mouse = null;
   static activeMesh = null;
-  static hoverColor = 0x9f6666;
+  static hoverColor = 0xffffff;
   static displayManager;
   static stopRender;
   static itemThermalData;
