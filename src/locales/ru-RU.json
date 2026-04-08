@@ -983,6 +983,7 @@
     "rebootServer": "Перезапустить сервер",
     "shutDown": "Выключить",
     "shutdownServer": "Выключить сервер",
+    "turnOnServer": "Включить сервер",
     "bootSettings": {
       "bootSettingsOverride": "Переопределение параметров загрузки сервера",
       "enableOneTimeBoot": "Однократное переопределение",

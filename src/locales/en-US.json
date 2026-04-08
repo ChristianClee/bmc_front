@@ -986,6 +986,7 @@
     "rebootServer": "Reboot server",
     "shutDown": "Shut down",
     "shutdownServer": "Shutdown server",
+    "turnOnServer": "Turn on server",
     "bootSettings": {
       "bootSettingsOverride": "Boot settings override",
       "enableOneTimeBoot": "Enable one time boot",

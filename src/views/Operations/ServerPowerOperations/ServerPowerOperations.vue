@@ -70,7 +70,8 @@
           <b-card>
             <template #header>
               <p class="font-weight-bold m-0">
-                {{ "Включить сервер" }}
+                {{ $t('pageServerPowerOperations.turnOnServer') }}
+                <!-- {{ "Включить сервер" }} -->
               </p>
             </template>
             <p>{{ $t('pageServerPowerOperations.turnOnInfoServer') }}</p> 
