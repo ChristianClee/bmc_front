@@ -22,7 +22,7 @@
       pch: null,
     },
     temperatureLimits:{
-      min: 15,
+      min: 17,
       max: 100,
     },
   };
@@ -86,6 +86,7 @@
         if(!this.temperatureItemsHandled.length) return;
         this._nullTermalItems()        
         
+        // console.log(this.temperatureItemsHandled.filter(i => i.name.includes('DTS') && i.name.includes('CPU')))
         this.temperatureItemsHandled
           .forEach((i) => {
             const isCPU = i.name.includes('DTS') && i.name.includes('CPU');

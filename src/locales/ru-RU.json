@@ -699,7 +699,11 @@
     "username": "Имя пользователя",
     "toast": {
       "successUpdatingTimeZone": "Часовой пояс успешно обновлён."
-    }
+    },
+    "optionSettings": "Опциональные настройки",
+    "themeColor": "Цвет темы",
+    "lignt": "Светлый",
+    "dark": "Темный"
   },
   "pageNetwork": {
     "dhcp": "DHCP",

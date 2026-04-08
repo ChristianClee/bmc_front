@@ -52,7 +52,7 @@ const SensorsStore = {
       const field = 'Temperatures';
       const data = getSensors_1(sensors, field, temperatureData);
       commit('setTemperatureSensors', data);
-      console.log('setTemperatureSensors, vueX')
+      // console.log('setTemperatureSensors, vueX')
       commit('setDownloadedTemper', true);
     },
     async getRotationSensors({ commit, rootGetters }) {

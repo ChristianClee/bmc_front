@@ -158,6 +158,7 @@ class SceneManager {
   }
 
   addCPUs() {
+    
     const cpus = this.itemTherm.items.cpu;
     const cpuSizes = Object.values(cpu.radiator.size);
     
@@ -182,11 +183,11 @@ class SceneManager {
     }
     
     if (cpus[1]) {
-      const currentThermal = cpus[0].tempThermal;
+      const currentThermal = cpus[1].tempThermal;
       const minTermal = this.itemTherm.temperatureLimits.min;
       const maxTermal = this.itemTherm.temperatureLimits.max;
       const color = { color: this.getColor(currentThermal, minTermal, maxTermal) };
-      const nameRadiator = `${cpus[0].name} ${currentThermal ? currentThermal + '°C' : ''}`;
+      const nameRadiator = `${cpus[1].name} ${currentThermal ? currentThermal + '°C' : ''}`;
 
       const matirialOption = Object.assign(
         this.opacityMatirialOptions,
@@ -194,7 +195,7 @@ class SceneManager {
       );
 
       const radiator_2 = new Radiator(cpuSizes, nameRadiator, 4, cpu.radiator.heightPlatform).getPhongMaterialMesh(matirialOption);
-      const cpu_2 = new Parallelepiped([8, 0.4, 6], 'cpu_0').getPhongMaterialMesh({ color: 0xfa0000 });
+      const cpu_2 = new Parallelepiped([8, 0.4, 6], 'cpu_0').getPhongMaterialMesh( color);
       translateCPU(radiator_2, cpu_2, -7.4);
       this.scene.add(cpu_2);
       this.scene.add(radiator_2);
@@ -498,12 +499,12 @@ class SceneManager {
   getColor(temp, minTemp, maxTemp) {
     if(temp > maxTemp) maxTemp = temp;
     if(temp < minTemp) minTemp = temp;
-    console.log({temp, minTemp, maxTemp});
+    // console.log({temp, minTemp, maxTemp});
     
     let normalizedTemp = Math.max(0, Math.min(1, (temp - minTemp) / (maxTemp - minTemp)));
     normalizedTemp = Math.round(normalizedTemp * 1000)/1000
     let r, g, b;
-    console.log(normalizedTemp);
+    // console.log(normalizedTemp);
     
     if (normalizedTemp <= 0.333) {
       const t = normalizedTemp / 0.333;

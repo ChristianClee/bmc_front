@@ -702,7 +702,11 @@
     "username": "Username",
     "toast": {
       "successUpdatingTimeZone": "Timezone updated successfully."
-    }
+    },
+    "optionSettings": "Option settings",
+    "themeColor": "Theme color",
+    "lignt": "Lignt",
+    "dark": "Dark"
   },
   "pageNetwork": {
     "dhcp": "DHCP",

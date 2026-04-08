@@ -134,14 +134,14 @@
     </b-card>
 
     <b-card class="mb-4">
-      <page-section :section-title="'Опциональные настройки'">
+      <page-section :section-title="$t('pageProfileSettings.optionSettings')">
       </page-section>
       <b-form-group 
-        label="Цветовая тема"
+        :label="$t('pageProfileSettings.themeColor')"
         v-slot="{ ariaDescribedby }"
       >
         <b-form-checkbox :aria-describedby="ariaDescribedby" size="lg" @change="chengeColorTheme" v-model="isColorThemeLight" name="check-button" switch>
-          {{ isColorThemeLight? "Светлая" : "Тёмная" }} 
+          {{ isColorThemeLight? $t('pageProfileSettings.lignt') : $t('pageProfileSettings.dark') }} 
         </b-form-checkbox>
       </b-form-group>
     </b-card>
