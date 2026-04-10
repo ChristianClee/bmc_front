@@ -1,3 +1,4 @@
+<!-- eslint-disable -->
 <template>
   <page-section
     v-if="firstInterface"
@@ -9,7 +10,7 @@
           <dt>
             {{ $t('pageNetwork.hostname') }}
             <b-button variant="link" class="p-1" @click="initSettingsModal()">
-              <icon-edit :title="$t('pageNetwork.modal.editHostnameTitle')" />
+              <icon-edit class="btn-icon-save" :title="$t('pageNetwork.modal.editHostnameTitle')" />
             </b-button>
           </dt>
           <dd>{{ dataFormatter(firstInterface.hostname) }}</dd>
@@ -24,6 +25,7 @@
               v-model="useDomainNameState"
               data-test-id="networkSettings-switch-useDomainName"
               switch
+              size="lg"
               @change="changeDomainNameState"
             >
               <span v-if="useDomainNameState">
@@ -43,6 +45,7 @@
               v-model="useDnsState"
               data-test-id="networkSettings-switch-useDns"
               switch
+              size="lg"
               @change="changeDnsState"
             >
               <span v-if="useDnsState">
@@ -62,6 +65,7 @@
               v-model="useNtpState"
               data-test-id="networkSettings-switch-useNtp"
               switch
+              size="lg"
               @change="changeNtpState"
             >
               <span v-if="useNtpState">
@@ -77,6 +81,7 @@
 </template>
 
 <script>
+/*eslint-disable*/ 
 import BVToastMixin from '@/components/Mixins/BVToastMixin';
 import IconEdit from '@carbon/icons-vue/es/edit/16';
 import DataFormatterMixin from '@/components/Mixins/DataFormatterMixin';

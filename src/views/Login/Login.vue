@@ -1,7 +1,7 @@
 <!-- eslint-disable -->
 <template>
   <b-form class="login-form" novalidate @submit.prevent="login">
-    <alert class="login-error mb-4" :show="authError" variant="danger">
+    <alert class="login-error login-error-position  mb-4" :show="authError" variant="danger">
       <p id="login-error-alert">
         {{ $t('pageLogin.alert.message') }}
       </p>
@@ -9,6 +9,7 @@
     <b-form-group label-for="language" :label="$t('pageLogin.language')">
       <b-form-select
         id="language"
+        class="input-text mb-2"
         v-model="$i18n.locale"
         :change="changeLanguage()"
         :options="languages"
@@ -18,13 +19,14 @@
     <b-form-group label-for="username" :label="$t('pageLogin.username')">
       <b-form-input
         id="username"
+        class="input-text"
         v-model="userInfo.username"
         aria-describedby="login-error-alert username-required"
         :state="getValidationState($v.userInfo.username)"
         type="text"
         autofocus="autofocus"
         data-test-id="login-input-username"
-        @input="$v.userInfo.username.$touch()"
+        @input="callback"
       >
       </b-form-input>
       <b-form-invalid-feedback id="username-required" role="alert">
@@ -33,7 +35,7 @@
         </template>
       </b-form-invalid-feedback>
     </b-form-group>
-    <div class="login-form__section mb-3">
+    <div class="login-form__section mb-4">
       <label for="password">{{ $t('pageLogin.password') }}</label>
       <input-password-toggle>
         <b-form-input
@@ -43,8 +45,8 @@
           :state="getValidationState($v.userInfo.password)"
           type="password"
           data-test-id="login-input-password"
-          class="form-control-with-button"
-          @input="$v.userInfo.password.$touch()"
+          class="form-control-with-button input-text"
+          @input="callback"
         >
         </b-form-input>
       </input-password-toggle>
@@ -55,9 +57,9 @@
       </b-form-invalid-feedback>
     </div>
     <b-button
-      class="mt-3"
       type="submit"
-      variant="primary"
+      variant="link"
+      class="btn-link btn usual-btn mt-3"
       data-test-id="login-button-submit"
       :disabled="disableSubmitButton"
       >{{ $t('pageLogin.logIn') }}</b-button
@@ -77,6 +79,13 @@ export default {
   name: 'Login',
   components: { Alert, InputPasswordToggle },
   mixins: [VuelidateMixin],
+  props:{
+    callback:{
+      type: Function,
+      required: false,
+    }
+  },
+
   data() {
     const data = {
       userInfo: {
@@ -127,6 +136,12 @@ export default {
       const password = this.userInfo.password;
       this.$store
         .dispatch('authentication/login', { username, password })
+        .then(async() => {
+          this.$root.$emit('success-login');
+          await new Promise(resolve => setTimeout(()=>{ 
+            resolve()
+          }, 1500))
+        })
         .then(() => {
           localStorage.setItem('storedUsername', username);
           this.$store.commit('global/setUsername', username);
@@ -143,9 +158,24 @@ export default {
             this.$router.push('/login/preloading');
           }
         })
-        .catch((error) => console.log(error))
+        .catch((error) => {
+          this.$root.$emit('fail-login');
+          console.log(error)
+        }
+        )
         .finally(() => (this.disableSubmitButton = false));
     },
   },
 };
 </script>
+<style lang="scss" scoped>
+  .input-text{
+    color: var(--colorNav) !important;
+  }
+  .login-error-position{
+    position: fixed;
+    top: 2rem;
+    right: 2rem
+  }
+
+</style>

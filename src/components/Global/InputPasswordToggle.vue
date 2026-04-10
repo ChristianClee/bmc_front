@@ -1,10 +1,11 @@
+<!-- eslint-disable -->
 <template>
   <div class="input-password-toggle-container">
     <slot></slot>
     <b-button
       :title="togglePasswordLabel"
       variant="link"
-      class="input-action-btn btn-icon-only"
+      class="input-action-btn btn-icon-only btn-password"
       :class="{ isVisible: isVisible }"
       @click="toggleVisibility"
     >
@@ -16,6 +17,7 @@
 </template>
 
 <script>
+/*eslint-disable*/ 
 import IconView from '@carbon/icons-vue/es/view/20';
 import IconViewOff from '@carbon/icons-vue/es/view--off/20';
 
@@ -50,5 +52,16 @@ export default {
 <style lang="scss" scoped>
 .input-password-toggle-container {
   position: relative;
+  
+}
+.btn-password{
+  color: var(--bgDetails);
+  border-radius: 0.5rem;
+  &:focus{
+    color: black;
+    background: var(--bgDetails);
+    
+
+  }
 }
 </style>

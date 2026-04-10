@@ -4,25 +4,32 @@
   line-height: $form-line-height;
   margin-top: -$spacer / 4;
   margin-bottom: $spacer / 2;
-  color: gray("700")!important;
+  color: var(--color_dt_legend_label) !important;
 }
 
 // Legend label
 .col-form-label {
   color: gray("800");
+  // color: var(--color_dt_legend_label) !important;
   font-size: $form-label-font-size;
   line-height: $form-line-height;
 }
-
+select{}
 .form-group {
   margin-bottom: $spacer * 2;
+}
+.form-control{
+  // background-color: red;
 }
 
 .custom-select,
 .form-control,
 .input-group-text {
-  border-color: gray("500") !important;
-  background-color: gray("100");
+  border:2px solid var(--bgDetails) !important;
+  // background-color: transparent;
+  background-color: var(--bgInput) !important;
+  border-radius: 0.5rem;
+  color: white;
 }
 
 .custom-select,
@@ -32,8 +39,8 @@
   }
   &:focus {
     color: theme-color("dark");
-    background-color: gray("100");
-    box-shadow: inset 0 0 0 3px gray("100"), inset 0 0 0 5px $primary !important;
+    background-color: transparent;
+    box-shadow: inset 0 0 0 2px var(--bgCard), inset 0 0 0 3px var(--bgDetails) !important;
   }
   &:disabled {
     background-color: gray("400");
@@ -51,13 +58,13 @@
 .custom-select,
 .custom-control-label,
 .form-control {
-  color: theme-color("dark") !important;
+  // color: theme-color("dark") !important;
   font-size: 1rem;
 }
 
 // Inverted form colors
 .form-background {
-  background-color: gray("100");
+  // background-color: gray("100");
   .custom-select,
   .form-control {
     background-color: $white;
@@ -74,14 +81,22 @@
 .invalid-feedback {
   font-size: $form-label-font-size;
   line-height: $form-line-height;
+  color: var(--bgInvalidFeedback);
 }
 
 .custom-checkbox .custom-control-input:checked ~ .custom-control-label::after,
 .custom-checkbox .custom-control-input:indeterminate ~ .custom-control-label::before,
 .custom-control-input:checked ~ .custom-control-label::before  {
-  background-color: $black;
-  border-color: $black;
+  // background-color: $black;
+  // border-color: $black;
+  background-color: var(--bgDetails);
+  // border: 2px solid black;
+  // box-sizing: 0 0 2px 5px var(--bgDetails);
+  // display: block;
   cursor: pointer;
+}
+.custom-control-input::after{
+  background-color: red !important;
 }
 
 .custom-control {
@@ -95,11 +110,12 @@
 }
 
 .custom-control-input:focus ~ .custom-control-label::before{
-  box-shadow: 0 0 0 2px  theme-color("primary");
+  box-shadow: 0 0 0 1px var(--bgDetails);
 }
 
 .custom-control-label::after {
   cursor: pointer;
+  // border-color: white !important;
 }
 
 .b-form-tag-remove {
@@ -116,17 +132,26 @@
     fill: currentColor;
   }
 }
+.custom-control-label::before{
+  background-color: transparent;
+  box-shadow: 0 0 0 1px var(--bgDetails);
+  // border-color: white !important;
+}
 
 // Form validation icon
   .form-control.is-invalid,
   .form-control.is-valid {
-    background-position: right 1rem bottom 50%;
-  }
 
+    // background-position: right 1rem bottom 50%;
+  }
+.form-control.is-invalid{
+  border: 2px solid var( --bgInvalidFeedback) !important;
+}
 // Form validation icon with datepicker or password toggle icon
 .form-control-with-button {
   &.is-invalid,
   &.is-valid {
     background-position: right 3rem bottom 50%;
+    // border: 1px solid green;
   }
 }

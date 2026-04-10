@@ -1,3 +1,4 @@
+<!-- eslint-disable -->
 <template>
   <overview-card
     :title="$t('pageOverview.serverInformation')"

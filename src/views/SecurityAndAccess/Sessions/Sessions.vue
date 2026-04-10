@@ -1,114 +1,117 @@
+<!-- eslint-disable -->
 <template>
-  <b-container fluid="xl">
+  <b-container>
     <page-title />
-    <b-row class="align-items-end">
-      <b-col sm="6" md="5" xl="4">
-        <search
-          :placeholder="$t('pageSessions.table.searchSessions')"
-          data-test-id="sessions-input-searchSessions"
-          @change-search="onChangeSearchInput"
-          @clear-search="onClearSearchInput"
-        />
-      </b-col>
-      <b-col sm="3" md="3" xl="2">
-        <table-cell-count
-          :filtered-items-count="filteredRows"
-          :total-number-of-cells="allConnections.length"
-        ></table-cell-count>
-      </b-col>
-    </b-row>
-    <b-row>
-      <b-col>
-        <table-toolbar
-          ref="toolbar"
-          :selected-items-count="selectedRows.length"
-          :actions="batchActions"
-          @clear-selected="clearSelectedRows($refs.table)"
-          @batch-action="onBatchAction"
-        >
-        </table-toolbar>
-        <b-table
-          id="table-session-logs"
-          ref="table"
-          responsive="md"
-          selectable
-          no-select-on-click
-          hover
-          show-empty
-          sort-by="clientID"
-          :fields="fields"
-          :items="allConnections"
-          :filter="searchFilter"
-          :empty-text="$t('global.table.emptyMessage')"
-          :per-page="perPage"
-          :current-page="currentPage"
-          @filtered="onFiltered"
-          @row-selected="onRowSelected($event, allConnections.length)"
-        >
-          <!-- Checkbox column -->
-          <template #head(checkbox)>
-            <b-form-checkbox
-              v-model="tableHeaderCheckboxModel"
-              data-test-id="sessions-checkbox-selectAll"
-              :indeterminate="tableHeaderCheckboxIndeterminate"
-              @change="onChangeHeaderCheckbox($refs.table)"
-            >
-              <span class="sr-only">{{ $t('global.table.selectAll') }}</span>
-            </b-form-checkbox>
-          </template>
-          <template #cell(checkbox)="row">
-            <b-form-checkbox
-              v-model="row.rowSelected"
-              :data-test-id="`sessions-checkbox-selectRow-${row.index}`"
-              @change="toggleSelectRow($refs.table, row.index)"
-            >
-              <span class="sr-only">{{ $t('global.table.selectItem') }}</span>
-            </b-form-checkbox>
-          </template>
-
-          <!-- Actions column -->
-          <template #cell(actions)="row" class="ml-3">
-            <table-row-action
-              v-for="(action, index) in row.item.actions"
-              :key="index"
-              :value="action.value"
-              :title="action.title"
-              :row-data="row.item"
-              :btn-icon-only="false"
-              :data-test-id="`sessions-button-disconnect-${row.index}`"
-              @click-table-action="onTableRowAction($event, row.item)"
-            ></table-row-action>
-          </template>
-        </b-table>
-      </b-col>
-    </b-row>
-
-    <!-- Table pagination -->
-    <b-row>
-      <b-col sm="6">
-        <b-form-group
-          class="table-pagination-select"
-          :label="$t('global.table.itemsPerPage')"
-          label-for="pagination-items-per-page"
-        >
-          <b-form-select
-            id="pagination-items-per-page"
-            v-model="perPage"
-            :options="itemsPerPageOptions"
+    <b-card>
+      <b-row class="align-items-end mb-3 px-3">
+        <b-col sm="6" md="5" xl="4">
+          <search
+            :placeholder="$t('pageSessions.table.searchSessions')"
+            data-test-id="sessions-input-searchSessions"
+            @change-search="onChangeSearchInput"
+            @clear-search="onClearSearchInput"
           />
-        </b-form-group>
-      </b-col>
-      <b-col sm="6">
-        <b-pagination
-          v-model="currentPage"
-          first-number
-          last-number
-          :per-page="perPage"
-          :total-rows="getTotalRowCount(filteredRows)"
-          aria-controls="table-session-logs"
-        />
-      </b-col>
-    </b-row>
+        </b-col>
+        <b-col sm="3" md="3" xl="2">
+          <table-cell-count
+            :filtered-items-count="filteredRows"
+            :total-number-of-cells="allConnections.length"
+          ></table-cell-count>
+        </b-col>
+      </b-row>
+      <b-row>
+        <b-col>
+          <table-toolbar
+            ref="toolbar"
+            :selected-items-count="selectedRows.length"
+            :actions="batchActions"
+            @clear-selected="clearSelectedRows($refs.table)"
+            @batch-action="onBatchAction"
+          >
+          </table-toolbar>
+          <b-table
+            id="table-session-logs"
+            ref="table"
+            responsive="md"
+            selectable
+            no-select-on-click
+            hover
+            show-empty
+            sort-by="clientID"
+            :fields="fields"
+            :items="allConnections"
+            :filter="searchFilter"
+            :empty-text="$t('global.table.emptyMessage')"
+            :per-page="perPage"
+            :current-page="currentPage"
+            @filtered="onFiltered"
+            @row-selected="onRowSelected($event, allConnections.length)"
+          >
+            <!-- Checkbox column -->
+            <template #head(checkbox)>
+              <b-form-checkbox
+                v-model="tableHeaderCheckboxModel"
+                data-test-id="sessions-checkbox-selectAll"
+                :indeterminate="tableHeaderCheckboxIndeterminate"
+                @change="onChangeHeaderCheckbox($refs.table)"
+              >
+                <span class="sr-only">{{ $t('global.table.selectAll') }}</span>
+              </b-form-checkbox>
+            </template>
+            <template #cell(checkbox)="row">
+              <b-form-checkbox
+                v-model="row.rowSelected"
+                :data-test-id="`sessions-checkbox-selectRow-${row.index}`"
+                @change="toggleSelectRow($refs.table, row.index)"
+              >
+                <span class="sr-only">{{ $t('global.table.selectItem') }}</span>
+              </b-form-checkbox>
+            </template>
+  
+            <!-- Actions column -->
+            <template #cell(actions)="row" class="ml-3">
+              <table-row-action
+                v-for="(action, index) in row.item.actions"
+                :key="index"
+                :value="action.value"
+                :title="action.title"
+                :row-data="row.item"
+                :btn-icon-only="false"
+                :data-test-id="`sessions-button-disconnect-${row.index}`"
+                @click-table-action="onTableRowAction($event, row.item)"
+              ></table-row-action>
+            </template>
+          </b-table>
+        </b-col>
+      </b-row>
+  
+      <!-- Table pagination -->
+      <b-row>
+        <b-col sm="6">
+          <b-form-group
+            class="table-pagination-select"
+            :label="$t('global.table.itemsPerPage')"
+            label-for="pagination-items-per-page"
+          >
+            <b-form-select
+              id="pagination-items-per-page"
+              v-model="perPage"
+              :options="itemsPerPageOptions"
+            />
+          </b-form-group>
+        </b-col>
+        <b-col sm="6">
+          <b-pagination
+            v-model="currentPage"
+            first-number
+            last-number
+            :per-page="perPage"
+            :total-rows="getTotalRowCount(filteredRows)"
+            aria-controls="table-session-logs"
+          />
+        </b-col>
+      </b-row>
+    </b-card>
   </b-container>
 </template>
 

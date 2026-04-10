@@ -34,6 +34,7 @@
           v-model="item.locationIndicatorActive"
           data-test-id="inventorySystem-toggle-identifyLed"
           switch
+          size="lg"
           @change="toggleIdentifyLedSwitch"
         >
           <span v-if="item.locationIndicatorActive">

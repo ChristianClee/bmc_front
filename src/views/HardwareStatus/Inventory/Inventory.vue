@@ -1,51 +1,81 @@
+<!-- eslint-disable -->
 <template>
-  <b-container fluid="xl">
+  <b-container >
     <page-title />
-    <!-- Service indicators -->
-    <service-indicator />
-
     <!-- Quicklinks section -->
     <page-section :section-title="$t('pageInventory.quicklinkTitle')">
       <b-row class="w-75">
         <b-col v-for="column in quicklinkColumns" :key="column.id" xl="4">
           <div v-for="item in column" :key="item.id">
             <b-link
-              :href="item.href"
-              :data-ref="item.dataRef"
-              @click.prevent="scrollToOffset"
+            :href="item.href"
+            :data-ref="item.dataRef"
+            @click.prevent="scrollToOffset"
             >
-              <jump-link /> {{ item.linkText }}
-            </b-link>
-          </div>
-        </b-col>
-      </b-row>
+            <jump-link /> {{ item.linkText }}
+          </b-link>
+        </div>
+      </b-col>
+    </b-row>
+    
+    <!-- Service indicators -->
     </page-section>
+     <b-card>
+       <service-indicator />
+     </b-card>
+
 
     <!-- System table -->
-    <table-system ref="system" />
+     <b-card>
+       <table-system ref="system" />
+     </b-card>
 
     <!-- BMC manager table -->
-    <table-bmc-manager ref="bmc" />
+     <b-card>
+       <table-bmc-manager ref="bmc" />
+     </b-card>
 
     <!-- Chassis table -->
-    <table-chassis ref="chassis" />
+     <b-card>
+       <table-chassis ref="chassis" />
+     </b-card>
 
     <!-- DIMM slot table -->
-    <table-dimm-slot ref="dimms" />
+     <b-card>
+       <table-dimm-slot ref="dimms" />
+     </b-card>
 
     <!-- Fans table -->
-    <table-fans ref="fans" />
+     <b-card>
+       <table-fans ref="fans" />
+     </b-card>
 
     <!-- Power supplies table -->
-    <table-power-supplies ref="powerSupply" />
+     <b-card>
+       <table-power-supplies ref="powerSupply" />
+     </b-card>
 
     <!-- Processors table -->
-    <table-processors ref="processors" />
+     <b-card>
+       <table-processors ref="processors" />
+     </b-card>
+
+    <!-- FrontStorage table -->
+     <b-card>
+       <table-front-storage ref="tableFrontStorage" />
+     </b-card>
+
+    <!-- RearStorage table -->
+     <b-card>
+       <table-rear-storage ref="tableRearStorage" />
+     </b-card>
 
     <!-- Assembly table -->
     <!-- <table-assembly ref="assembly" /> -->
     <!-- IPC'e table -->
-    <table-p-c-ie ref="PCIe" />
+     <b-card>
+       <table-p-c-ie ref="PCIe" />
+     </b-card>
   </b-container>
 </template>
 

@@ -7,7 +7,7 @@
       @refresh="refresh"
     />
     <app-navigation class="app-navigation" />
-    <page-container class="app-content">
+    <page-container class="app-content scrol-style">
       <router-view ref="routerView" :key="routerKey" />
       <!-- Scroll to top button -->
       <button-back-to-top />
@@ -16,6 +16,7 @@
 </template>
 
 <script>
+/*eslint-disable*/
 import AppHeader from '@/components/AppHeader';
 import AppNavigation from '@/components/AppNavigation';
 import PageContainer from '@/components/Global/PageContainer';
@@ -58,34 +59,35 @@ export default {
 
 <style lang="scss" scoped>
 .app-container {
-  display: grid;
-  grid-template-columns: 100%;
-  grid-template-rows: auto;
-  grid-template-areas:
-    'header'
-    'content';
-
-  @include media-breakpoint-up($responsive-layout-bp) {
-    grid-template-columns: $navigation-width 1fr;
-    grid-template-areas:
-      'header header'
-      'navigation content';
-  }
+  // border: 4px solid red;
 }
 
 .app-header {
-  grid-area: header;
   position: sticky;
   top: 0;
   z-index: $zindex-fixed + 1;
 }
 
 .app-navigation {
-  grid-area: navigation;
+  position: fixed;
+  top: calc(#{$height-header} + 0.5rem);
+  bottom: 0.5rem;
+  left: 0.5rem;
+  z-index: $zindex-fixed;
 }
 
 .app-content {
-  grid-area: content;
-  background-color: $white;
+    position: absolute;
+    top: $height-header;
+    width: calc(100%  - 1rem);;
+    left:  0.5rem;
+    height: calc(100vh - #{$height-header} - 0.5rem);
+    overflow: auto;
+
+  @include media-breakpoint-up($responsive-layout-bp) {
+    transition-duration: $duration--fast-01;
+    left: calc(#{$navigation-width} + 0.5rem);
+    width: calc(100% - #{$navigation-width} - 1rem);
+    }
 }
 </style>

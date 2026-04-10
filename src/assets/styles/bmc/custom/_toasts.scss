@@ -1,12 +1,15 @@
 .b-toaster {
-  top: 75px!important; // make sure toasts do not hide top header
+  top: $height-header!important; // make sure toasts do not hide top header
+  right: 2rem!important;
 }
 
 // Toast component and status icon style
 .toast {
   padding: $spacer/2 $spacer/2 $spacer/2 $spacer+2;
-  border-width: 0 0 0 3px;
+  border-width: 0 0 0 4px;
   box-shadow: $box-shadow;
+  border-top-right-radius: 0.5rem;
+  border-bottom-right-radius: 0.5rem;
   .close {
     font-weight: 300;
     opacity: 1;

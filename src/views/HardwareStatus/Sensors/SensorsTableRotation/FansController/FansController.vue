@@ -19,10 +19,10 @@
             loading
           </span>
       </div>
-      
     </div>
     <b-button
-      variant="outline-primary"
+      variant="link"
+      class="usual-btn btn-link"
       v-b-modal.modal-prevent-closing
     >
       {{$t('pageSensors.modal.fansControllerTitle')}}
@@ -35,7 +35,6 @@
       :title="$t('pageSensors.modal.fansControllerTitle')"
 
       @hidden="resetModal"
-      @ok="handleOk"
     >
       
       <h4>{{$t('pageSensors.modal.fansControllerModeTitle')}}</h4>
@@ -49,24 +48,42 @@
         </b-form-group>
 
 
-      <b-form ref="form" @submit.stop.prevent="handleSubmit">
+      <b-form ref="form" >
 
         <div v-if="selectedFanMode">
           <h4>{{ $t('pageSensors.modal.fansControllerManualSettings') }}</h4>
           <div class="fansRow">
-            <div class="fanRow" v-for="(item, index) in fanPwm" :key="index">
+            <div 
+            v-for="(item, index) of fanPwm" 
+            :key="index"
+            :class="{'fanRow': true, 'fanRowInvalid': !assignStyle(item.currentValue)}"
+            >
               <div class="fanOptions">
-                <label class="input-pwm-label" :for="'input-pwm'+ index" >{{ "pwm " + (index + 1) }}</label>
+                <label class="input-pwm-label" :for="'input-pwm'+ index" >{{ "pwm " + (index) }}</label>
                 <input 
-                  class="input-pwm input" 
+                  :value='item.currentValue'
+                  :class="{'input': true, 'inputInvalid': !assignStyle(item.currentValue)}" 
                   :id="'input-pwm' + index"
                   type="number"
-                  :value='item.currentValue'
-                  @input="assignStyle($event); assignValue($event, item)"/>
+                  @input="assignValue($event, item)"/>
               </div>
               <div class="fanOptions">
-                <label class="input-rpm-label" :for="'input-rpm'+ index">{{ $t('pageSensors.modal.fansControllerSpeed')}}</label>
-                <input class="input-rpm input" :id="'input-rpm'+ index" type="number" :value='item.rpm' disabled>
+                <label class="input-rpm-label" >{{ $t('pageSensors.modal.fansControllerSpeed')}} L</label>
+                <input 
+                  class="input-rpm input"
+                  type="number"
+                  :value='item.rpmLeft'
+                  disabled
+                >
+              </div>
+              <div class="fanOptions">
+                <label class="input-rpm-label">{{ $t('pageSensors.modal.fansControllerSpeed')}} R</label>
+                <input 
+                  class="input-rpm input"
+                  type="number"
+                  :value='item.rpmRight'
+                  disabled
+                >
               </div>
             </div>
           </div>
@@ -113,8 +130,6 @@ export default {
     return {
       fanPwm: this.getFanPwm(this.itemsFan),
       selectedFanMode: this.$store.getters['sensors/isManualStatus'],
-      selectedRedundancyMode: 'first',
-    
 
       optionsFanMode: [
         { text: this.$t('pageSensors.autoMode'), value: false },
@@ -140,28 +155,35 @@ export default {
     getPwm(arr){
       const cloneArr = JSON.parse(JSON.stringify(arr));
       return cloneArr.filter(fan => { 
-        return fan.name.slice(0,3).toLowerCase() === 'pwm'
+        return fan.name.toLowerCase().includes('pwm')
           && !fan.name.toLowerCase().includes('psu')});
     },
     getFanPwm(arr){
       const cloneValue = JSON.parse(JSON.stringify(arr));
-
       const pwm = this.getPwm(cloneValue);
-      const fan = cloneValue.filter(fan => fan.name.slice(0,3).toLowerCase() === 'fan');
-
-      const fanPwm = pwm.map((item, index)=>{
-        const [_fan] = fan.filter(elem => elem.name.toLowerCase() === `fan${index + 1}`);
-        if (_fan) {
-          item.rpm = _fan.currentValue
-        }
-        return item
-      });
-      return fanPwm;
+      const fans = cloneValue.filter(fan => fan.name.toLowerCase().includes('fan') && !fan.name.toLowerCase().includes('pwm'));
+      this.assignRpmToFan(pwm,fans);      
+      return pwm;
+    },
+    assignRpmToFan(pwm, fans){
+      for(let i = 0; i < pwm.length; i ++){
+        const fanNumber = parseInt(pwm[i].name.match(/\d/)[0]);
+        if(!(fanNumber || fanNumber == 0)) continue;
+        fans.forEach(fan => {
+          const reg = new RegExp(fanNumber);
+          if(reg.test(fan.name)){
+            if(fan.name.toLowerCase().includes('l')){
+              pwm[i].rpmLeft = fan.currentValue
+            }else if(fan.name.toLowerCase().includes('r')){
+              pwm[i].rpmRight = fan.currentValue
+            }
+          } 
+        })
+      }
     },
     testState(value){
       const autoMode = this.optionsFanMode[0].value;
       const manualMode = this.optionsFanMode[1].value;
-
       if(value === autoMode ){
         this.$store.dispatch('sensors/putManualDisable')
       }else if(value === manualMode){
@@ -177,12 +199,12 @@ export default {
         this.$bvModal.hide('modal-prevent-closing')
       })
     },
-    handleOk(bvModalEvent) {
-      // Prevent modal from closing
-      bvModalEvent.preventDefault()
-      // Trigger submit handler
-      this.handleSubmit()
-    },
+    // handleOk(bvModalEvent) {
+    //   // Prevent modal from closing
+    //   bvModalEvent.preventDefault()
+    //   // Trigger submit handler
+    //   this.handleSubmit()
+    // },
     async handleSubmit() {
       const isChange = (name, value) => {
         const currentPwm = this.getPwm(this.itemsFan);
@@ -211,12 +233,11 @@ export default {
         this.successToast(this.$t('pageSensors.modal.fansControllerFailChenged'));
       }
     },
-    assignStyle(e){
-      const value = e.target.value
+    assignStyle(value){
       if (this.isCondition(value)){
-        e.target.classList.remove("inputInvalid");
+        return true
       }else{
-        e.target.classList.add("inputInvalid");
+        return false
       }
     },
     assignValue(e, item){
@@ -237,11 +258,11 @@ export default {
 }
 </script>
 
-<style scoped>
+<style scoped lang="scss">
   .controlTools{
     font-size: 1.3rem;
     letter-spacing: 1px;
-    color: green;
+    color: var(--bgDetails);
   }
   .controlToolsLoad{
      font-size: 1.3rem;
@@ -255,11 +276,18 @@ export default {
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 1rem;
+    gap: .5rem;
   }
   .fanRow{
     display: flex;
     gap: 2rem;
+  }
+  .fanRowInvalid{
+    // background-color: red;
+    & label{
+      color: red !important;
+
+    }
   }
   .inputInvalid{
     border: 1px solid red;
@@ -272,9 +300,15 @@ export default {
   .input-rpm-label{
     color: gray;
   }
-  .fanOptions label{ 
-    margin-right: .5rem;
+  .fanOptions{ 
+    // background-color: gray;
+    display: flex;
+    flex-direction: column;
+    & label{
+      text-align: center;
+    }
   }
+
   .input-rpm{
     color: grey;
   }

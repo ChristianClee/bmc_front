@@ -1,11 +1,64 @@
+.light-theme{
+  --bgBase: white;
+
+  --bgNav: #b9ced3;
+  --colorNav: #3f3f3f;
+  
+  --bgTable: rgb(212, 219, 223);
+
+  --bgDetails: #2093d6;
+  --bgDetailsHover: #56c0fd;
+
+  --bgLoadingBar:#2d60e5;
+  --bgNavHover: rgb(255, 255, 255);
+
+  --bgCard: #eaedee;
+  --bgInput:  rgb(192, 192, 192);
+  --color_dt_legend_label: #3f3f3f;
+  --color_a: #2d60e5;
+  // --color_a_hower: #224bb3;
+
+  --bgInvalidFeedback: rgb(255, 0, 0);
+  --bgHoverInvalidFeedback: rgb(253, 118, 118);
+
+  --bgInfoMessage: rgb(221, 221, 247);
+}
+
+.dark-theme{
+  --bgBase: rgb(141, 140, 140);
+
+  // --bgNav: rgb(193, 130, 130);
+  --bgNav: rgb(102, 75, 75);
+  --colorNav: #f3f3f3;
+
+  --bgTable: rgb(121, 105, 105);
+
+  --bgDetails: rgb(238, 208, 37);
+  --bgDetailsHover:  rgb(255, 236, 129);
+
+  --bgLoadingBar:#804646;
+  --bgNavHover: rgb(216, 216, 216);
+
+  --bgCard: #7a7a7a;
+  --bgInput: rgb(88, 87, 87);
+
+  --color_dt_legend_label: rgb(218, 218, 218);
+  --color_a: rgb(141, 4, 4);
+  // --color_a_hower: rgb(245, 241, 4);
+
+  --bgInvalidFeedback: rgb(150, 24, 24);
+  --bgHoverInvalidFeedback: rgb(255, 89, 89);
+
+  --bgInfoMessage: rgb(163, 168, 137);
+}
 // Sass Color Variables
 $black: #000;
 $white: #fff;
 
 $blue-500: #2d60e5;
-$green-500: #0a7d06;
-$red-500: #da1416;
-$yellow-500: #efc100;
+$green-500: #11880d;
+$red-500: rgb(250, 109, 109);
+$yellow-500: #f8cb02;
 
 $gray-100: #f4f4f4;
 $gray-200: #e6e6e6;
@@ -36,3 +89,4 @@ $warning: $yellow;
 
 $loading-color: $primary;
 $navbar-color: $dark;
+

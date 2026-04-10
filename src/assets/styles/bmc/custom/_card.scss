@@ -1,5 +1,10 @@
 .card {
-  .bg-success {
-    background-color: theme-color-light('success')!important;
-  }
+  // .bg-success {
+  //   background-color: theme-b-form-checkbox-light('success')!important;
+  // }
+  // background: red !important;
+  background-color: var(--bgCard);
+  border-radius: 0.5rem;
+  border: none;
+  margin-bottom: 2rem;
 }

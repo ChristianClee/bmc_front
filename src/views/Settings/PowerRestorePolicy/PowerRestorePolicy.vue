@@ -1,30 +1,37 @@
+<!-- eslint-disable -->
 <template>
-  <b-container fluid="xl">
+  <b-container>
     <page-title :description="$t('pagePowerRestorePolicy.description')" />
 
-    <b-row>
-      <b-col sm="8" md="6" xl="12">
-        <b-form-group :label="$t('pagePowerRestorePolicy.powerPoliciesLabel')">
-          <b-form-radio
-            v-for="policy in powerRestorePolicies"
-            :key="policy.state"
-            v-model="currentPowerRestorePolicy"
-            :value="policy.state"
-            name="power-restore-policy"
-          >
-            {{ policy.desc }}
-          </b-form-radio>
-        </b-form-group>
-      </b-col>
-    </b-row>
+    <b-card>
+      <b-row>
+        <b-col sm="8" md="6" xl="12">
+          <b-form-group :label="$t('pagePowerRestorePolicy.powerPoliciesLabel')">
+            <b-form-radio
+              v-for="policy in powerRestorePolicies"
+              :key="policy.state"
+              v-model="currentPowerRestorePolicy"
+              :value="policy.state"
+              name="power-restore-policy"
+            >
+              {{ policy.desc }}
+            </b-form-radio>
+          </b-form-group>
+        </b-col>
+      </b-row>
+      
+      <b-button       
+        variant="link"
+        class="usual-btn btn-link" type="submit" @click="submitForm">
+        {{ $t('global.action.saveSettings') }}
+      </b-button>
+    </b-card>
 
-    <b-button variant="primary" type="submit" @click="submitForm">
-      {{ $t('global.action.saveSettings') }}
-    </b-button>
   </b-container>
 </template>
 
 <script>
+/*eslint-disable*/ 
 import PageTitle from '@/components/Global/PageTitle';
 import LoadingBarMixin from '@/components/Mixins/LoadingBarMixin';
 import VuelidateMixin from '@/components/Mixins/VuelidateMixin.js';

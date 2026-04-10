@@ -97,7 +97,8 @@
     "titleHideNavigation": "Спрятать навигацию",
     "titleShowNavigation": "Показать навигацию",
     "titleProfile": "Показать меню профиля",
-    "titleRefresh": "Обновить данные веб-приложения"
+    "titleRefresh": "Обновить данные веб-приложения",
+    "refreshSensors": "Обновить сенсоры"
   },
   "appNavigation": {
     "resourceManagement": "Управление ресурсами",
@@ -133,7 +134,8 @@
     "certificates": "@:appPageTitle.certificates",
     "virtualMedia": "@:appPageTitle.virtualMedia",
     "power": "@:appPageTitle.power",
-    "raidController": "@:appPageTitle.raidController"
+    "raidController": "@:appPageTitle.raidController",
+    "temperatureMap": "@:appPageTitle.temperatureMap"
   },
   "appPageTitle": {
     "changePassword": "Изменить пароль",
@@ -166,7 +168,8 @@
     "serverPowerOperations": "Управление питанием сервера",
     "certificates": "Сертификаты",
     "virtualMedia": "Виртуальные носители",
-    "raidController": "RAID контроллеры"
+    "raidController": "RAID контроллеры",
+    "temperatureMap": "Термальная карта"
   },
   "pageChangePassword": {
     "changePassword": "Изменить пароль",
@@ -696,7 +699,11 @@
     "username": "Имя пользователя",
     "toast": {
       "successUpdatingTimeZone": "Часовой пояс успешно обновлён."
-    }
+    },
+    "optionSettings": "Опциональные настройки",
+    "themeColor": "Цвет темы",
+    "lignt": "Светлый",
+    "dark": "Темный"
   },
   "pageNetwork": {
     "dhcp": "DHCP",
@@ -959,6 +966,7 @@
     "subTitle": "SOL консоль перенаправляет вывод последовательного порта сервера в это окно."
   },
   "pageServerPowerOperations": {
+    "turnOnInfoServer": "Это действие запустит механизм включения сервера",
     "currentStatus": "Текущий статус",
     "serverBootSettings": "Настройки загрузки",
     "serverStatus": "Статус сервера",
@@ -975,6 +983,7 @@
     "rebootServer": "Перезапустить сервер",
     "shutDown": "Выключить",
     "shutdownServer": "Выключить сервер",
+    "turnOnServer": "Включить сервер",
     "bootSettings": {
       "bootSettingsOverride": "Переопределение параметров загрузки сервера",
       "enableOneTimeBoot": "Однократное переопределение",

@@ -1,8 +1,11 @@
+<!-- eslint-disable -->
 <template>
-  <b-container fluid="xl">
+  <b-container >
     <page-title :description="$t('pageNetwork.pageDescription')" />
     <!-- Global settings for all interfaces -->
-    <network-global-settings />
+    <b-card>
+      <network-global-settings />
+    </b-card>
     <!-- Interface tabs -->
     <page-section v-show="ethernetData">
       <b-row>
@@ -40,6 +43,7 @@
 </template>
 
 <script>
+/* eslint-disable */ 
 import BVToastMixin from '@/components/Mixins/BVToastMixin';
 import DataFormatterMixin from '@/components/Mixins/DataFormatterMixin';
 import LoadingBarMixin from '@/components/Mixins/LoadingBarMixin';

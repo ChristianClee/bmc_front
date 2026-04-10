@@ -53,18 +53,16 @@ const CashMixin = {
         this.$root.$emit('event-code-status-complete');
         this.$root.$emit('post-code-status-complete');
       });
-      this.watchingRequests();
     },
-    async watchingRequests(){
-      await this.$store.dispatch('requestStore_1/getChassis');
-      await this.$store.dispatch('requestStore_2/getChassis');
-      await this.$store.dispatch('requestStore_3/getPower');
-      await this.$store.dispatch('powerSupply/getStartAllPowerSupplies');
-      // this.stopTimeOut = setTimeout(()=>{
-      //   if(this.isAlive) return;
-      //   this.watchingRequests();
-      // },10000)
-    }
+    async startUpdateSensors(){
+      await this.$store.dispatch('requestStore_3/getSensors');
+      await this.$store.dispatch('requestStore_3/getPowerSensors');
+      await this.$store.dispatch('requestStore_3/getTermalSensors');
+
+      await this.$store.dispatch('sensors/getPower');
+      await this.$store.dispatch('sensors/getTemperature');
+      await this.$store.dispatch('sensors/getRotationSensors');
+    },
   },
 };
 
