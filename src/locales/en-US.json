@@ -97,7 +97,8 @@
     "titleHideNavigation": "Hide navigation",
     "titleShowNavigation": "Show navigation",
     "titleProfile": "Show profile menu",
-    "titleRefresh": "Refresh application data"
+    "titleRefresh": "Refresh application data",
+    "refreshSensors": "Sensors refresh"
   },
   "appNavigation": {
     "resourceManagement": "Resource management",
@@ -133,8 +134,9 @@
     "certificates": "@:appPageTitle.certificates",
     "virtualMedia": "@:appPageTitle.virtualMedia",
     "power": "@:appPageTitle.power",
-    "raidController": "@:appPageTitle.raidController"
-
+    "raidController": "@:appPageTitle.raidController",
+    "temperatureMap": "@:appPageTitle.temperatureMap"
+    
   },
   "appPageTitle": {
     "changePassword": "Change password",
@@ -710,7 +712,11 @@
     "username": "Username",
     "toast": {
       "successUpdatingTimeZone": "Timezone updated successfully."
-    }
+    },
+    "optionSettings": "Option settings",
+    "themeColor": "Theme color",
+    "lignt": "Lignt",
+    "dark": "Dark"
   },
   "pageNetwork": {
     "dhcp": "DHCP",
@@ -990,6 +996,7 @@
     "rebootServer": "Reboot server",
     "shutDown": "Shut down",
     "shutdownServer": "Shutdown server",
+    "turnOnServer": "Turn on server",
     "bootSettings": {
       "bootSettingsOverride": "Boot settings override",
       "enableOneTimeBoot": "Enable one time boot",

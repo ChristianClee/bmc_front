@@ -43,7 +43,16 @@ const CashMixin = {
         this.$root.$emit('event-code-status-complete');
         this.$root.$emit('post-code-status-complete');
       });
-    }
+    },
+    async startUpdateSensors(){
+      await this.$store.dispatch('requestStore_3/getSensors');
+      await this.$store.dispatch('requestStore_3/getPowerSensors');
+      await this.$store.dispatch('requestStore_3/getTermalSensors');
+
+      await this.$store.dispatch('sensors/getPower');
+      await this.$store.dispatch('sensors/getTemperature');
+      await this.$store.dispatch('sensors/getRotationSensors');
+    },
   },
 };
 
