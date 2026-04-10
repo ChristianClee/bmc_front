@@ -51,18 +51,8 @@ const SensorsStore = {
       if(!sensors) return
       const field = 'Temperatures';
       const data = getSensors_1(sensors, field, temperatureData);
-      const filteredData = data.filter( i => {
-        if(i.currentValue == undefined || typeof i.currentValue != 'number'){
-          return true
-        }
-        if(i.currentValue <= 200){
-          return true
-        }
-        return false
-      });
-      console.log({filteredData});
-      
-      commit('setTemperatureSensors', filteredData );
+      commit('setTemperatureSensors', data);
+      // console.log('setTemperatureSensors, vueX')
       commit('setDownloadedTemper', true);
     },
     async getRotationSensors({ commit, rootGetters }) {

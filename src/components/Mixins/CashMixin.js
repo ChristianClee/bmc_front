@@ -1,18 +1,6 @@
 /*eslint-disable*/
 const CashMixin = {
-  data(){
-    return {
-      stopTimeOut: null,
-      isAlive: false,
-    }
-  },
-  created(){
-    this.isAlive = true;
-  },
   components: {},
-  beforeDestroy() {
-    this.isAlive = false;
-  },
   methods: {
     async startMainFlow(args = null){
       await this.$store 
@@ -40,8 +28,10 @@ const CashMixin = {
 
       await this.$store.dispatch('chassis/getStartChassisInfo');
       await this.$store.dispatch('memory/getStartDimms');
-      await this.$store.dispatch('powerSupply/getStartAllPowerSupplies'); // replaced in startWatchingRequests
+      await this.$store.dispatch('powerSupply/getStartAllPowerSupplies');
       await this.$store.dispatch('processors/getStartProcessorsInfo')
+      await this.$store.dispatch('storageDisks/getFrontDisks');
+      await this.$store.dispatch('storageDisks/getRearDisks');
       await this.$store.dispatch('pci_v2/startDownloadPci');
       await this.$store
       .dispatch('lazyLoading/getAllLazyRequests')
